@@ -952,17 +952,34 @@ The byte audit explains why: `hippo_150k_colour.glb` is 8.71 MB, of which 5.15 M
 UV, 1.80 MB index and 1.05 MB position. The vertex GLB replaces texture+UV with 0.30 MB colour and
 drops 3.0 MB total. At 10k the atlas is already small (1.25 MB) but the vertex control is 0.20 MB.
 
+**The reference chain.** The ΔE above is retopo-relative: atlas at face centroids vs the retopo's
+own vertex colours. Measuring the exact closest point on the dense source surface and interpolating
+its colour adds the missing term. Transfer is source surface → retopo vertex colour; bake is
+retopo → atlas; direct is source → atlas:
+
+| case | transfer | bake | direct | direct PSNR |
+|---|---:|---:|---:|---:|
+| 150k hybrid | 0.01396 | 0.00963 | 0.01935 | 33.23 dB |
+| 150k xatlas | 0.01396 | 0.00307 | 0.01475 | 36.50 dB |
+| 150k six-chart | 0.01396 | 0.01620 | 0.02381 | 30.58 dB |
+| 10k hybrid | 0.02765 | 0.01353 | 0.03184 | 30.47 dB |
+
+The transfer is the floor, and at 150k it is larger than the best bake. xatlas is almost entirely
+transfer error; the hybrid adds 0.0096 of bake. The vertex control has zero bake and the same
+transfer, so it is the more source-faithful encoding at 3.0 MB: 0.0165 direct vs 0.0194 for the
+hybrid atlas. The atlas is not adding detail beyond the colours it was baked from; it is adding
+bake error. This confirms the review's reference criticism and corrects the page's original framing.
+
 **Conclusion.** At 10k/150k the atlas is a workflow choice — painting, mips, per-face detail,
 PBR — not a byte or quality win. The lab's structural claims stand, but the representation claim
 does not. The 5.75M iso-colour GLBs are a different regime: 23 MB of UV against 8.6 MB of colour.
 
-Remaining from the review: reference decomposition (partial: ΔE retopo-relative, SSIM/LPIPS
-source-relative), SOTA seam baselines, decimator/Isochroma ablations, Method 02 50k/1K,
-compression/mips, held-out assets and a data-driven build.
+Remaining from the review: SOTA seam baselines, decimator/Isochroma ablations, Method 02 50k/1K,
+compression/mips, held-out assets, a data-driven build, and the cabinet's source-relative chain.
 
 Code: `novel/vcol_glb.py`, `novel/build_vcol.py`, `novel/vcol_eval.py`,
-`novel/controls_figures.py`, `novel/byte_audit.py`. Assets: `out/case009/vcol/`, shipped as the
-`vertex` goal. Site: `#controls`.
+`novel/controls_figures.py`, `novel/byte_audit.py`, `novel/reference_chain.py`. Assets:
+`out/case009/vcol/`, shipped as the `vertex` goal. Site: `#controls`.
 
 ## 29. Project status - closed
 

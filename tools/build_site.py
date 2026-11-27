@@ -174,6 +174,7 @@ C9 = ROOT / "out/case009"
 IMG_VCOL_COMPARE = data_uri(C9 / "vcol_compare.png", 84)
 IMG_VCOL_BYTES = data_uri(C9 / "vcol_bytes.png", 90)
 IMG_VCOL_BREAKDOWN = data_uri(C9 / "vcol_breakdown.png", 90)
+IMG_REFCHAIN = data_uri(C9 / "reference_chain.png", 90)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -3183,11 +3184,55 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         of the colour it replaces.
       </div>
 
+      <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">The reference chain</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 16px">
+        The lab's ΔE is retopo-relative: baked atlas sampled at face centroids vs the retopo's own
+        vertex colours. That is the right bake metric, but it is not source-relative. Measuring the
+        exact closest point on the dense source surface and interpolating its colour gives the
+        missing term — and the missing term is the largest one.
+      </p>
+
+      <figure style="margin:0 0 20px;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_REFCHAIN__" alt="Colour error decomposition from source to retopo to atlas"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The retopo, not the unwrap, sets the floor.</strong>
+          Transfer is source surface → retopo vertex colour; bake is retopo → atlas; direct is
+          source → atlas. The 150k transfer is 0.0140, above the best bake (0.0031). xatlas is
+          nearly all transfer error; the hybrid adds 0.0096 of bake.
+        </figcaption>
+      </figure>
+
+      <div class="table-scroll">
+      <table class="data baseline-table wide">
+        <tr><th>case</th><th>transfer</th><th>bake</th><th>direct</th><th>direct PSNR</th><th>direct p95</th></tr>
+        <tr><td>150k hybrid</td><td class="num">0.01396</td><td class="num">0.00963</td>
+          <td class="num">0.01935</td><td class="num">33.23 dB</td><td class="num">0.0717</td></tr>
+        <tr><td>150k xatlas</td><td class="num">0.01396</td><td class="num ok">0.00307</td>
+          <td class="num ok">0.01475</td><td class="num ok">36.50 dB</td><td class="num">0.0564</td></tr>
+        <tr><td>150k six-chart</td><td class="num">0.01396</td><td class="num">0.01620</td>
+          <td class="num">0.02381</td><td class="num">30.58 dB</td><td class="num">0.0991</td></tr>
+        <tr><td>10k hybrid</td><td class="num">0.02765</td><td class="num">0.01353</td>
+          <td class="num">0.03184</td><td class="num">30.47 dB</td><td class="num">0.1257</td></tr>
+      </table>
+      </div>
+
+      <div class="callout" style="margin-top:18px">
+        <strong>What this changes.</strong> The atlas bake is small; the retopo colour transfer is
+        not. At 150k the transfer alone (0.0140) exceeds the hybrid's bake (0.0096), and xatlas —
+        the best atlas — is almost entirely transfer error. The vertex-colour control has zero bake
+        and the same transfer, so at these budgets it is the more source-faithful encoding: 0.0165
+        direct vs 0.0194 for the hybrid atlas, at 3.0 MB vs 8.7 MB. The atlas is not adding detail
+        beyond the colours it was baked from; it is adding bake error.
+      </div>
+
       <div class="callout" style="margin-top:14px">
-        <strong>What the tables mean.</strong> The ΔE numbers are retopo-relative bake error
-        (baked atlas sampled at face centroids vs the retopo's own vertex colours). The SSIM/LPIPS
-        numbers are source-relative renders. The vertex control removes the bake entirely; the
-        atlas adds no detail beyond the colours it was baked from.
+        <strong>What the tables mean.</strong> The ΔE numbers elsewhere on this page are
+        retopo-relative bake error. The source-relative numbers here are the honest ones: transfer +
+        bake + interaction. The SSIM/LPIPS numbers are source-relative renders. The vertex control
+        removes the bake but not the transfer; no representation can beat the retopo it is built on.
       </div>
 
       <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">Still open from the review</h3>
@@ -3198,8 +3243,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>3.0/3.3 MB at 150k; 0.20 MB at 10k; atlas visually tied or worse</td></tr>
         <tr><td>Budget-matched bytes Pareto</td><td style="color:var(--gold2)">done</td>
           <td>SSIM/LPIPS vs GLB MB; 10k vertex dominates; atlas is a workflow choice</td></tr>
-        <tr><td>Reference decomposition</td><td style="color:var(--muted)">partial</td>
-          <td>ΔE retopo-relative, SSIM/LPIPS source-relative; source→retopo transfer still open</td></tr>
+        <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
+          <td>source→retopo 0.0140 (150k) / 0.0276 (10k); best bake 0.0031; direct 0.0148–0.0318</td></tr>
         <tr><td>SOTA seam baselines</td><td style="color:var(--muted)">open</td>
           <td>OptCuts/Autocuts/Seamster/UVAtlas/PartUV not run; xatlas is a packer, not seam SOTA</td></tr>
         <tr><td>Decimator + colour-transfer ablation</td><td style="color:var(--muted)">open</td>
@@ -3524,8 +3569,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>3.0 MB at 150k, 0.20 MB at 10k; atlas is a re-encoding; SSIM tied or better</td></tr>
         <tr><td>Budget-matched bytes front</td><td style="color:var(--gold2)">done</td>
           <td>SSIM/LPIPS vs GLB MB; 10k vertex dominates; 150k buys silhouette, not colour</td></tr>
-        <tr><td>Reference decomposition</td><td style="color:var(--muted)">partial</td>
-          <td>ΔE retopo-relative; SSIM/LPIPS source-relative; source→retopo transfer still open</td></tr>
+        <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
+          <td>transfer 0.0140 / bake 0.0031–0.0162 / direct 0.0148–0.0318; retopo sets the floor</td></tr>
         <tr><td>Sphere covering / ellipsoid / equal-area</td><td style="color:var(--muted)">closed</td>
           <td>Not built: LDP's depth ranks already cover the surface; cube map tested on the box;
             equal-area is a refinement, not a new capability</td></tr>
@@ -4597,6 +4642,7 @@ html = (TEMPLATE
         .replace("__IMG_VCOL_COMPARE__", IMG_VCOL_COMPARE)
         .replace("__IMG_VCOL_BYTES__", IMG_VCOL_BYTES)
         .replace("__IMG_VCOL_BREAKDOWN__", IMG_VCOL_BREAKDOWN)
+        .replace("__IMG_REFCHAIN__", IMG_REFCHAIN)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 
