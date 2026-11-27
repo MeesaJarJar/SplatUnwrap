@@ -78,6 +78,13 @@
     "messages": []
   },
   {
+    "file": "hippo_10k_vertex16.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "messages": []
+  },
+  {
     "file": "hippo_150k_clean.glb",
     "errors": 0,
     "warnings": 0,
@@ -139,6 +146,13 @@
   },
   {
     "file": "hippo_150k_vertex.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "messages": []
+  },
+  {
+    "file": "hippo_150k_vertex16.glb",
     "errors": 0,
     "warnings": 0,
     "infos": 0,

@@ -1,6 +1,6 @@
 # Novel UV lab — shippable assets
 
-Sixteen GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 0 warnings**.
+Eighteen GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 0 warnings**.
 
 | file | asset | goal | method | ΔE | PSNR | charts | seam | size |
 |---|---|---|---|---:|---:|---:|---:|---:|
@@ -8,12 +8,14 @@ Sixteen GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors 
 | `hippo_150k_sixchart.glb` | hippogriff | six-chart | layered depth panorama | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
 | `hippo_150k_colour.glb` | hippogriff | balanced colour | hybrid 64 + MaxRects | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
 | `hippo_150k_colour_jpeg.glb` | hippogriff | compact | hybrid + MaxRects + JPEG90 | 0.01202 | 35.66 | 334 | 5.24% | **4.9 MB** |
-| `hippo_150k_vertex.glb` | hippogriff | vertex | COLOR_0 only | — | — | 0 | 0 | **3.0 MB** |
+| `hippo_150k_vertex.glb` | hippogriff | vertex | COLOR_0 8-bit | — | — | 0 | 0 | **3.0 MB** |
+| `hippo_150k_vertex16.glb` | hippogriff | vertex16 | barycentric + 16-bit | — | — | 0 | 0 | **3.3 MB** |
 | `hippo_150k_packed.glb` | hippogriff | packed | hybrid + WebP90 + Draco @2K | — | — | 334 | 5.24% | **0.64 MB** |
 | `hippo_150k_clean.glb` | hippogriff | clean | conformal + repair | 0.01700 | 31.0 | 14 | 1.19% | 5.8 MB |
 | `hippo_150k_readable.glb` | hippogriff | readable | Reeb anatomy | 0.01795 | 30.8 | 15 named | 1.11% | 6.4 MB |
 | `hippo_10k.glb` | hippogriff | game | hybrid 64 @ 2K | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
-| `hippo_10k_vertex.glb` | hippogriff | vertex | COLOR_0 only | — | — | 0 | 0 | **0.20 MB** |
+| `hippo_10k_vertex.glb` | hippogriff | vertex | COLOR_0 8-bit | — | — | 0 | 0 | **0.20 MB** |
+| `hippo_10k_vertex16.glb` | hippogriff | vertex16 | barycentric + 16-bit | — | — | 0 | 0 | **0.22 MB** |
 | `hippo_10k_packed.glb` | hippogriff | packed | hybrid + WebP90 + Draco @1K | — | — | 88 | 11.80% | **0.10 MB** |
 | `cabinet_150k.glb` | cabinet | colour | paintball v4 | 0.00324 | 45.91 | 27 | 0.39% | 7.1 MB |
 | `cabinet_150k_vertex.glb` | cabinet | vertex | COLOR_0 only | — | — | 0 | 0 | **3.0 MB** |
@@ -29,15 +31,16 @@ python choose.py --asset hippogriff --budget 150k --goal maxcolour
 python choose.py --asset cabinet --budget 10k --copy selected.glb
 ```
 
-Goals: `colour`, `maxcolour`, `compact`, `packed`, `sixchart`, `clean`, `readable`, `game`, `vertex`.
+Goals: `colour`, `maxcolour`, `compact`, `packed`, `sixchart`, `clean`, `readable`, `game`, `vertex`, `vertex16`.
 
 ## What the goals mean
 
 - **maxcolour** — the absolute lowest colour error. xatlas, 2,382 charts, 10.3% seam. Use for stills or a bake source, not for animation.
-- **colour** — the best atlas balance. 334 charts, 5.24% seam, 46.6% UV coverage. The 3.0 MB vertex-colour control matches/beats its uncompressed SSIM/LPIPS; the atlas is a workflow choice (painting, mips, per-face detail). Compressed, the atlas is also the byte winner: see **packed**.
+- **colour** — the best atlas balance. 334 charts, 5.24% seam, 46.6% UV coverage. The 3.0 MB 8-bit vertex control matches/beats its uncompressed SSIM/LPIPS; the atlas is a workflow choice (painting, mips, per-face detail). Compressed, the atlas is also the byte winner: see **packed**.
 - **compact** — JPEG90 atlas, 44% smaller, nearly identical SSIM/LPIPS, higher ΔE. Use for web/download.
-- **packed** — WebP90 + Draco, 2K (150k) or 1K (10k): 0.64 MB / 0.10 MB / 0.59 MB (cabinet), with SSIM/LPIPS tied to the uncompressed atlas. Needs a Draco decoder and WebP support; 13.6× smaller than the 8.7 MB PNG atlas at 150k.
-- **vertex** — COLOR_0 only, no UV/texture: 3.0 MB at 150k (SSIM 0.9806 / LPIPS 0.0135) and 0.20 MB at 10k (0.9480 / 0.0590). Use for unlit/vertex-colour pipelines; not paintable or PBR.
+- **packed** — WebP90 + Draco, 2K (150k) or 1K (10k): 0.64 MB / 0.10 MB / 0.59 MB (cabinet), at SSIM 0.9799 / 0.9474 / 0.9868. Needs a Draco decoder and WebP support; 13.6× smaller than the 8.7 MB PNG atlas at 150k. The byte winner, not the quality winner.
+- **vertex** — COLOR_0 8-bit, no UV/texture: 3.0 MB at 150k (SSIM 0.9806 / LPIPS 0.0135, direct ΔE 0.0328) and 0.20 MB at 10k (0.9480 / 0.0590, 0.0411). The compact vertex baseline; 8-bit linear encoding is lossy in darks.
+- **vertex16** — surface-barycentric transfer + 16-bit COLOR_0: 3.3 MB at 150k (SSIM 0.9919 / LPIPS 0.0116, direct ΔE 0.0091) and 0.22 MB at 10k (0.9539 / 0.0565, 0.0261). The quality ceiling; no UV/texture.
 - **sixchart** — layered depth panorama: 6 charts, 187 islands, 3.91% seam, ΔE 0.01620. The structural clean alternative; fewer charts and better ΔE than conformal, but more seam.
 - **clean** — 14 charts, 1.19% seam. The safest for animation or hand editing.
 - **readable** — 15 named anatomical charts, 1.11% seam. Use when the atlas must be understood.

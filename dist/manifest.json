@@ -153,6 +153,34 @@
     "note": "0.20 MB no UV/texture; SSIM 0.9480 / LPIPS 0.0590",
     "file": "hippo_10k_vertex.glb"
   },
+  "hippo_150k_vertex16.glb": {
+    "asset": "hippogriff",
+    "budget": "150k",
+    "goal": "vertex16",
+    "method": "surface barycentric, 16-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 3.3,
+    "note": "3.3 MB; SSIM 0.9919 / LPIPS 0.0116; direct dE 0.0091",
+    "file": "hippo_150k_vertex16.glb"
+  },
+  "hippo_10k_vertex16.glb": {
+    "asset": "hippogriff",
+    "budget": "10k",
+    "goal": "vertex16",
+    "method": "surface barycentric, 16-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 0.22,
+    "note": "0.22 MB; SSIM 0.9539 / LPIPS 0.0565; direct dE 0.0261",
+    "file": "hippo_10k_vertex16.glb"
+  },
   "cabinet_150k_vertex.glb": {
     "asset": "cabinet",
     "budget": "150k",

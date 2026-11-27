@@ -816,9 +816,10 @@ portfolio is fourth on LPIPS despite 44.18 dB. Code: `novel/render_eval_cabinet.
 0.01036–0.01048. The seams live in the 14-chart conformal backfill, not the camera boundaries, so
 a tax on camera growth cannot move them.
 
-**Ship.** `dist/` contains sixteen assets: cabinet 150k/10k, hippogriff
-maxcolour/colour/compact/sixchart/clean/readable/10k, the four vertex-colour controls and the three
-packed WebP + Draco assets, plus `manifest.json`, `README.md` and `validation.json`.
+**Ship.** `dist/` contains eighteen assets: cabinet 150k/10k, hippogriff
+maxcolour/colour/compact/sixchart/clean/readable/10k, the four vertex-colour controls, two 16-bit
+barycentric controls and the three packed WebP + Draco assets, plus `manifest.json`, `README.md` and
+`validation.json`.
 `choose.py --list` prints the decision table; `choose.py --asset hippogriff --budget 150k --goal
 colour` returns the path and metrics. `build_dist.py` rebuilds the folder.
 
@@ -861,7 +862,7 @@ seam 5.24 → 4.97% but ΔE 0.01037 → 0.01282.
 angle. Not a rigged or animated test.
 
 **Production.** PNG atlas 5.15 MB → JPEG90 1.35 MB (PSNR 45.93 / SSIM 0.9839); the GLB goes 8.7 →
-4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All sixteen `dist/` GLBs pass the Khronos
+4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All eighteen `dist/` GLBs pass the Khronos
 validator with 0 errors / 0 warnings. PBR/tangents/LOD/engine import remain open.
 
 **Human study and splat.** A blinded A–D protocol, key and `votes.csv` are in
@@ -970,8 +971,14 @@ transfer, so it is the more source-faithful encoding at 3.0 MB: 0.0165 direct vs
 hybrid atlas. The atlas is not adding detail beyond the colours it was baked from; it is adding
 bake error. This confirms the review's reference criticism and corrects the page's original framing.
 
+**Rebake check.** Re-baking the hybrid through the same UV layout with barycentric colours improves
+direct ΔE 0.0226 → 0.0186 and SSIM 0.9798 → 0.9871, but LPIPS stays 0.0160 and the bake still adds
+~0.0096. It cannot reach the 16-bit vertex control's 0.0091: the bake is a second lossy step. A 2K
+WebP + Draco rebake lands at 0.65 MB / 0.9873 / 0.0161, not 0.9919 / 0.0116. The atlas is a
+compressed, paintable approximation; the 16-bit barycentric vertex is the quality ceiling.
+
 **Compression.** The raw comparison was unfair to the atlas. With WebP90 + Draco the packed
-atlas is smaller than the vertex control at tied quality:
+atlas is smaller than every vertex control, though not higher quality:
 
 | variant | MB | SSIM | LPIPS |
 |---|---:|---:|---:|
@@ -979,9 +986,11 @@ atlas is smaller than the vertex control at tied quality:
 | hippo 150k, 2K WebP90 + Draco | **0.64** | 0.9799 | 0.0154 |
 | hippo 150k, 1K WebP90 + Draco | 0.49 | 0.9793 | 0.0161 |
 | hippo 150k, vertex | 3.00 | 0.9806 | 0.0135 |
+| hippo 150k, vertex16 bary | 3.30 | **0.9919** | **0.0116** |
 | hippo 10k, 2K PNG | 1.25 | 0.9482 | 0.0559 |
 | hippo 10k, 1K WebP90 + Draco | **0.10** | 0.9474 | 0.0553 |
 | hippo 10k, vertex | 0.20 | 0.9480 | 0.0590 |
+| hippo 10k, vertex16 bary | 0.22 | 0.9539 | 0.0565 |
 | cabinet 150k, 4K PNG | 7.47 | 0.9879 | 0.0150 |
 | cabinet 150k, 2K WebP90 + Draco | **0.59** | 0.9868 | 0.0161 |
 | cabinet 150k, vertex | 3.00 | 0.9875 | 0.0132 |
@@ -990,11 +999,11 @@ atlas is smaller than the vertex control at tied quality:
 extensions, but they need a decoder and WebP support; KTX2/BC7 would avoid CPU-decoded textures
 and was not tested (no `toktx`). The packed assets ship as the `packed` goal.
 
-**Conclusion.** Raw, the vertex control is smaller and more source-faithful; compressed, the atlas
-wins bytes again — 0.64 MB vs 3.0 MB at 150k, 0.10 MB vs 0.20 MB at 10k — at tied SSIM/LPIPS. The
-atlas is a compression and painting choice, not a quality win: its error floor is the retopo
-transfer, and it adds bake error rather than detail. The 5.75M iso-colour GLBs are a different
-regime: 23 MB of UV against 8.6 MB of colour.
+**Conclusion.** The 8-bit vertex is smaller than the raw atlas but encoding-limited; the 16-bit
+barycentric vertex is the quality winner at 3.3 MB (direct ΔE 0.0091, SSIM 0.9919). Compressed, the
+atlas wins bytes — 0.64 MB vs 3.0 MB at 150k, 0.10 MB vs 0.20 MB at 10k — at SSIM 0.9799, so it
+trades quality for bytes. Its error floor is the retopo transfer and it adds bake error rather than
+detail. The 5.75M iso-colour GLBs are a different regime: 23 MB of UV against 8.6 MB of colour.
 
 Remaining from the review: SOTA seam baselines, decimator/Isochroma ablations, Method 02 50k/1K,
 KTX2/BC7 and mip-aware bake, held-out assets, a data-driven build, and the cabinet's source-relative
@@ -1002,12 +1011,13 @@ chain.
 
 Code: `novel/vcol_glb.py`, `novel/build_vcol.py`, `novel/vcol_eval.py`,
 `novel/controls_figures.py`, `novel/byte_audit.py`, `novel/reference_chain.py`,
-`novel/compress_eval.py`. Assets: `out/case009/vcol/` and `out/case009/compress/`, shipped as the
-`vertex` and `packed` goals. Site: `#controls`.
+`novel/compress_eval.py`, `novel/transfer_ablation.py`, `novel/rebake_bary.py`. Assets:
+`out/case009/vcol/`, `out/case009/compress/`, `out/case009/transfer/` and `out/case009/rebake/`,
+shipped as the `vertex`, `vertex16` and `packed` goals. Site: `#controls`.
 
 ## 29. Project status - closed
 
-Sixteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
+Eighteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
 
 | goal | file | ΔE | PSNR | charts | seam | size |
 |---|---|---:|---:|---:|---:|---:|
@@ -1021,11 +1031,13 @@ Sixteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
 | hippo compact | `hippo_150k_colour_jpeg.glb` | 0.01202 | 35.66 | 334 | 5.24% | 4.9 MB |
 | hippo six-chart | `hippo_150k_sixchart.glb` | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
 | hippo vertex | `hippo_150k_vertex.glb` | — | — | 0 | 0 | **3.0 MB** |
+| hippo vertex16 | `hippo_150k_vertex16.glb` | — | — | 0 | 0 | **3.3 MB** |
 | hippo packed | `hippo_150k_packed.glb` | — | — | 334 | 5.24% | **0.64 MB** |
 | hippo clean | `hippo_150k_clean.glb` | 0.0170 | 31.0 | 14 | 1.19% | 5.8 MB |
 | hippo readable | `hippo_150k_readable.glb` | 0.01795 | 30.8 | 15 | 1.11% | 6.4 MB |
 | hippo game | `hippo_10k.glb` | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
 | hippo vertex 10k | `hippo_10k_vertex.glb` | — | — | 0 | 0 | **0.20 MB** |
+| hippo vertex16 10k | `hippo_10k_vertex16.glb` | — | — | 0 | 0 | **0.22 MB** |
 | hippo packed 10k | `hippo_10k_packed.glb` | — | — | 88 | 11.80% | **0.10 MB** |
 
 **The method search is closed — and the atlas premise is revised.** The contribution is the
@@ -1038,11 +1050,29 @@ in its vertices, and the atlas is baked from those same vertex colours. Encoding
 `COLOR_0` instead is 3–6× smaller and visually tied or better:
 
 | asset | atlas | GLB | atlas SSIM / LPIPS | vertex SSIM / LPIPS |
-|---|---|---:|---|---|
-| hippogriff 150k | 8.71 MB | **3.00 MB** | 0.9798 / 0.0151 | **0.9806 / 0.0135** |
-| hippogriff 150k, 16-bit | 8.71 MB | **3.30 MB** | 0.9798 / 0.0151 | **0.9832 / 0.0123** |
-| hippogriff 10k | 1.25 MB | **0.20 MB** | 0.9482 / 0.0559 | 0.9480 / 0.0590 |
-| cabinet 150k | 7.47 MB | **3.00 MB** | 0.9879 / 0.0150 | 0.9875 / 0.0132 |
+|---|---|---|---|
+| hippogriff 150k, 8-bit NN | 8.71 MB | **3.00 MB** | 0.9798 / 0.0151 | **0.9806 / 0.0135** |
+| hippogriff 150k, 16-bit bary | 8.71 MB | **3.30 MB** | 0.9798 / 0.0151 | **0.9919 / 0.0116** |
+| hippogriff 10k, 8-bit NN | 1.25 MB | **0.20 MB** | 0.9482 / 0.0559 | 0.9480 / 0.0590 |
+| hippogriff 10k, 16-bit bary | 1.25 MB | **0.22 MB** | 0.9482 / 0.0559 | **0.9539 / 0.0565** |
+| cabinet 150k, 8-bit NN | 7.47 MB | **3.00 MB** | 0.9879 / 0.0150 | 0.9875 / 0.0132 |
+
+**Transfer vs encoding.** The first control used nearest-vertex transfer and 8-bit *linear*
+`COLOR_0`. Both cost quality. Surface-barycentric transfer removes the 0.014 transfer error;
+16-bit encoding removes a 0.019 quantization error that PSNR barely sees. Direct ΔE at face
+centroids:
+
+| control | MB | direct ΔE | PSNR | SSIM / LPIPS |
+|---|---:|---:|---:|---|
+| 150k, 8-bit, nearest vertex | 3.00 | 0.0328 | 36.67 | 0.9806 / 0.0135 |
+| 150k, 16-bit, nearest vertex | 3.30 | 0.0140 | 36.69 | 0.9832 / 0.0123 |
+| 150k, 16-bit, barycentric | 3.30 | **0.0091** | **40.26** | **0.9919 / 0.0116** |
+| 10k, 8-bit, nearest vertex | 0.20 | 0.0411 | 31.75 | 0.9480 / 0.0590 |
+| 10k, 16-bit, barycentric | 0.22 | **0.0261** | **32.03** | **0.9539 / 0.0565** |
+
+The 8-bit vertex GLB is therefore *not* the quality control it looked like: its direct ΔE is worse
+than the atlas's 0.0194, even though its SSIM/LPIPS are slightly better. The corrected 16-bit
+barycentric control is the quality ceiling at 3.3 MB.
 
 8-view SSIM/LPIPS against the source render. Byte audit: the 150k atlas spends 5.15 MB texture +
 0.70 MB UV; the vertex control spends 0.30 MB colour. Raw, the atlas is therefore a byte loss at
@@ -1063,4 +1093,4 @@ front-end remains blocked on data and CUDA.
 
 Reproduce: `python -m pip install -r requirements.txt`, `python build_dist.py`,
 `python tools/build_site.py`, `python tests/smoke.py`, `python choose.py --list`. Site: `#status`.
-Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.3`.
+Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.4`.

@@ -49,15 +49,20 @@ def bytes_quality():
     pts = [
         # label, MB, SSIM, LPIPS, color, marker
         ("hippo 150k atlas", 8.71, 0.9798, 0.0151, "#d9a05b", "s"),
+        ("hippo 150k packed", 0.64, 0.9799, 0.0154, "#d9a05b", "^"),
         ("hippo 150k vcol8", 3.00, 0.9806, 0.0135, "#5fb3c9", "o"),
-        ("hippo 150k vcol16", 3.30, 0.9832, 0.0123, "#5fb3c9", "D"),
+        ("hippo 150k vcol16 NN", 3.30, 0.9832, 0.0123, "#5fb3c9", "D"),
+        ("hippo 150k vcol16 bary", 3.30, 0.9919, 0.0116, "#9d8cff", "D"),
         ("hippo 150k xatlas", 8.64, 0.9823, 0.0134, "#b5544a", "s"),
         ("hippo 150k conformal", 5.78, 0.9680, 0.0350, "#5f8f6f", "s"),
         ("hippo 10k atlas", 1.25, 0.9482, 0.0559, "#d9a05b", "s"),
+        ("hippo 10k packed", 0.10, 0.9474, 0.0553, "#d9a05b", "^"),
         ("hippo 10k vcol8", 0.20, 0.9480, 0.0590, "#5fb3c9", "o"),
-        ("cabinet 150k paintball", 7.47, 0.9879, 0.0150, "#d9a05b", "^"),
-        ("cabinet 150k vcol8", 3.00, 0.9875, 0.0132, "#5fb3c9", "^"),
-        ("cabinet 150k xatlas", 8.64, 0.9871, 0.0147, "#b5544a", "^"),
+        ("hippo 10k vcol16 bary", 0.22, 0.9539, 0.0565, "#9d8cff", "D"),
+        ("cabinet 150k paintball", 7.47, 0.9879, 0.0150, "#d9a05b", "s"),
+        ("cabinet 150k packed", 0.59, 0.9868, 0.0161, "#d9a05b", "^"),
+        ("cabinet 150k vcol8", 3.00, 0.9875, 0.0132, "#5fb3c9", "o"),
+        ("cabinet 150k xatlas", 8.64, 0.9871, 0.0147, "#b5544a", "s"),
     ]
     plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG,
                          "text.color": TEXT, "axes.edgecolor": "#2a2d33",
@@ -72,20 +77,39 @@ def bytes_quality():
     for label, mb, ss, lp, c, m in pts:
         axs[0].scatter([mb], [ss], s=90, c=c, marker=m, edgecolors="#1a1a1a", zorder=4)
         axs[1].scatter([mb], [lp], s=90, c=c, marker=m, edgecolors="#1a1a1a", zorder=4)
-        if "vcol" in label or "10k" in label:
-            axs[0].annotate(label, (mb, ss), textcoords="offset points",
-                            xytext=(6, 6), color=c, fontsize=7)
+        if label in ("hippo 150k packed", "hippo 150k vcol16 bary",
+                     "hippo 10k packed", "hippo 10k vcol16 bary"):
+            off = {"hippo 150k packed": (6, 8),
+                   "hippo 150k vcol16 bary": (-82, 10),
+                   "hippo 10k packed": (-8, -14),
+                   "hippo 10k vcol16 bary": (6, 6)}[label]
+            axs[1].annotate(label, (mb, lp), textcoords="offset points",
+                            xytext=off, color=c, fontsize=7)
+    from matplotlib.lines import Line2D
+    handles = [
+        Line2D([0], [0], marker="s", color="none", markerfacecolor="#d9a05b",
+               markeredgecolor="#1a1a1a", markersize=8, label="atlas"),
+        Line2D([0], [0], marker="^", color="none", markerfacecolor="#d9a05b",
+               markeredgecolor="#1a1a1a", markersize=8, label="packed atlas"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="#5fb3c9",
+               markeredgecolor="#1a1a1a", markersize=8, label="vertex 8-bit"),
+        Line2D([0], [0], marker="D", color="none", markerfacecolor="#9d8cff",
+               markeredgecolor="#1a1a1a", markersize=8, label="vertex 16-bit bary"),
+    ]
+    axs[0].legend(handles=handles, frameon=False, labelcolor=MUTED, fontsize=7,
+                  loc="upper center", bbox_to_anchor=(1.05, -0.16), ncol=4)
     axs[0].set_ylabel("SSIM", color=MUTED, fontsize=9)
     axs[1].set_ylabel("LPIPS", color=MUTED, fontsize=9)
     axs[0].set_title("SSIM  (higher is better)", loc="left", color=GOLD, fontsize=11, pad=8)
     axs[1].set_title("LPIPS  (lower is better)", loc="left", color=GOLD, fontsize=11, pad=8)
-    axs[0].set_xlim(0.1, 12)
-    axs[1].set_xlim(0.1, 12)
+    axs[0].set_xlim(0.07, 15)
+    axs[1].set_xlim(0.07, 15)
     fig.suptitle("BYTES VS QUALITY", x=0.03, y=1.0, ha="left", color=GOLD,
                  fontsize=17, fontweight="bold")
-    fig.text(0.03, 0.93, "Left is cheaper; up is better. Squares = atlas, circles = vertex colour.",
+    fig.text(0.03, 0.93, "Left is cheaper; up is better. Triangles are packed atlases; "
+             "purple diamonds are 16-bit barycentric vertex colour.",
              color=MUTED, fontsize=8)
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0.06, 1, 1])
     fig.savefig(OUT / "vcol_bytes.png", facecolor=BG, bbox_inches="tight", pad_inches=0.25)
     print("wrote", OUT / "vcol_bytes.png")
 

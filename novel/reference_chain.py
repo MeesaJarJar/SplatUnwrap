@@ -64,7 +64,11 @@ def closest_source_colour(mesh, src_col, pts):
     b1 = (d11 * d20 - d01 * d21) / den
     b2 = (d00 * d21 - d01 * d20) / den
     b0 = 1.0 - b1 - b2
-    w = np.stack([b0, b1, b2], 1)[:, :, None]
+    w = np.stack([b0, b1, b2], 1)
+    # degenerate source triangles can produce out-of-range weights; project back
+    w = np.clip(w, 0.0, None)
+    w /= np.maximum(w.sum(1, keepdims=True), 1e-20)
+    w = w[:, :, None]
     cols = (src_col[mesh.faces[fid]] * w).sum(1)
     return cols.astype(np.float32), dist
 
