@@ -3198,6 +3198,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </table>
       </div>
 
+      <div class="callout" style="margin-top:14px">
+        <strong>Decimator check.</strong> Open3D QEM from the source at 10k improves direct ΔE
+        0.0261 → 0.0218 and PSNR 32.0 → 33.2, but worsens SSIM 0.9539 → 0.9271 and LPIPS
+        0.0565 → 0.0757; Chamfer is 0.00712 vs 0.00699. The voxel retopo stays the better perceptual
+        base. The decimator is a trade-off, not a free win.
+      </div>
+
       <figure style="margin:24px 0 0;background:var(--panel);border:1px solid var(--line);
         border-radius:16px;overflow:hidden">
         <img class="zoom" src="__IMG_VCOL_BYTES__" alt="SSIM and LPIPS versus GLB size"
@@ -3375,8 +3382,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>source→retopo 0.0140 (150k) / 0.0276 (10k); best bake 0.0031; direct 0.0148–0.0318</td></tr>
         <tr><td>SOTA seam baselines</td><td style="color:var(--muted)">open</td>
           <td>OptCuts/Autocuts/Seamster/UVAtlas/PartUV not run; xatlas is a packer, not seam SOTA</td></tr>
-        <tr><td>Decimator + colour-transfer ablation</td><td style="color:var(--muted)">open</td>
-          <td>Blender decimation + NN transfer dominate; colour-aware QEM not tested</td></tr>
+        <tr><td>Decimator + colour-transfer ablation</td><td style="color:var(--gold2)">done</td>
+          <td>bary transfer 0.0140→0; QEM improves ΔE but worsens SSIM/LPIPS; voxel retopo stays</td></tr>
         <tr><td>Isochroma ablations</td><td style="color:var(--muted)">open</td>
           <td>Body map fixed 192²; 2K run is 0.0091 vs 512² 0.0051; sweep not done</td></tr>
         <tr><td>Method 02 50k/1K point</td><td style="color:var(--muted)">not measured</td>

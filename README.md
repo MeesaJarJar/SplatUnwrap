@@ -1011,9 +1011,10 @@ chain.
 
 Code: `novel/vcol_glb.py`, `novel/build_vcol.py`, `novel/vcol_eval.py`,
 `novel/controls_figures.py`, `novel/byte_audit.py`, `novel/reference_chain.py`,
-`novel/compress_eval.py`, `novel/transfer_ablation.py`, `novel/rebake_bary.py`. Assets:
-`out/case009/vcol/`, `out/case009/compress/`, `out/case009/transfer/` and `out/case009/rebake/`,
-shipped as the `vertex`, `vertex16` and `packed` goals. Site: `#controls`.
+`novel/compress_eval.py`, `novel/transfer_ablation.py`, `novel/rebake_bary.py`,
+`novel/decimator_ablation.py`. Assets: `out/case009/vcol/`, `out/case009/compress/`,
+`out/case009/transfer/`, `out/case009/rebake/` and `out/case009/decimate/`, shipped as the
+`vertex`, `vertex16` and `packed` goals. Site: `#controls`.
 
 ## 29. Project status - closed
 
@@ -1073,6 +1074,12 @@ centroids:
 The 8-bit vertex GLB is therefore *not* the quality control it looked like: its direct ΔE is worse
 than the atlas's 0.0194, even though its SSIM/LPIPS are slightly better. The corrected 16-bit
 barycentric control is the quality ceiling at 3.3 MB.
+
+**Decimator check.** Open3D QEM from the source at 10k reaches the exact budget and improves direct
+ΔE 0.0261 → 0.0218 / PSNR 32.0 → 33.2, but worsens SSIM 0.9539 → 0.9271 and LPIPS 0.0565 → 0.0757;
+Chamfer is 0.00712 vs 0.00699. The voxel retopo remains the better perceptual base. Blender's
+collapse stalls at 13,178 tris on this mesh, and meshoptimizer stalls at 64k, so the exact 10k
+budget needs the voxel route or a QEM library.
 
 8-view SSIM/LPIPS against the source render. Byte audit: the 150k atlas spends 5.15 MB texture +
 0.70 MB UV; the vertex control spends 0.30 MB colour. Raw, the atlas is therefore a byte loss at
