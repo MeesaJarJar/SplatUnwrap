@@ -896,3 +896,36 @@ plus per-part panorama, not more single-centre variants.
 
 Code: `novel/panorama.py`, `novel/panorama_diag.py`, `novel/panorama_figures.py`; assets:
 `out/case007/pan_*_4096.glb`. Site: `#panorama`.
+
+## 27. Layered depth panorama — Round 13
+
+The single panorama kept only the first hit. LDP keeps every crossing: each face gets a ray to its
+centroid, and the number of surface crossings in front is its **depth rank**. Each rank is a
+radial graph over the sphere — one point per direction — so each layer is injective even when the
+whole surface is not star-shaped. The hippogriff and cabinet resolve into six ranks; the sphere
+and box into one.
+
+| variation | charts | islands | seam | overlap | ΔE | PSNR | GLB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| sphere · eq | 1 | — | — | **0.16%** | **0.00115** | 46.35 dB | 1.5 MB |
+| box · cube | 6 | — | — | **0.00%** | **0.000925** | 55.15 dB | 0.1 MB |
+| hippogriff · LDP eq | **6** | **187** | 3.91% | 3.14% | **0.01620** | 31.46 dB | 6.0 MB |
+| hippogriff · LDP cube | 36 | 2,104 | 8.61% | 2.99% | 0.01608 | 32.43 dB | 6.7 MB |
+| cabinet · LDP eq | **6** | **71** | **1.69%** | 1.51% | 0.01341 | 28.31 dB | 5.8 MB |
+| hippogriff · single | 1 | 27 | — | 96.57% | 0.07150 | 24.11 dB | 6.1 MB |
+
+**The cleanup is the story.** Raw per-face ranks: 7,206 islands, 13.77% seam, ΔE 0.01737. Three
+smoothing passes: 1,900 / 7.83% / 0.01673. Connected-component cleanup: **187 / 3.91% / 0.01620**.
+
+**A six-chart organic alternative, not the colour king.** LDP beats conformal on ΔE (0.01620 vs
+0.0170) and chart count (6 vs 14), but loses on seam (3.91% vs 1.19%). xatlas remains the colour
+winner at 0.00307 / 2,382 charts. On the cabinet, LDP is 6 charts / 1.69% seam / 0.01341; paintball
+remains 0.00324 / 0.39% with 27 charts. The cube map is perfect for the box (6 charts, 0% overlap,
+0.1 MB) but not better than equirectangular on the hippogriff (36 charts, 8.61% seam).
+
+The six ranks are **depth sets, not concentric shells**; they interleave at thin wings and legs,
+and the residual cracks live there. Next: per-vertex UV welding across each rank, or a hybrid
+LDP layer + xatlas/ABF colour bake.
+
+Code: `novel/layered.py`, `novel/ldp_figures.py`; assets: `out/case008/ldp_*_4096.glb`. Site:
+`#ldp`.

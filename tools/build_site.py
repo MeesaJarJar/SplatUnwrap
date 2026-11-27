@@ -163,6 +163,12 @@ IMG_PAN_RENDERS = data_uri(C7 / "panorama_renders.png", 84)
 IMG_PAN_ATLASES = data_uri(C7 / "panorama_atlases.png", 84)
 IMG_PAN_QUALITY = data_uri(C7 / "panorama_quality.png", 90)
 
+C8 = ROOT / "out/case008"
+IMG_LDP_LAYERS = data_uri(C8 / "ldp_layers.png", 84)
+IMG_LDP_RENDERS = data_uri(C8 / "ldp_renders.png", 84)
+IMG_LDP_ATLASES = data_uri(C8 / "ldp_atlases.png", 84)
+IMG_LDP_QUALITY = data_uri(C8 / "ldp_quality.png", 90)
+
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
     (ROOT / "out/isochroma/atlas_512_map.png").read_bytes()).decode("ascii")
@@ -615,6 +621,7 @@ footer a:hover{color:var(--gold)}
       <a href="#reeb">Reeb</a>
       <a href="#round11">Round 11</a>
       <a href="#panorama">Panorama</a>
+      <a href="#ldp">Layers</a>
       <a href="#summary">Summary</a>
       <a href="#files">Files</a>
     </nav>
@@ -2940,11 +2947,161 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
     </div>
   </section>
 
+  <!-- LDP -->
+  <section id="ldp">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">25 / LAYERS</div>
+        <div>
+          <h2>Every hit,<br>not just the first.</h2>
+          <p class="sub">The inside-out panorama kept only the nearest surface. The layered depth
+            panorama keeps every crossing along each ray. Each depth rank is a radial graph — so
+            each layer is injective even when the whole surface is not star-shaped.</p>
+        </div>
+      </div>
+
+      <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_LDP_LAYERS__" alt="One ray with depth ranks and the six-rank hippogriff map"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">One ray, several crossings.</strong>
+          Each face gets a ray to its centroid; the number of crossings in front is its depth rank.
+          The map shows the six ranks after smoothing and connected cleanup. They are not concentric
+          shells — they interleave at thin parts, which is exactly where the residual seams live.
+        </figcaption>
+      </figure>
+
+      <figure style="margin:24px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_LDP_QUALITY__" alt="Layered panorama charts, overlap and Delta E"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The layer count is the structure.</strong>
+          One chart on a sphere, six on the hippogriff and cabinet, thirty-six for the cube-map
+          hippogriff. Overlap stays low; the colour error is the projection distortion, not folding.
+        </figcaption>
+      </figure>
+
+      <div class="table-scroll" style="margin-top:22px">
+      <table class="data baseline-table wide">
+        <tr><th>variation</th><th>charts</th><th>islands</th><th>seam</th><th>overlap</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><td style="color:var(--gold2)">sphere · eq</td><td class="num">1</td><td class="num">—</td>
+          <td class="num">—</td><td class="num ok">0.16%</td><td class="num ok">0.00115</td>
+          <td class="num ok">46.35 dB</td><td class="num">1.5 MB</td></tr>
+        <tr><td style="color:var(--gold2)">box · cube</td><td class="num">6</td><td class="num">—</td>
+          <td class="num">—</td><td class="num ok">0.00%</td><td class="num ok">0.000925</td>
+          <td class="num ok">55.15 dB</td><td class="num ok">0.1 MB</td></tr>
+        <tr><td>hippogriff · LDP eq</td><td class="num ok">6</td><td class="num ok">187</td>
+          <td class="num">3.91%</td><td class="num">3.14%</td><td class="num ok">0.01620</td>
+          <td class="num">31.46 dB</td><td class="num">6.0 MB</td></tr>
+        <tr><td>hippogriff · LDP cube</td><td class="num">36</td><td class="num">2,104</td>
+          <td class="num">8.61%</td><td class="num">2.99%</td><td class="num">0.01608</td>
+          <td class="num">32.43 dB</td><td class="num">6.7 MB</td></tr>
+        <tr><td>cabinet · LDP eq</td><td class="num ok">6</td><td class="num ok">71</td>
+          <td class="num ok">1.69%</td><td class="num ok">1.51%</td><td class="num">0.01341</td>
+          <td class="num">28.31 dB</td><td class="num">5.8 MB</td></tr>
+        <tr><td>hippogriff · single</td><td class="num">1</td><td class="num">27</td>
+          <td class="num">—</td><td class="num bad">96.57%</td><td class="num bad">0.07150</td>
+          <td class="num">24.11 dB</td><td class="num">6.1 MB</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The cleanup is the story</h3>
+      <p class="sub" style="max-width:72ch;margin-bottom:20px">The raw per-face depth rank is noisy.
+        Majority smoothing and connected-component cleanup absorb the small fragments:</p>
+
+      <div class="table-scroll">
+      <table class="data baseline-table wide">
+        <tr><th>stage</th><th>UV islands</th><th>seam</th><th>ΔE</th></tr>
+        <tr><td>raw depth ranks</td><td class="num bad">7,206</td><td class="num bad">13.77%</td><td class="num">0.01737</td></tr>
+        <tr><td>+ 3 smoothing passes</td><td class="num">1,900</td><td class="num">7.83%</td><td class="num">0.01673</td></tr>
+        <tr><td style="color:var(--gold2)">+ connected cleanup</td><td class="num ok">187</td><td class="num ok">3.91%</td><td class="num ok">0.01620</td></tr>
+      </table>
+      </div>
+
+      <figure style="margin:24px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_LDP_RENDERS__" alt="Layered depth panorama renders"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The results.</strong>
+          Sphere: one chart. Box: cube-map, six clean charts. Hippogriff LDP: six charts, visible
+          cracks at the rank boundaries but no speckles. Hippogriff single: the failure.
+        </figcaption>
+      </figure>
+
+      <figure style="margin:24px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_LDP_ATLASES__" alt="Layered depth panorama UV atlases"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The six UV maps.</strong>
+          Sphere checker, box cube faces, the cleaned six-rank hippogriff, the 36-chart cube
+          variant, the cleaned cabinet, and the single-centre failure for comparison.
+        </figcaption>
+      </figure>
+
+      <div class="decisions" style="margin-top:28px">
+        <div class="decision">
+          <span class="badge gold">01 · Depth</span>
+          <h4>Every crossing becomes a layer</h4>
+          <p>A single panorama loses 74% of the hippogriff. LDP keeps the first, second and third
+            hits; each rank is a radial graph, so each chart is injective by construction.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">02 · Cleanup</span>
+          <h4>7,206 → 187 islands</h4>
+          <p>The raw ranks are noisy at thin parts. Three smoothing passes plus connected
+            component absorption cut the dust by 97%; seam 13.77 → 3.91%, ΔE 0.01737 → 0.01620.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">03 · Cube</span>
+          <h4>The box is perfect</h4>
+          <p>Six cube faces, 0% overlap, ΔE 0.000925, 0.1 MB. The cube map removes the poles.
+            On the hippogriff the cube variant is 36 charts and 8.61% seam — the equirectangular
+            six-rank version is better.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">04 · Verdict</span>
+          <h4>A six-chart organic alternative</h4>
+          <p>LDP beats conformal on ΔE (0.01620 vs 0.0170) and chart count (6 vs 14), but loses
+            on seam (3.91% vs 1.19%). xatlas still wins colour. The cracks live at the interleaved
+            rank boundaries, not in the projection.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:20px">
+        <strong>What it changes.</strong> This is the first inside-out method that is competitive
+        on an organic asset: six charts, 187 islands, ΔE 0.01620, 3.91% seam. It is not the colour
+        winner — xatlas is 0.00307 with 2,382 charts; conformal is 0.0170 with 14 charts and 1.19%
+        seam. LDP sits between them: fewer charts than conformal, better colour, more seam. On the
+        cabinet, LDP is 6 charts / 1.69% seam / 0.01341; paintball remains the colour winner at
+        0.00324 / 0.39% with 27 charts.
+      </div>
+
+      <div class="callout warn" style="margin-top:14px">
+        <strong>The remaining cracks are a welding problem, not a projection problem.</strong> The
+        six ranks are depth sets, not concentric shells; they interleave at thin wings and legs.
+        Per-vertex UV welding across each rank, or a hybrid LDP layer + xatlas/ABF colour bake, is
+        the next version. The layer count is already the structural win.
+      </div>
+
+      <p class="grave-note">Code: <span class="mono">novel/layered.py</span> (per-face layers,
+        smoothing, cleanup, cube charts), <span class="mono">novel/ldp_figures.py</span>. Assets:
+        <span class="mono">out/case008/ldp_*_4096.glb</span>. Site: <span class="mono">#ldp</span>.</p>
+    </div>
+  </section>
+
   <!-- SUMMARY -->
   <section id="summary">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">25 / SUMMARY</div>
+        <div class="sec-num">26 / SUMMARY</div>
         <div>
           <h2>Four answers,<br>one trade-off.</h2>
           <p class="sub">The lab's result is not one unwrapper. It is a map of which method wins
@@ -2988,6 +3145,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>hippogriff, clean</td><td>conformal + repair</td><td class="num">0.0170</td>
           <td class="num">31.0 dB</td><td class="num ok">14</td><td class="num ok">1.19%</td>
           <td class="num ok">5.8 MB</td></tr>
+        <tr><td>hippogriff, 6-chart</td><td style="color:var(--gold2)">LDP eq</td>
+          <td class="num ok">0.01620</td><td class="num">31.46 dB</td><td class="num ok">6</td>
+          <td class="num">3.91%</td><td class="num">6.0 MB</td></tr>
         <tr><td>hippogriff, readable</td><td>Reeb anatomy</td><td class="num">0.01795</td>
           <td class="num">30.8 dB</td><td class="num ok">15</td><td class="num ok">1.11%</td>
           <td class="num">6.4 MB</td></tr>
@@ -3085,6 +3245,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>seam 5.24 → 4.97%, ΔE 0.01037 → 0.01282</td></tr>
         <tr><td>Inside-out panorama</td><td style="color:#b5544a">specialist</td>
           <td>1 chart on sphere/box; 96.6/97.5% overlap on hippo/cabinet; multi 8 20.5%</td></tr>
+        <tr><td>Layered depth</td><td style="color:var(--gold2)">win</td>
+          <td>6 charts · 187 islands · 3.91% seam · ΔE 0.01620; box cube 6 charts / 0% overlap</td></tr>
         <tr><td>Deformation</td><td style="color:var(--gold2)">done</td>
           <td>45° twist, no visible tearing at this angle; not a rig</td></tr>
         <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
@@ -3107,8 +3269,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <strong>Bottom line.</strong> Colour is solved by xatlas, not the lab. The lab's value is
         the measured trade-off: hybrid + MaxRects balanced, conformal clean, Reeb readable, cabinet
         paintball production, JPEG compact. The inside-out panorama is a one-chart win for
-        star-shaped props only. Remaining work: PBR/LOD, animation, the human study, and the splat
-        front-end.
+        star-shaped props only; layered depth turns it into a six-chart organic alternative
+        (ΔE 0.01620, 3.91% seam). Remaining work: PBR/LOD, animation, the human study, and the
+        splat front-end.
       </div>
 
       <p class="grave-note">Visuals: <span class="mono">novel/summary_figures.py</span>. All numbers
@@ -3121,7 +3284,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
   <section id="files">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">26 / REPRODUCE</div>
+        <div class="sec-num">27 / REPRODUCE</div>
         <div>
           <h2>Everything is on disk.</h2>
           <p class="sub">All paths are under <span class="mono">D:\repos\Novel</span>. The method
@@ -4134,6 +4297,10 @@ html = (TEMPLATE
         .replace("__IMG_PAN_QUALITY__", IMG_PAN_QUALITY)
         .replace("__IMG_PAN_RENDERS__", IMG_PAN_RENDERS)
         .replace("__IMG_PAN_ATLASES__", IMG_PAN_ATLASES)
+        .replace("__IMG_LDP_LAYERS__", IMG_LDP_LAYERS)
+        .replace("__IMG_LDP_RENDERS__", IMG_LDP_RENDERS)
+        .replace("__IMG_LDP_ATLASES__", IMG_LDP_ATLASES)
+        .replace("__IMG_LDP_QUALITY__", IMG_LDP_QUALITY)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 
