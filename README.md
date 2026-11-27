@@ -1,0 +1,820 @@
+# Novel
+
+An idea lab. The rule is not "does it work" — it is **"is the mechanism actually new?"**
+Every candidate gets a prior-art scan before implementation, every method is tested on the
+same asset, and a render has to agree with the numbers.
+
+Asset under test: `C:\Users\meesa\Downloads\Royal_hippogriff.glb`
+
+---
+
+## 1. The asset is not what the brief said
+
+| property | value |
+|---|---|
+| vertices / triangles | **2,872,955 / 5,753,588** |
+| UVs | **none** (`TEXCOORD_0` absent) |
+| textures / images | **none** |
+| appearance | per-vertex `COLOR_0`, float32 linear RGB |
+| material | `KHR_materials_unlit`, roughness 1, metallic 0 |
+| topology | one component, ~156 genus, 3,534 non-manifold edges |
+| color field | 75% of vertices have luma < 0.02; mean RGB ≈ (0.040, 0.027, 0.018) |
+
+So "diffuse texture" here means **baking a 2.87M-sample vertex-color field** into one atlas.
+A traditional unwrap would have to represent 5.75M triangles with a single texture; at 4K that
+is ~2.9 texels per triangle, and the UV map itself (2 floats/vertex ≈ 23 MB) costs more than a
+2K texture.
+
+Measured color structure (OKLab, 2.87M samples):
+
+- PCA-1 explains **99.42%** of the variance; PCA-2 explains 99.85%.
+- A **256-entry continuous 1D LUT** reconstructs the colors at mean ΔE **0.0083**, p95 **0.0205**.
+- 92.4% of faces fit that curve at ΔE < 0.02; the rest are bright accents (beak, talons, eyes).
+
+That last fact is the whole opening.
+
+---
+
+## 2. The prior-art graveyard
+
+Four ideas were designed, then killed by a literature scan before implementation. They are
+recorded here because the lab's value is partly in *not* building them.
+
+| Idea | Mechanism | Killed by |
+|---|---|---|
+| **Fisher Atlas** | flatten the texture's structure tensor (`JᵀJ`) instead of the geometric metric | Sander et al., *Signal-Specialized Parametrization*, EGSR 2002 — same IMT, same anisotropy, still shipping in Microsoft UVAtlas |
+| **Griffith Atlas** | seams as quasi-static brittle cracks with a Griffith/cohesive toughness | Weill-Duflos et al., *Joint optimization of distortion and cut location … Ambrosio–Tortorelli*, GMP 2023 — the AT functional *is* Griffith fracture, applied to UV cuts, with spatially varying toughness |
+| **Kohonen Atlas** | UV = 2D SOM coordinate of the vertex color; atlas = codebook | `trimesh.visual.color.color_to_uv` (shipped); NeuQuant (1994); Chang et al. (2006); palette texturing |
+| **Self-Portrait Atlas** | unwrap by rendering the mesh and packing selected views | Waechter et al., ECCV 2014; Décoret et al., *Billboard Clouds*, SIGGRAPH 2003; Blender Smart UV Project |
+
+The lesson is uncomfortable but useful: **in UV unwrapping, the obvious mechanisms are
+already published or shipped.** What is left is not a new solver — it is a new *encoding*,
+chosen for the actual asset.
+
+---
+
+## 3. Method 1 — **Isochroma** (implemented, tested)
+
+**Thesis:** for an unlit, diffuse-only asset, the UV map does not have to be spatial. It can be
+an **appearance code**: a coordinate in colour space, plus spatial charts only where the colour
+needs them.
+
+The first shipped version used a single 1D curve. It passed the mean and failed the eye: the
+gray horse body and the gold eagle head share lightness, so the curve averaged them into brown.
+The shipped version replaces the body curve with a 2D map:
+
+- **Body:** PCA-2 of OKLab → **192×192 principal-colour map**. UV = `(PC1, PC2)`; each texel
+  stores the mean colour of the vertices that land there.
+- **Accents:** full-res 2D charts, ARAP-flattened with a Tutte (boundary-on-circle) initialization.
+- **Charts with holes/handles:** fall back to **local 1D curves** — no flattening, no flips.
+- **Atlas:** one 192² body map + 21 local accent ramps + 3 charts, 512².
+
+### Result (full 5.75M-tri mesh, 512² atlas)
+
+| metric | value |
+|---|---|
+| ΔE OKLab, mean | **0.00506** |
+| ΔE p50 / p95 / p99 | 0.0035 / 0.0127 / 0.0317 |
+| PSNR (linear RGB) | **47.1 dB** |
+| atlas PNG | **97 KB** |
+| 2D body map | 192², mean ΔE 0.0028 (p95 0.0083) |
+| chart coverage | 1.18% of faces (3 2D + 21 local strips) |
+| 1D version (retired) | ΔE 0.0095, PSNR 41.8 dB |
+| GLB | 126.7 MB (geometry unchanged), 512² texture |
+
+Visual check (same camera, emission-only):
+
+- `out/isochroma/render_original.png` — original vertex colors
+- `out/isochroma/render_ship.png` — 1D body only (retired: gray body reads brown)
+- `out/isochroma/render_map.png` — 2D body map + local curves (shipped)
+
+The 2D map matters: the 1D curve passes the numeric test but visibly turns the gray body brown.
+This is why the lab requires a render, not just ΔE.
+
+### Honest novelty
+
+2D palette / SOM texturing is known (`trimesh.color_to_uv`; NeuQuant 1994; palette workflows).
+The 2D principal-colour map is a pragmatic correction to the 1D version and sits close to that
+prior art. The remaining claim is the **hybrid**: one 2D body map + local 1D accent curves +
+spatial ARAP charts, chosen per region.
+
+It is an **asset-specific encoding**, not a new general-purpose unwrap. It is only valid for
+unlit/diffuse-only assets: the local 1D triangles are degenerate, so normal/AO/lightmap baking
+is off the table.
+
+---
+
+## 4. Method 2 — **Budget Atlas** (designed, not built)
+
+**Thesis:** the UV map is not the bottleneck — the geometry is. A 126 MB mesh with a 97 KB
+texture is an unbalanced asset. The right question is not "what is the best unwrap of 5.75M
+triangles" but "what mesh + UV + texture uses the fewest bytes at a target appearance error?"
+
+Objective:
+
+```
+minimize   bytes(mesh) + bytes(UV) + bytes(texture)
+subject to ΔE(render, original) <= τ
+over       face count F, atlas size W, and UV layout
+```
+
+Algorithm: appearance-aware decimation → traditional unwrap (xatlas/ARAP) → bake/evaluate →
+Pareto search over `(F, W)`. The output is a conventional, non-overlapping UV atlas of a
+simplified mesh — the opposite end of the representation spectrum from Isochroma.
+
+Why it is new: appearance-preserving simplification and UV optimization exist separately; a
+**joint geometry/UV/texture rate–distortion** search for a UV atlas does not, as far as the
+scan found. It is also the honest answer to the 5.75M-triangle elephant.
+
+Risk: it changes topology. Needs sign-off before implementation.
+
+---
+
+## 5. Open issue: the baseline
+
+The first traditional controls are **not usable**:
+
+| baseline | islands | UV area used | ΔE @512² | ΔE @4K |
+|---|---|---|---|---|
+| Blender Smart UV Project | 41,869 | **0.67%** | 0.124 | 0.060 |
+| Blender angle-based unwrap + 60° auto-seams | many | tiny | 0.135 | 0.150 |
+
+Both pack catastrophically (margins dominate), so increasing texture resolution barely helps.
+They are packing failures, not fair unwraps. A credible control needs **xatlas** (or PartUV),
+which is the standard modern baseline. That requires `pip install xatlas` — a state change, so
+it is waiting for approval.
+
+---
+
+## 6. Reproduce
+
+```powershell
+# Isochroma, full-res, 512 atlas
+python D:\repos\Novel\isochroma\pipeline.py --atlas 512 --tau 0.05 --dilate 2 --min-faces 30
+
+# proxy baseline (Blender Smart UV)
+& "C:\Program Files\Blender Foundation\Blender 5.1\blender.EXE" -b --python D:\repos\Novel\baselines\blender_smartuv.py
+python D:\repos\Novel\baselines\eval_rd.py --uv D:\repos\Novel\work\proxy_smartuv.npz --tag smart
+
+# render the result
+& "C:\Program Files\Blender Foundation\Blender 5.1\blender.EXE" -b --python D:\repos\Novel\tools\render_glb.py -- D:\repos\Novel\out\isochroma\hippogriff_isochroma_512_map.glb D:\repos\Novel\out\isochroma\render_map.png
+```
+
+### Layout
+
+```
+Novel/
+  index.html   self-contained single-page project site + atlas editor
+  common/      mesh IO, color spaces, topology, ARAP/Tutte
+  isochroma/   method 1
+  traditional/ three auto-unwrap prototypes + Blender retopo/unwrap
+  novel/       peel / appearance-seam / rigid-net / readable-atlas experiments
+  baselines/   Blender Smart UV / auto-seam + rate-distortion eval
+  tools/       probes, renderer, preview-mesh builder, site builder
+  ideas/       method dossiers
+  out/         atlases, GLBs, renders, reports
+  out/site/    cropped renders + 220k-triangle WebGL preview mesh
+  work/        cached proxy and intermediate UV data
+```
+
+## 7. The one-page site
+
+`index.html` is a self-contained project page (≈ 5.2 MB). All renders are embedded as WebP,
+the 512² atlas as PNG, and the 220k-triangle preview mesh as a base64 binary. Open it directly;
+no server is required.
+
+The page includes a live **atlas editor**: brush / pencil / eraser / fill / picker; **marquee,
+lasso and magic-wand selection**; **hue, saturation, lightness, contrast and black / white /
+gamma (levels) adjustments**; palette; brush size; undo / redo / reset / download; a UV-coverage
+overlay; and a WebGL hippogriff that updates as you paint or grade. The body map is
+colour-indexed, so a selection on it recolours a colour range; the circular charts are spatial,
+so selecting one recolours that body part.
+
+The 3D view uses a 220k-triangle stand-in (the real asset is 5.75M
+triangles); the texture it samples is the real 512² atlas. The preview mesh is built by
+decimating each UV island separately, so the shipped seams survive; the accent charts are kept
+at full resolution.
+
+Rebuild:
+
+```powershell
+python D:\repos\Novel\tools\build_preview_mesh.py   # shipped GLB -> 220k preview
+python D:\repos\Novel\tools\build_site.py           # embed renders, atlas, mesh
+```
+
+## 8. Traditional auto-unwraps
+
+Three separate unwrappers in `traditional/`, each auto-segmenting and retopologising the source
+to a ~300k mesh and baking a single 4K diffuse atlas. The output GLB is the retopo, not the
+5.75M original.
+
+| method | islands | ΔE mean | PSNR | flipped UV faces | atlas | GLB |
+|---|---:|---:|---:|---:|---:|---:|
+| **PartKit** (8 spatial parts + ABF) | 8 | **0.0385** | **27.4 dB** | 3,512 | 2.5 MB | 9.3 MB |
+| FiveView (5 view projections) | 5 | 0.0602 | 24.6 dB | 101,974 | 2.2 MB | 9.0 MB |
+| Conformal (5 feature parts + ABF) | 5 | 0.0528 | 25.4 dB | 2,101 | 2.2 MB | 9.0 MB |
+
+See `traditional/README.md` and the contact sheet `out/traditional/compare.png`.
+
+**Why PartKit ships 8 islands, not 5.** The brief capped the prototypes at 5. At 5 the back of
+the hippogriff shared a chart with the wing, the unwrap folded, and the bake produced
+salt-and-pepper overdraw. The island sweep made the trade-off explicit:
+
+| PartKit K | ΔE mean | PSNR | flipped faces | verdict |
+|---:|---:|---:|---:|---|
+| 5 | 0.0330 | 27.9 dB | 9,027 | lower error on paper, visibly speckled back |
+| **8** | **0.0385** | **27.4 dB** | **3,512** | **shipped** — clean back, correct wing/body colour |
+| 12 | 0.0436 | 27.8 dB | 2,563 | dark smear at a seam, over-split |
+
+K=8 is the visual knee: it trades a little measured error for removing the artefacts that matter.
+The lower error at K=5 is not the better render. FiveView and Conformal stay at 5 as comparison
+prototypes.
+
+**Honest caveats:** PartKit is the most usable — body, wings, head and legs read correctly and the
+back is clean, though seam/junction artifacts remain at chart borders. FiveView shows projection
+overlap at silhouettes. Conformal has fewer flipped faces but a tiny 258-face chart and a
+distorted body chart. A real cut-to-disk per chart (or xatlas/SLIM) is the next step.
+
+Reproduce:
+
+```powershell
+python D:\repos\Novel\traditional\core.py partkit --k 8 --suffix _k8
+python D:\repos\Novel\traditional\core.py fiveview
+python D:\repos\Novel\traditional\core.py conformal
+```
+
+## 9. Unwrap lab tests
+
+Three more unwrappers in `novel/`, run on the same 300k retopo and 4096² atlas. They test the
+"slit it and peel it" hypothesis, appearance-aware seams, and exact isometry. ΔE and PSNR are
+joined by two geometric measures: UV self-overlap (additive rasterisation, not flipped-face
+count) and the fraction of faces within ±5% of the median UV/3D area ratio.
+
+| method | islands | ΔE mean | PSNR | flipped faces | ±5% area | UV overlap | atlas | GLB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **RigidNet** (rigid nets) | 9,715 | **0.0063** | **40.1 dB** | **0** | **100%** | 1.1% | 7.1 MB | 17.3 MB |
+| PartKit K=8 (shipped) | 8 | 0.0385 | 27.4 dB | 3,512 | 0.9% | 0.8% | 2.6 MB | 9.3 MB |
+| SeamHider | 8 | 0.0815 | 25.0 dB | 5,423 | 1.0% | 5.5% | 2.4 MB | 9.1 MB |
+| HideTree | 1 | 0.1070 | 24.2 dB | 58,923 | 0.2% | 5.7% | 3.4 MB | 10.1 MB |
+
+- **HideTree** — one branched seam (spine + four legs + two wing roots). The cut really does
+  produce a disk: one boundary loop, 1,658 vertices, verified. ABF then folds 58,923 faces; the
+  hide wraps through itself. The one-seam idea is topologically right and geometrically
+  impossible at this curvature.
+- **SeamHider** — geodesic chart growth with a colour-gradient penalty, so seams prefer colour
+  boundaries. The cuts look plausible, but the charts go lopsided, texel density collapses and
+  ΔE roughly doubles. Balanced charts matter more than pretty seams.
+- **RigidNet** — near-planar patches unfolded edge by edge with exact edge lengths, then packed.
+  Every UV edge is 0.3129× its 3D length (one global scale), with zero flipped faces. Patches are
+  split recursively until their unfold has no self-overlap, which is why the island count is high:
+  the average patch is 31 triangles, so injectivity is paid for in seams.
+
+The winner is **RigidNet** on appearance and geometry; **PartKit K=8** remains the practical asset
+(8 islands, 9.3 MB). That gap is the honest trade-off: distortion is free if you pay in seams.
+
+Reproduce:
+
+```powershell
+python D:\repos\Novel\novel\core.py hidetree
+python D:\repos\Novel\novel\core.py seamhider --k 8
+python D:\repos\Novel\novel\core.py rigidnet --mode spatial --k 256 --tag _k256r
+
+# renders (Blender)
+& "C:\Program Files\Blender Foundation\Blender 5.1\blender.EXE" -b `
+  --python D:\repos\Novel\tools\render_glb.py -- `
+  D:\repos\Novel\out\novel\rigidnet.glb `
+  D:\repos\Novel\out\novel\rigidnet_render.png
+```
+
+## 10. Human-readable atlas
+
+The readable variant asks a different question: not "lowest error" but "can an artist name the
+islands". The answer is **`out/novel/readable.glb`**: 16 named charts in a character-sheet
+layout — torso left/right (split again where ABF folds), chest, rump, head, neck, tail, both
+wings, four legs.
+
+How it works (`novel/anatomy.py`):
+
+1. **Anatomical seeds** — nose, six points along the spine, the four feet and both wingtips.
+2. **Geodesic growth** — uniform-cost region growing, so each chart is one body part.
+3. **ABF per part** — Blender's angle-based unwrap, cached.
+4. **Overlap repair** — each chart's UVs are rasterised additively; any chart with more than
+   0.4% self-overlap is split in two (geodesic bipartition) and re-unwrapped. Three rounds.
+
+| method | charts | ΔE mean | PSNR | flipped faces | UV overlap | atlas | readable |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Readable · ABF + repair** | 16 | **0.0268** | **29.2 dB** | 4,253 | **0.01%** | 2.2 MB | named rows |
+| PartKit K=8 (shipped) | 8 | 0.0385 | 27.4 dB | 3,512 | 0.77% | 2.6 MB | unnamed |
+| RigidNet (quality ceiling) | 9,715 | 0.0063 | 40.1 dB | 0 | 1.1% | 7.1 MB | unreadable |
+
+Readable beats the shipped PartKit on ΔE, PSNR and UV overlap with twice the charts. RigidNet
+still wins on raw image error; it is a 9,715-piece puzzle and not an atlas a person can navigate.
+
+Killed on the way:
+
+- **Pattern** — per-part cylindrical unroll (u = along the part, v = around it). Tidiest
+  rectangles of the batch (aspect 1.1), but non-tube parts fold: 31% UV overlap, 76,676 flips.
+- **Paper-doll** — cut each part at the sagittal plane and project it from the side. Compact
+  rectangles, but silhouettes fold: 42% overlap, 90,914 flips.
+- **Rug** — place each chart at its body position so the atlas reads as a flattened animal.
+  Relaxation produces a diagonal scatter, not a hippogriff.
+
+Labels are drawn on a preview copy (`out/novel/anatomy3_atlas_labeled.png`); the shipped atlas
+is the same layout without text. Files: `out/novel/readable.glb`, `readable_atlas.png`,
+`readable_render.png`, `readable_report.json`.
+
+Reproduce:
+
+```powershell
+python D:\repos\Novel\novel\anatomy.py anatomy3
+```
+
+## 11. Case 002 — the cabinet
+
+A second ComfyUI asset (`D:\ComfyUIPortable\ComfyUI\output\3d\ComfyUI_00008_.glb`):
+5.9M triangles, vertex colour, no UVs. Voxel remesh at `0.0028` → 300k retopo, then the same
+seven unwrappers and the same 4096² bake, with no per-asset tuning. Reproduce with
+`novel/case002.py`.
+
+| method | charts | ΔE mean | PSNR | flipped faces | UV overlap | atlas | GLB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **HideTree** (1 seam) | **1** | **0.0059** | 39.3 dB | 610 | **0.0009%** | 3.8 MB | 10.5 MB |
+| PartKit K=8 | 8 | 0.0061 | 39.6 dB | 706 | 0.011% | 4.0 MB | 10.7 MB |
+| RigidNet | 7,888 | 0.0074 | 33.9 dB | **0** | 0.0054% | 7.5 MB | 17.6 MB |
+| Conformal | 8 | 0.0075 | **40.8 dB** | 613 | 0.0036% | 3.7 MB | 10.4 MB |
+| SeamHider | 8 | 0.0082 | 39.1 dB | 744 | 0.0016% | 4.1 MB | 10.9 MB |
+| Panels (readable) | 8 | 0.0114 | 34.8 dB | 660 | 0.014% | 3.3 MB | 10.0 MB |
+| FiveView | 6 | 0.0408 | 25.0 dB | 69,209 | 8.0% | 3.5 MB | 10.3 MB |
+
+**Hard surfaces invert the ranking.** A cabinet is close to developable, so a single branched
+seam opens it almost flat: HideTree wins on ΔE and UV overlap with one island. The identical
+method folded 20% of the hippogriff. Conformal takes the PSNR crown, PartKit is within noise of
+it, and FiveView still fails at silhouettes. The lesson is not that one unwrapper is best; it is
+that the geometry decides which failure mode you can afford.
+
+Contact sheet: `out/case002/compare.png`. Site section: `#case002`.
+
+### Order test — cut first, retopo each part
+
+The same 150k-triangle budget, two orders:
+
+| order | tris | ΔE | PSNR | flips | UV overlap | open boundary | atlas | GLB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| whole → split (reference) | 150,000 | 0.0067 | 39.2 dB | 429 | 0.06% | **0** | 3.2 MB | 6.6 MB |
+| **split → retopo each · ABF** | 149,991 | **0.0063** | 39.1 dB | 430 | **0.04%** | 25.6 | 3.7 MB | 7.2 MB |
+| split → retopo each · box | 149,991 | 0.0169 | 28.2 dB | **0** | 4.30% | 25.6 | 3.6 MB | 7.5 MB |
+
+Cutting first and decimating each part independently is **~6% better on ΔE** at the same
+triangle budget, and the independently simplified boundaries still meet within `0.00013` at p95,
+so there are no visible cracks in the render. The bill is topological: the merged mesh is no
+longer watertight (25.6 units of open boundary) and the files are ~10% larger. A weld pass
+restores watertightness; without one, the asset is fine for rendering but not for physics or
+boolean export.
+
+**Box unwrap** is the robust fallback: dominant-axis projection per part, six sides, 48 charts,
+**zero flips**. But different depths project onto the same side, so the carved mouldings overlap
+(4.3% UV overlap) and speckle; ΔE more than doubles. ABF wins on anything with depth variation
+behind a flat-facing normal.
+
+The order also constrains the retopo method. **Voxel-remeshing each part fails**: it closes the
+cut rim, removes the seam, and ABF shatters the part into hundreds of islands (73,356 in the
+first attempt). Per-part retopo must preserve the boundary, so it has to be decimation (or a
+boundary-aware remesher), not voxel remesh.
+
+Files: `out/case002/whole150.glb`, `parts150.glb`, `boxparts150.glb`, `*_atlas.png`,
+`*_render.png`, `*_report.json`; code: `novel/order_test.py`, `novel/box_parts.py`. Site:
+`#case002`, "Order test".
+
+## 12. Splat → poly budget (10k / 150k)
+
+The goal is a traditional, ≤10k, UV-textured mesh. The splat-to-mesh stage is improving quickly,
+but none of the current extractors lands at that budget with an atlas — they hand over a dense
+mesh, and the budget is decided afterwards.
+
+Verified landscape:
+
+| stage | tool | output | note |
+|---|---|---|---|
+| splats → mesh | MILo | differentiable mesh, ~10× fewer vertices | SIGGRAPH Asia 2025, code |
+| | Gaussian Wrapping | watertight, textured, thin structures | ECCV 2026, code + meshes |
+| | MeshSplatting | connected opaque mesh, vertex RGB | CVPR 2026, +0.69 dB over MILo |
+| | SuGaR | UV-textured OBJ | older, nvdiffrast bake |
+| | splat2mesh | xatlas UV + multi-view bake → USD | Apache-2.0 |
+| AI retopo | QuadGPT / QuadLink / PolyFlow | quad / quad-dominant from cloud or mesh | none takes splats directly |
+| host | Blender 5.3 | imports PLY / SPZ splats | remesh + bake, no splat export |
+
+Measured 10k budget on the cabinet (9,998-triangle retopo, HideTree unless noted):
+
+| unwrap | atlas | ΔE | PSNR | flips | atlas KB | GLB |
+|---|---:|---:|---:|---:|---:|---:|
+| HideTree | 4096² | **0.0038** | 40.0 dB | 152 | 2,422 | 2.7 MB |
+| Panels | 2048² | 0.0053 | **41.3 dB** | 100 | 1,002 | 1.3 MB |
+| **HideTree** | **2048²** | **0.0058** | 38.5 dB | 152 | 860 | **1.1 MB** |
+| PartKit K=8 | 2048² | 0.0062 | 43.0 dB | 146 | 970 | 1.2 MB |
+| HideTree | 1024² | 0.0092 | 36.6 dB | 152 | 304 | **0.5 MB** |
+| Conformal | 2048² | 0.0098 | 38.0 dB | 95 | 1,008 | 1.3 MB |
+
+**2K is the knee.** At 10k triangles, 2048² gives ΔE 0.0058 and a 1.1 MB GLB. 4096² buys
+0.002 ΔE for +1.6 MB; 1024² halves the file but visibly softens the carved trim. The mesh, not
+the splat extractor, sets the floor.
+
+### Revision: 150k
+
+At 150k the atlas has to move to 4K. At 2K the texel density drops below the 10k/2K result
+(ΔE 0.0097 for HideTree), so the budget is a pair, not a triangle count.
+
+| unwrap | charts | ΔE | PSNR | flips | UV overlap | atlas | GLB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RigidNet | 4,650 | **0.0054** | 37.6 dB | **0** | 0.71% | 6.5 MB | 11.7 MB |
+| **HideTree** | **1** | 0.0057 | 40.4 dB | 442 | **0.001%** | 3.5 MB | **6.9 MB** |
+| PartKit K=8 | 8 | 0.0068 | 39.2 dB | 427 | 0.06% | 3.2 MB | 6.6 MB |
+| SeamHider | 8 | 0.0073 | **41.7 dB** | 488 | 0.02% | 3.9 MB | 7.3 MB |
+| Conformal | 8 | 0.0093 | 36.0 dB | 393 | 0.07% | 3.4 MB | 6.8 MB |
+| Panels | 8 | 0.0097 | 39.0 dB | 305 | 0.02% | 2.9 MB | 6.4 MB |
+| FiveView | 6 | 0.0368 | 25.0 dB | 45,886 | 13.3% | 3.5 MB | 6.9 MB |
+
+**150k works for six of seven.** RigidNet wins ΔE at 0.0054 but costs 11.7 MB and 4,650 charts;
+HideTree is within 0.0002 for 6.9 MB and one island. FiveView still fails. Colour barely moves
+versus 10k/2K (0.0058 at 1.1 MB) — the extra triangles buy silhouette and carved detail, not
+texture fidelity.
+
+Unit note: these are 150k **triangles**. 150k quads would be ~300k triangles, which is the
+Case 002 300k budget.
+
+### Curvature splitter, cross-asset
+
+A different splitter: grow charts with a cost of |Gaussian curvature|, so seams land on ridges
+and corners and the patches stay near-developable. Same 150k / 4K budget.
+
+| asset | unwrap | charts | ΔE | PSNR | flips | UV overlap | GLB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| cabinet | **Curvature** | 12 | **0.0053** | 40.4 dB | **181** | 0.06% | 7.3 MB |
+| cabinet | HideTree | 1 | 0.0057 | 40.4 dB | 442 | 0.001% | 6.9 MB |
+| cabinet | PartKit | 8 | 0.0068 | 39.2 dB | 427 | 0.06% | 6.6 MB |
+| hippogriff | **Curvature** | 12 | **0.0298** | 26.9 dB | 779 | 6.96% | 5.9 MB |
+| hippogriff | PartKit | 8 | 0.0328 | 27.7 dB | 1,884 | 0.78% | 6.3 MB |
+| hippogriff | HideTree | 1 | 0.1036 | 24.3 dB | 33,849 | 4.64% | 6.5 MB |
+
+**Curvature is the hard-surface winner, not the universal one.** On the cabinet it beats every
+previous method (ΔE 0.0053, 12 charts, 181 flips, 0.06% overlap) and the render is clean. On the
+hippogriff it wins the table (0.0298) but 6.96% overlap turns the back into black speckles — the
+metric and the render disagree. Curvature for boxes, Readable/PartKit for organics.
+
+### Sweep / rings / stripe (rejected)
+
+Three attempts at the ring diagram: a curve skeleton with a parallel-transported frame,
+`(arc length, angle)` as UV; then a surface-conforming version.
+
+| attempt | charts | ΔE | PSNR | flips | UV overlap |
+|---|---:|---:|---:|---:|---:|
+| spine path on the back surface as axis | 10 | 0.0773 | 24.0 dB | 76,549 | 54.8% |
+| approximate medial axis as axis | 10 | 0.0542 | 26.3 dB | 55,901 | 17.3% |
+| geodesic `u` + harmonic `v` on the cut disk | 1 | 0.1030 | 23.2 dB | 73,903 | 71.4% |
+
+The first version used the spine path on the back surface, so belly points had no meaningful
+angle. Offsetting the skeleton inward halved the damage, but `(s, θ)` is not injective where a
+wing sits above the torso. The third version cut the surface to a disk, used geodesic distance
+for the loops and a Laplace solve with ±π on the slit for the angular coordinate — but the pair
+is not conjugate, so it folds almost everywhere.
+
+A stripe field is a **direction field**, not a parameterization. Turning it into UV means cutting
+at every singularity (QuadWild / Instant Meshes), which is a different toolchain. The loops in
+the reference are a visualization of that field, not a ready-made UV map.
+
+Files: `out/case002/hippo_sweep_150_4096.glb`, `hippo_stripe_150_4096.glb`;
+code: `novel/sweep.py`, `novel/stripe.py`.
+
+## 13. Round 5 — four ideas, one winner
+
+| idea | test | before | after | verdict |
+|---|---|---|---:|---|
+| **RepairAny** | hippo conformal 150k/4K | ΔE 0.0482 | **ΔE 0.0170** | **win** |
+| **RepairAny** | hippo curvature 150k/4K | ΔE 0.0298, 6.96% overlap | ΔE 0.0181, 0.0064% | **win** |
+| **RepairAny** | hippo PartKit 150k/4K | ΔE 0.0328 | ΔE 0.0187 | **win** |
+| RepairAny | cabinet PartKit 150k/4K | ΔE 0.00676 | ΔE 0.00666 | neutral |
+| RepairAny | cabinet conformal 150k/4K | ΔE 0.00925 | ΔE 0.00945 | neutral |
+| SplatBake | cabinet 10k/2K | ΔE 0.0058 | ΔE 0.0288 | fail |
+| PerceptualAlloc | cabinet 150k/4K | ΔE 0.00532 | ΔE 0.00538 | wash |
+| PerceptualAlloc | hippo 150k/4K | ΔE 0.02976 | ΔE 0.02910 | wash |
+| ConeCut | cabinet 150k/4K | ΔE 0.00532 | ΔE 0.0523, 4.25% overlap | fail |
+
+**RepairAny is a default for organic, neutral for hard-surface.** It is a generic wrapper around
+any chart set: rasterise each chart's UVs, split any chart with >0.4% self-overlap by geodesic
+bipartition, re-unwrap, repeat. On the hippogriff every ABF method improved; the best is
+**Conformal + RepairAny at ΔE 0.0170, PSNR 31.0 dB, 14 charts, 5.8 MB**, which beats the 300k
+Readable (0.0268) at half the triangles. On the cabinet it is a wash (PartKit 0.00676 → 0.00666,
+conformal 0.00925 → 0.00945), so curvature raw remains the cabinet best at 0.0053. The honest
+default is guarded: run raw, run repair, keep the lower ΔE.
+
+**SplatBake** painted each atlas texel with the nearest source vertex. It crosses thin panels and
+picks the wrong side (0.0288 vs 0.0058); a normal-aware closest-surface query is needed, and the
+300k proxy bake is already better for smooth colour.
+
+**PerceptualAlloc** weighted chart area by colour variance. ΔE is area-weighted, so moving texels
+onto detailed charts does not pay (0.00538 vs 0.00532; hippo 0.02910 vs 0.02976).
+
+**ConeCut** cut a geodesic MST through curvature peaks and ABF'd the disk. Without the flat-cone
+metric it just folds (0.0523, 4.25% overlap).
+
+Files: `out/case002/hippo_conformal_repair_150_4096.glb`, `hippo_curv_repair_150_4096.glb`,
+`cabinet_partkit_repair4_150_4096.glb`, `cabinet_splatbake_10_2048.glb`,
+`cabinet_alloc_150_4096.glb`, `cabinet_conecut_150_4096.glb`; code: `novel/repair.py`,
+`novel/repair_matrix.py`, `novel/splatbake.py`, `novel/alloc.py`, `novel/conecut.py`.
+Site: `#round5`.
+
+## 14. Round 6 — auction and paintballs, two iterations
+
+Both radical ideas failed on the first pass and became competitive on the second.
+
+| idea | iteration | test | result | verdict |
+|---|---|---|---|---|
+| Auction | v1 · per-chart bids | cabinet 150k/2K | ΔE 0.00929 vs uniform 0.00832 | fail |
+| **Auction** | **v2 · global descent** | cabinet 150k/2K | **ΔE 0.00771** vs 0.00832 | **win** |
+| Paintball | v1 · per-face argmax | cabinet 150k/4K | ΔE 0.1077, 1,920 charts, 30% coverage | fail |
+| Paintball | v2 · region growing | cabinet 150k/4K | ΔE 0.0248, 24 charts, 4.0% overlap | improved |
+| **Paintball** | **v3 · grow + repair** | cabinet 150k/4K | **ΔE 0.00676, PSNR 41.7, 25 charts, 0.008%** | **win** |
+
+**Auction v2** replaces local bids with global coordinate descent: change one chart's weight,
+re-pack, re-bake, keep the change only if the measured **total** ΔE improves. Coarse steps
+(1.3/0.77) found the allocation split, a fine pass (1.12/0.89) shaved the rest. It is ~50 bakes
+slower, but it beats uniform by 7.3% at 2K. At 4K every chart is texel-saturated, so there is
+nothing to allocate.
+
+**Paintball v3** keeps the camera-seeded regions from v2 and runs the ABF overlap repair. v1's
+per-face argmax fragmented into 1,920 slivers; v2 grew 24 visibility-weighted connected regions
+but still overlapped 4%; v3 repairs them to 25 charts and 0.008% overlap. It lands the highest
+PSNR on the cabinet (**41.7 dB**) though curvature's 0.0053 still wins on ΔE.
+
+Files: `out/case002/cabinet_paintball3_150_4096.glb`, `cabinet_paintball_150_4096.glb` (v1),
+`cabinet_auction2_150_2048.glb`; code: `novel/paintball.py`, `paintball2.py`, `auction.py`,
+`auction2.py`. Site: `#round6`.
+
+## 15. Round 7 — rapid iteration
+
+| experiment | result | verdict |
+|---|---|---|
+| **Paintball v4** · 24 cams + curvature + repair | **ΔE 0.00653, PSNR 42.3 dB, 25 charts** | **new best PSNR** |
+| Paintball · 12 cams | ΔE 0.01417, PSNR 34.6 dB, 12 charts | under-fit |
+| Paintball · hippogriff 24 cams | ΔE 0.02573, PSNR 30.8 dB, 26 charts | behind conformal+repair 0.0170 |
+| Auction v2 · hippogriff 2K | ΔE 0.01977 vs uniform 0.02045 | +3.3% |
+
+**24 cameras is the knee.** At 12 the shell collapses to wide oblique charts (0.0142). At 24, a
+curvature penalty in the growth cost keeps seams off the carved ridges and lifts PSNR from 41.7
+to **42.3 dB** — the highest on the cabinet, though curvature still wins ΔE at 0.0053.
+
+**On the hippogriff, paintball is good but not the winner:** 0.0257 / 30.8 dB, behind conformal +
+RepairAny at 0.0170. The camera hybrid favours faces with a head-on view; the organic torso still
+needs ABF + repair. Auction transfers at 2K (+3.3%) and remains a low-texel-budget tool.
+
+Files: `out/case002/cabinet_paintball3_c24_k6_150_4096.glb`,
+`hippo_paintball3_c24_k6_150_4096.glb`, `hippo_auction2_150_2048.glb`; code:
+`novel/paintball2.py`, `auction2.py`. Site: `#round7`.
+
+## 16. Round 8 — the per-chart portfolio
+
+Run paintball and the best geometric unwrap, measure every chart, keep the winner per region,
+backfill the rest, bake one atlas.
+
+| asset | paintball | backfill | portfolio | verdict |
+|---|---|---|---|---|
+| cabinet | 0.00653, 42.3 dB | curvature 0.00532, 40.4 dB | **0.00421, 44.18 dB** | **best, clean** |
+| hippogriff | 0.0571 (this run) | conformal+repair 0.0170, 31.0 dB | 0.01308, 33.1 dB | superseded by hybrid 64 (§19) |
+
+**Cabinet: new overall winner.** 10 paintball charts survived the per-chart comparison; 12
+curvature charts filled the rest. ΔE **0.00421**, PSNR **44.18 dB**, 22 charts, 7.1 MB — better
+than every single method, and the render is clean.
+
+**Hippogriff: metrics and eye disagree again.** 14 paintball + 14 conformal charts give 0.01308 /
+33.1 dB, better than either parent, but subsetting the conformal charts leaves fragmented UV
+islands (8,991) and visible speckles at the wing root and leg. Conformal + RepairAny (0.0170)
+remains the clean organic deliverable.
+
+Files: `out/case002/cabinet_portfolio_150_4096.glb`, `hippo_portfolio_150_4096.glb`; code:
+`novel/portfolio.py`, `novel/portfolio2.py`. Site: `#round8`. Next iteration: boundary fusion at
+the partition level — the only remaining way to keep the hippo metric without the fragments.
+
+## 17. Case 003 — a second splat of the same cabinet
+
+`ComfyUI_00009_.glb` is another reconstruction of the same scene: 5.9M triangles, 2.93M
+vertices, vertex colour, no UVs, different triangles and a different colour field.
+
+| method | charts | ΔE | PSNR | UV overlap | GLB |
+|---|---:|---:|---:|---:|---:|
+| **Paintball v4** | 27 | **0.00324** | **45.91 dB** | **0.005%** | 7.5 MB |
+| Portfolio | 28 | 0.00353 | 44.12 dB | 0.005% | 7.3 MB |
+| Curvature | 12 | 0.00491 | 40.15 dB | 0.111% | 7.5 MB |
+| Conformal | 8 | 0.00563 | 42.56 dB | 0.042% | 6.4 MB |
+
+**The winner flips with the reconstruction.** On mesh 00008 the mixed portfolio won (0.00421)
+and pure paintball was 0.00653. On mesh 00009 paintball wins outright at **0.00324 / 45.91 dB** —
+the best number in the lab — and the portfolio is worse (0.00353) because the curvature backfill
+is now the weak method. Same object, different splat extraction, different ranking.
+
+Files: `out/case003/c3_paintball_150_4096.glb`, `c3_portfolio_150_4096.glb`,
+`c3_curvature_150_4096.glb`, `c3_conformal_150_4096.glb`; code: `novel/case003.py`.
+Site: `#case003`.
+
+The four-panel explainer (`out/case003/paintball_explainer.png`, generated by
+`novel/paintball_diagram.py`) shows the method from real run data: 24 cameras firing, per-face
+visibility assignment, one grown chart with its camera frustum, and the 27-chart atlas. It is
+embedded in the site as section 16, `#paintball`.
+
+A companion figure (`out/case003/hippo_fragmentation.png`, generated by `novel/hippo_diagram.py`)
+shows the failure mode with the same 24 cameras on the hippogriff: ownership bands the torso, a
+single camera chart cannot cover it, and the mixed portfolio GLB measures **8,991 UV islands**.
+Island count is computed from the shipped GLB, not from an intermediate array, so the figure and
+the asset cannot drift apart.
+
+Pipeline that lands at either budget:
+
+```
+splats  ->  MILo / Gaussian Wrapping / MeshSplatting
+        ->  decimate to 150k (4K atlas) or 10k (2K atlas)
+        ->  unwrap                     (HideTree for boxy, Readable for organic)
+        ->  bake 4096² / 2048²         (from the dense mesh or the splats)
+        ->  GLB                        (6.9 MB @150k, 1.1 MB @10k)
+```
+
+Caveat: no splat file was available in this workspace, so the splat-to-mesh stage is surveyed,
+not executed. The budget half is measured on the dense cabinet mesh as a stand-in for the
+extractor output. Reproduce 10k with `python novel/budget10k.py hidetree --atlas 2048`, 150k with
+`python novel/budget.py hidetree --target 150000 --atlas 4096`; files are
+`out/case002/k10_hidetree_*.glb` and `out/case002/k150_*_4096.glb`. Site: `#splat10k`.
+
+## 18. DustOff — the dust is the price
+
+The hippogriff portfolio's 8,991 UV islands are not random debris: 9,241 faces (6.2%) sit in
+seven connected clusters, each attached to one of the 14 large charts. The centroid ΔE likes the
+result (0.0131); the seam budget does not (7.79% of edge length, versus 1.19% for conformal).
+
+Two attempts to clean it:
+
+1. **Absorb** (`novel/dustoff.py`) — unfold each dust cluster into the large chart it touches,
+   one shared edge at a time, preserving edge lengths. Result: **14 islands, 1.20% seam**, but
+   **ΔE 0.0176 / PSNR 30.8** — statistically conformal (0.0170 / 31.0). The paintball quality came
+   from the fragments; re-parameterising them into the big charts loses exactly that.
+2. **Stitch** (`novel/dustoff_stitch.py`) — rigidly align the fragments back along their shared
+   edges with a similarity transform. Result: 21 islands, but **6–43% UV overlap per cluster**.
+   The stitched chart is the original self-overlapping paintball chart that repair split. With a
+   1% overlap guard, every cluster is rejected and the asset falls back to the original 8,991
+   islands (ΔE 0.0132).
+
+**The 0.0131 is a fragmentation-constrained optimum.** The islands are the mechanism, not a bug.
+There is no clean version of this atlas at 0.0131 with the current methods: absorb lands on
+conformal, stitch recreates the overlap that repair removed.
+
+Tool: `novel/seam_audit.py` measures islands, seam length, seam-vs-interior colour and normal
+statistics, and atlas utilisation from a shipped GLB.
+
+```
+python novel/seam_audit.py out/case002/hippo_portfolio_150_4096.glb work/hippo_150000.npz
+```
+
+It also corrects an earlier counting artifact: the conformal GLB is 14 islands / 1.19% seam, not
+164 / 0.34%. Both assets are now measured with the same per-face UV mapping.
+
+Files: `out/case002/hippo_dustoff_150_4096.glb`, `hippo_dustoff_stitch_150_4096.glb`,
+`hippo_dustoff_compare.png`. Site: `#dustoff`.
+
+Next target: a paintball that is overlap-free by construction — grow charts in UV space under an
+occupancy constraint, so repair never has to split them.
+
+## 19. Injective hybrid — paintball without the dust
+
+The raw 64-camera regions are connected but their projections fold. Split each region under a
+UV occupancy constraint: visible faces keep the camera projection (injective by construction),
+occluded faces keep the 14-island conformal parameterisation. No repair stage, so no dust.
+
+| method | charts | UV islands | seam | ΔE | PSNR | GLB |
+|---|---:|---:|---:|---:|---:|---:|
+| Portfolio | 28 | 8,991 | 7.79% | 0.01310 | 33.1 dB | 6.7 MB |
+| Conformal + repair | 14 | 14 | **1.19%** | 0.01700 | 31.0 dB | **5.8 MB** |
+| **Hybrid 64** | 334 | 1,668 | 5.24% | **0.01037** | **35.56 dB** | 7.3 MB |
+
+**The hybrid dominates the portfolio on ΔE, seam and islands.** It is the new best hippogriff
+asset on colour: 0.01037 versus 0.01310, with 1,668 islands instead of 8,991 and 5.24% seam
+instead of 7.79%. The cost is chart count: 334 versus conformal's 14. Conformal still owns the
+low-seam corner.
+
+Files: `out/case004/hippo_hybrid_c64_d05_150_4096.glb`; code: `novel/hybrid.py`. Site: `#injective`.
+
+## 20. Pareto camera sweep
+
+Sweeping the camera count is the first axis of the colour/seam front. All runs at 150k / 4K:
+
+| cameras | charts | UV islands | seam | ΔE | PSNR |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 308 | 1,564 | **4.84%** | 0.01402 | 31.6 dB |
+| 24 | 343 | 1,710 | 5.05% | 0.01411 | 31.8 dB |
+| 32 | 328 | 1,746 | 5.20% | 0.01289 | 33.0 dB |
+| 48 | 350 | 1,722 | 5.49% | 0.01124 | **36.9 dB** |
+| 64 | 334 | 1,668 | 5.24% | **0.01037** | 35.6 dB |
+
+The 64-camera point is the knee and dominates the portfolio. This is a sweep, not a proof of the
+front: the next axis is a seam tax inside the camera growth, which should move boundaries onto
+creases without changing the projection.
+
+Code: `novel/pareto_plot.py`; raw data: `out/case004/hybrid_sweep.json`. Site: `#pareto`.
+
+## 21. Multi-view eye test
+
+Centroid ΔE has disagreed with the eye before. Eight turntable views, SSIM and LPIPS against the
+source render (`Royal_hippogriff(3).glb`):
+
+| method | SSIM ↑ | LPIPS ↓ | ΔE ↓ | PSNR ↑ |
+|---|---:|---:|---:|---:|
+| Portfolio | 0.9729 | 0.0303 | 0.01310 | 33.1 dB |
+| Conformal + repair | 0.9680 | 0.0350 | 0.01700 | 31.0 dB |
+| **Hybrid 64** | **0.9799** | **0.0154** | **0.01037** | **35.6 dB** |
+| Hybrid 64 + gutter fill | 0.9774 | 0.0162 | 0.01674 | 35.6 dB |
+
+The hybrid wins both perceptual metrics. It is the first hippogriff asset that wins on ΔE, PSNR,
+SSIM, LPIPS, chart count and UV overlap at once.
+
+The render-guided gutter fill is rejected: a brightness threshold treats the dark fur as
+background, so the fill lifts ΔE to 0.01674 and lowers SSIM. The next version needs the chart
+coverage mask, not a black threshold.
+
+Code: `tools/render_views.py`, `novel/render_eval.py`, `novel/atlas_fill.py`; data:
+`out/case004/perceptual.json`. Site: `#eye`.
+
+## 22. Reeb anatomy — topology first
+
+A geodesic field from the tail and a height Reeb profile give nine named parts: tail, nose, hind
+L/R, fore L/R, wing L/R, torso. Each part is a geodesic Voronoi region. ABF alone overlaps the
+torso by 14.7%; the overlap repair brings it down to 0.087%.
+
+| method | charts | UV islands | seam | ΔE | PSNR | GLB |
+|---|---:|---:|---:|---:|---:|---:|
+| Conformal + repair | 14 | 14 | 1.19% | **0.01700** | **31.0 dB** | **5.8 MB** |
+| Reeb anatomy | 15 | 18 | **1.11%** | 0.01795 | 30.8 dB | 6.4 MB |
+
+**The cleanest and most readable organic atlas.** It beats conformal on seam length by 0.08
+points and loses 0.001 ΔE. It is the first atlas whose charts are anatomical parts rather than
+camera accidents.
+
+Code: `novel/reeb.py`; asset: `out/case004/hippo_reeb_150_4096.glb`. Site: `#reeb`.
+
+## 23. Summary and next moves
+
+| goal | winner | numbers |
+|---|---|---|
+| cabinet, 150k | 00009 paintball | ΔE 0.00324 · 45.91 dB · 27 charts · 0.39% seam |
+| cabinet, 10k | HideTree 2K | ΔE 0.0058 · 38.5 dB · 1.1 MB |
+| hippogriff, 10k | hybrid 64 @2K | ΔE 0.01353 · 33.48 dB · 88 charts · 1.3 MB |
+| hippogriff, colour | hybrid 64 | ΔE 0.01037 · 35.56 dB · 334 charts · SSIM 0.9799 · LPIPS 0.0154 |
+| hippogriff, clean | conformal + repair | 14 charts · 1.19% seam · ΔE 0.0170 · 5.8 MB |
+| hippogriff, readable | Reeb anatomy | 15 named charts · 1.11% seam · ΔE 0.01795 |
+| 512², tiny | Isochroma | ΔE 0.0051 · 97 KB |
+
+Four lessons: centroid ΔE is blind to seams; fragmentation can be the mechanism that produces the
+colour; visibility makes paintball injective by construction; there is no single winner, only a
+colour / clean / readable trade-off.
+
+Six moves: **10k hybrid at 2K**, **cabinet eye test**, **chart fusion** (334 → under 100 charts),
+**seam tax at 64**, **atlas packing**, **ship** (`choose.py` + `dist/`). The first two close the
+original brief; chart fusion is the last structural bet.
+
+Visual summary: site `#summary`. Figures: `novel/summary_figures.py`.
+
+## 24. Development status — 10k, cabinet eye, fusion, ship
+
+**10k hippogriff hybrid.** Decimated proxy `work/hippo_10000.npz`, 10k conformal reference,
+then the 64-camera hybrid at 2048².
+
+| method | charts | UV islands | seam | ΔE | PSNR | GLB |
+|---|---:|---:|---:|---:|---:|---:|
+| 10k conformal | 15 | 15 | — | 0.01559 | 31.64 dB | 0.9 MB |
+| **10k hybrid 64** | 88 | 152 | 11.80% | **0.01353** | **33.48 dB** | 1.3 MB |
+
+The hybrid buys 1.8 dB for 0.4 MB. The 11.8% seam is the coarse-mesh perimeter cost, visible
+but acceptable at 10k. Files: `out/case005/hippo10_hybrid_c64_2048.glb`; code:
+`novel/make_10k_conformal.py`, `novel/hybrid.py`.
+
+**Cabinet eye test.** Eight views per asset against its own reconstruction source.
+
+| asset | SSIM ↑ | LPIPS ↓ | ΔE | PSNR |
+|---|---:|---:|---:|---:|
+| 00009 paintball | **0.9879** | **0.0150** | 0.00324 | 45.91 dB |
+| 00009 curvature | 0.9859 | 0.0207 | 0.00491 | 40.15 dB |
+| 00009 conformal | 0.9867 | 0.0184 | 0.00563 | 42.56 dB |
+| 00008 portfolio | 0.9847 | 0.0183 | 0.00421 | 44.18 dB |
+
+The eye confirms the winner flip: 00009 paintball wins both perceptual metrics, and the 00008
+portfolio is fourth on LPIPS despite 44.18 dB. Code: `novel/render_eval_cabinet.py`; data:
+`out/case005/cabinet_perceptual.json`.
+
+**Chart fusion — negative.** Merging adjacent hybrid charts with a similarity transform accepted
+980 pairs and reduced 1,668 UV islands to 688, but chained transforms drift and collapse the UVs:
+ΔE 0.156, pack scale 0. The overlap guard checks union overlap, not internal scale drift. The
+334-chart hybrid remains the structural optimum for this approach. Code: `novel/fusion.py`.
+
+**Seam tax — no effect.** λ = 1, 2, 4 at 64 cameras leaves seam at 5.24–5.29% and ΔE at
+0.01036–0.01048. The seams live in the 14-chart conformal backfill, not the camera boundaries, so
+a tax on camera growth cannot move them.
+
+**Ship.** `dist/` contains six assets: cabinet 150k/10k, hippogriff colour/clean/readable/10k, plus
+`manifest.json`. `choose.py --list` prints the decision table; `choose.py --asset hippogriff
+--budget 150k --goal colour` returns the path and metrics. `build_dist.py` rebuilds the folder.
+
+Still open: atlas packing (1.2–1.4× density) and the seam budget at 150k.

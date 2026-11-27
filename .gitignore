@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+work/
+out/
+tools/gv/node_modules/
+dist/*.glb
+*.blend1
