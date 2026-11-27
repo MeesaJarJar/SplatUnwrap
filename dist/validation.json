@@ -21,6 +21,24 @@
     "messages": []
   },
   {
+    "file": "cabinet_150k_packed.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "messages": [
+      {
+        "severity": 2,
+        "code": "UNSUPPORTED_EXTENSION",
+        "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'."
+      },
+      {
+        "severity": 2,
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused."
+      }
+    ]
+  },
+  {
     "file": "cabinet_150k_vertex.glb",
     "errors": 0,
     "warnings": 0,
@@ -33,6 +51,24 @@
     "warnings": 0,
     "infos": 0,
     "messages": []
+  },
+  {
+    "file": "hippo_10k_packed.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "messages": [
+      {
+        "severity": 2,
+        "code": "UNSUPPORTED_EXTENSION",
+        "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'."
+      },
+      {
+        "severity": 2,
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused."
+      }
+    ]
   },
   {
     "file": "hippo_10k_vertex.glb",
@@ -68,6 +104,24 @@
     "warnings": 0,
     "infos": 0,
     "messages": []
+  },
+  {
+    "file": "hippo_150k_packed.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "messages": [
+      {
+        "severity": 2,
+        "code": "UNSUPPORTED_EXTENSION",
+        "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'."
+      },
+      {
+        "severity": 2,
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused."
+      }
+    ]
   },
   {
     "file": "hippo_150k_readable.glb",

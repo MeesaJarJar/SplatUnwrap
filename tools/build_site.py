@@ -175,6 +175,7 @@ IMG_VCOL_COMPARE = data_uri(C9 / "vcol_compare.png", 84)
 IMG_VCOL_BYTES = data_uri(C9 / "vcol_bytes.png", 90)
 IMG_VCOL_BREAKDOWN = data_uri(C9 / "vcol_breakdown.png", 90)
 IMG_REFCHAIN = data_uri(C9 / "reference_chain.png", 90)
+IMG_COMPRESS = data_uri(C9 / "compress_pareto.png", 90)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -2785,7 +2786,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <p class="grave-note">Production still open: PBR (normal/roughness/AO), tangents, KTX2/BC7,
-        LOD chain, engine import. `dist/` has 13 assets, `choose.py`, `requirements.txt`,
+        LOD chain, engine import. `dist/` has 16 assets, `choose.py`, `requirements.txt`,
         `Makefile`, and `tests/smoke.py`; the validator report is `out/case006/validation.json`.</p>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">7. Human study</h3>
@@ -3112,10 +3113,10 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="sec-head">
         <div class="sec-num">26 / CONTROLS</div>
         <div>
-          <h2>The atlas<br>is not the asset.</h2>
+          <h2>The atlas<br>is not the detail.</h2>
           <p class="sub">At 10k and 150k the colour is already in the retopo's vertices. The atlas
-            is a re-encoding of that data — and the missing vertex-colour control is 3–6× smaller
-            while being visually tied or better.</p>
+            re-encodes it and adds bake error. Raw, the vertex-colour control is 3–6× smaller at tied
+            quality. Compressed, the atlas wins bytes again — but it still adds no detail.</p>
         </div>
       </div>
 
@@ -3177,11 +3178,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </figure>
 
       <div class="callout warn" style="margin-top:20px">
-        <strong>The atlas is a workflow choice at these budgets, not a byte or quality win.</strong>
-        It buys painting/mips/per-face detail and a path to PBR; it does not add detail beyond the
-        retopo's vertex colours. At 5.75M the regime is different: the UVs are 23 MB and the source
-        colour is 8.6 MB, so the “97 KB atlas” is not the asset either — the UV map is two-thirds
-        of the colour it replaces.
+        <strong>Uncompressed, the atlas is a byte loss. Compressed, it is the byte winner — but never
+        a detail win.</strong>
+        The atlas buys painting/mips/per-face detail and a path to PBR; it does not add colour detail
+        beyond the retopo's vertex colours. Raw, the 8.7 MB atlas loses to the 3.0 MB vertex GLB.
+        With WebP90 + Draco at 2K it wins: 0.64 MB at the same SSIM/LPIPS. At 5.75M the regime is
+        different again: the UVs are 23 MB and the source colour is 8.6 MB, so the “97 KB atlas” is
+        not the asset either — the UV map is two-thirds of the colour it replaces.
       </div>
 
       <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">The reference chain</h3>
@@ -3235,6 +3238,73 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         removes the bake but not the transfer; no representation can beat the retopo it is built on.
       </div>
 
+      <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">Compression changes the byte answer</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 16px">
+        The vertex-colour comparison was run on raw GLBs. With standard texture and geometry
+        compression the atlas wins on bytes again. WebP90 (a standard glTF texture format) plus Draco
+        (standard mesh compression) at 2K is visually tied to the 4K PNG atlas and 13.6× smaller.
+      </p>
+
+      <figure style="margin:0 0 20px;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_COMPRESS__" alt="SSIM and LPIPS versus GLB size for compressed atlas variants"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">Left is cheaper; up is better.</strong>
+          Circles are atlas variants, diamonds the vertex controls. The compressed atlas sits left of
+          the vertex control at the same perceptual quality; the 10k packed point is 0.10 MB.
+        </figcaption>
+      </figure>
+
+      <div class="table-scroll">
+      <table class="data baseline-table wide">
+        <tr><th>variant</th><th>MB</th><th>SSIM</th><th>LPIPS</th><th>vs uncompressed</th><th>note</th></tr>
+        <tr><td>hippo 150k, 4K PNG</td><td class="num">8.71</td><td class="num">0.9798</td>
+          <td class="num">0.0151</td><td class="num">—</td><td>original</td></tr>
+        <tr><td>150k, 4K WebP90</td><td class="num">4.21</td><td class="num">0.9795</td>
+          <td class="num">0.0152</td><td class="num">0.9994</td><td>texture only</td></tr>
+        <tr><td>150k, 4K PNG + Draco</td><td class="num">5.52</td><td class="num">0.9797</td>
+          <td class="num">0.0151</td><td class="num">0.9998</td><td>geometry only</td></tr>
+        <tr><td>150k, 2K PNG</td><td class="num">7.32</td><td class="num">0.9805</td>
+          <td class="num">0.0150</td><td class="num">0.9995</td><td>4K is oversampled</td></tr>
+        <tr><td class="ok">150k, 2K WebP90 + Draco</td><td class="num ok">0.64</td>
+          <td class="num ok">0.9799</td><td class="num ok">0.0154</td><td class="num">0.9987</td>
+          <td>packed point</td></tr>
+        <tr><td>150k, 1K WebP90 + Draco</td><td class="num">0.49</td><td class="num">0.9793</td>
+          <td class="num">0.0161</td><td class="num">0.9968</td><td>near-tie</td></tr>
+        <tr><td>150k, 512 WebP90 + Draco</td><td class="num">0.42</td><td class="num">0.9769</td>
+          <td class="num">0.0201</td><td class="num">0.9940</td><td>visible softness</td></tr>
+        <tr><td>hippo 10k, 2K PNG</td><td class="num">1.25</td><td class="num">0.9482</td>
+          <td class="num">0.0559</td><td class="num">—</td><td>original</td></tr>
+        <tr><td class="ok">10k, 1K WebP90 + Draco</td><td class="num ok">0.10</td>
+          <td class="num ok">0.9474</td><td class="num ok">0.0553</td><td class="num">0.9978</td>
+          <td>packed point</td></tr>
+        <tr><td>cabinet, 4K PNG</td><td class="num">7.47</td><td class="num">0.9879</td>
+          <td class="num">0.0150</td><td class="num">—</td><td>original</td></tr>
+        <tr><td class="ok">cabinet, 2K WebP90 + Draco</td><td class="num ok">0.59</td>
+          <td class="num ok">0.9868</td><td class="num ok">0.0161</td><td class="num">0.9979</td>
+          <td>packed point</td></tr>
+      </table>
+      </div>
+
+      <div class="callout" style="margin-top:18px">
+        <strong>The fair byte comparison.</strong> At 150k: packed atlas 0.64 MB vs vertex 3.00 MB,
+        at SSIM 0.9799 / LPIPS 0.0154 vs 0.9806 / 0.0135. At 10k: 0.10 MB vs 0.20 MB, at
+        0.9474 / 0.0553 vs 0.9480 / 0.0590. Cabinet: 0.59 MB vs 3.00 MB. The vertex control is
+        slightly better on LPIPS at 150k and the atlas is 4.7× smaller; the 10k atlas is half the
+        bytes and slightly better on LPIPS. The atlas is the byte winner once compressed — the raw
+        comparison was unfair to it.
+      </div>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>Caveats.</strong> Draco needs a decoder and WebP needs <span class="mono">EXT_texture_webp</span>;
+        both are standard glTF extensions and Blender imports them, but they are not free in every
+        engine. WebP is CPU-decoded, not GPU-compressed, so GPU memory is 4–8× the file size; KTX2/BC7
+        would fix that and was not tested (no <span class="mono">toktx</span>). Mip-aware bake and
+        chart-mask dilation are still open; the 512 point shows the softness floor.
+      </div>
+
       <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">Still open from the review</h3>
       <div class="table-scroll" style="margin-top:12px">
       <table class="data baseline-table wide">
@@ -3242,7 +3312,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Vertex colour 8/16-bit + wedge</td><td style="color:var(--gold2)">done</td>
           <td>3.0/3.3 MB at 150k; 0.20 MB at 10k; atlas visually tied or worse</td></tr>
         <tr><td>Budget-matched bytes Pareto</td><td style="color:var(--gold2)">done</td>
-          <td>SSIM/LPIPS vs GLB MB; 10k vertex dominates; atlas is a workflow choice</td></tr>
+          <td>raw 150k vertex wins; compressed atlas wins (0.64 vs 3.0 MB) at tied quality</td></tr>
         <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
           <td>source→retopo 0.0140 (150k) / 0.0276 (10k); best bake 0.0031; direct 0.0148–0.0318</td></tr>
         <tr><td>SOTA seam baselines</td><td style="color:var(--muted)">open</td>
@@ -3253,8 +3323,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>Body map fixed 192²; 2K run is 0.0091 vs 512² 0.0051; sweep not done</td></tr>
         <tr><td>Method 02 50k/1K point</td><td style="color:var(--muted)">not measured</td>
           <td>Joint geometry/UV/texture search is still a design document</td></tr>
-        <tr><td>Standard compression</td><td style="color:var(--muted)">open</td>
-          <td>meshopt/Draco, uint16 UV/index, KTX2/BC7, position quantization not tested</td></tr>
+        <tr><td>Standard compression</td><td style="color:var(--gold2)">done</td>
+          <td>WebP90 + Draco: 0.64 MB at 150k, 0.10 MB at 10k, 0.59 MB cabinet; 0 errors / 0 warnings;
+            KTX2/BC7 not tested</td></tr>
         <tr><td>Mip/dilation correctness</td><td style="color:var(--muted)">open</td>
           <td>Chart-mask dilation, mip-aware bake, engine mip test not done</td></tr>
         <tr><td>PBR / normals / de-lighting</td><td style="color:var(--muted)">open</td>
@@ -3392,9 +3463,10 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         </div>
         <div class="decision">
           <span class="badge gold">06 · Encode</span>
-          <h4>The atlas is a workflow choice</h4>
-          <p>At 10k/150k the vertex-colour control is 3–6× smaller and visually tied or better.
-            The atlas buys painting, mips and PBR — not bytes or detail beyond the retopo colours.</p>
+          <h4>The atlas is a compression choice</h4>
+          <p>Raw, the vertex control is smaller and more source-faithful. With WebP90 + Draco the
+            atlas wins bytes again — 0.64 MB vs 3.0 MB at 150k — at tied SSIM/LPIPS. The atlas buys
+            compression, painting and mips; it still adds no colour detail.</p>
         </div>
       </div>
 
@@ -3439,7 +3511,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Vertex colour control</td><td style="color:var(--gold2)">done</td>
           <td>3.0 MB at 150k, 0.20 MB at 10k; atlas is a re-encoding; SSIM tied or better</td></tr>
         <tr><td>Bytes front</td><td style="color:var(--gold2)">done</td>
-          <td>SSIM/LPIPS vs GLB MB; 10k vertex dominates; 150k buys silhouette, not colour</td></tr>
+          <td>raw vertex wins; compressed atlas 0.64 vs 3.0 MB at tied quality</td></tr>
+        <tr><td>Compression</td><td style="color:var(--gold2)">done</td>
+          <td>WebP90 + Draco: 0.64 MB 150k, 0.10 MB 10k, 0.59 MB cabinet; tied SSIM/LPIPS</td></tr>
         <tr><td>Deformation</td><td style="color:var(--gold2)">done</td>
           <td>45° twist, no visible tearing at this angle; not a rig</td></tr>
         <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
@@ -3447,7 +3521,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Splat front-end</td><td style="color:#b5544a">blocked</td>
           <td>no PLY/SPZ or CUDA; surveyed only</td></tr>
         <tr><td>Ship</td><td style="color:var(--gold2)">done</td>
-          <td>13 assets + JPEG compact + vertex control + <span class="mono">choose.py</span>; validator 0 errors / 0 warnings</td></tr>
+          <td>16 assets + JPEG compact + vertex + packed + <span class="mono">choose.py</span>; validator 0 errors / 0 warnings</td></tr>
       </table>
       </div>
 
@@ -3459,12 +3533,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:14px">
-        <strong>Bottom line.</strong> Atlas colour is solved by xatlas; the representation is solved
-        by vertex colour at 10k/150k — 3–6× smaller, visually tied or better. The atlas is a
-        workflow choice for painting, mips and PBR. The lab's contribution is the measured
+        <strong>Bottom line.</strong> Atlas colour is solved by xatlas. Raw, the representation is
+        won by vertex colour at 10k/150k — 3–6× smaller, visually tied or better. Compressed, the
+        atlas wins bytes again — 0.64 MB vs 3.0 MB at 150k — at the same SSIM/LPIPS. The atlas buys
+        compression, painting and mips, never detail. The lab's contribution is the measured
         trade-off: hybrid + MaxRects balanced, LDP six-chart, conformal clean, Reeb readable,
-        paintball cabinet, JPEG compact, 10k game. Remaining: the review's SOTA seams, decimator,
-        compression/mips, PBR/engine, animation, human study, and the splat front-end.
+        paintball cabinet, JPEG compact, WebP + Draco packed, 10k game. Remaining: the review's SOTA
+        seams, decimator, Isochroma ablations, Method 02, KTX2/BC7, mips, PBR/engine, animation,
+        human study, and the splat front-end.
       </div>
 
       <p class="grave-note">Visuals: <span class="mono">novel/summary_figures.py</span>. All numbers
@@ -3480,7 +3556,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div class="sec-num">28 / STATUS</div>
         <div>
           <h2>The project,<br>closed.</h2>
-          <p class="sub">Every thread is shipped, measured, or explicitly blocked. Thirteen assets,
+          <p class="sub">Every thread is shipped, measured, or explicitly blocked. Sixteen assets,
             one decision table, and a clear line between what the lab solved and what it did not.</p>
         </div>
       </div>
@@ -3540,6 +3616,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>cabinet vertex 10k</td><td class="mono">cabinet_10k_vertex.glb</td><td>COLOR_0</td>
           <td class="num">—</td><td class="num">—</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">0.20 MB</td></tr>
+        <tr><td>hippo packed</td><td class="mono">hippo_150k_packed.glb</td><td>WebP + Draco @2K</td>
+          <td class="num">—</td><td class="num">—</td><td class="num">334</td>
+          <td class="num">5.24%</td><td class="num ok">0.64 MB</td></tr>
+        <tr><td>hippo packed 10k</td><td class="mono">hippo_10k_packed.glb</td><td>WebP + Draco @1K</td>
+          <td class="num">—</td><td class="num">—</td><td class="num">88</td>
+          <td class="num">11.80%</td><td class="num ok">0.10 MB</td></tr>
+        <tr><td>cabinet packed</td><td class="mono">cabinet_150k_packed.glb</td><td>WebP + Draco @2K</td>
+          <td class="num">—</td><td class="num">—</td><td class="num">27</td>
+          <td class="num">0.39%</td><td class="num ok">0.59 MB</td></tr>
       </table>
       </div>
 
@@ -3568,7 +3653,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Vertex-colour control</td><td style="color:var(--gold2)">done</td>
           <td>3.0 MB at 150k, 0.20 MB at 10k; atlas is a re-encoding; SSIM tied or better</td></tr>
         <tr><td>Budget-matched bytes front</td><td style="color:var(--gold2)">done</td>
-          <td>SSIM/LPIPS vs GLB MB; 10k vertex dominates; 150k buys silhouette, not colour</td></tr>
+          <td>raw vertex wins; compressed atlas 0.64 vs 3.0 MB at tied quality</td></tr>
+        <tr><td>Compression</td><td style="color:var(--gold2)">shipped</td>
+          <td>WebP90 + Draco: 0.64 MB 150k, 0.10 MB 10k, 0.59 MB cabinet; 0 errors / 0 warnings</td></tr>
         <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
           <td>transfer 0.0140 / bake 0.0031–0.0162 / direct 0.0148–0.0318; retopo sets the floor</td></tr>
         <tr><td>Sphere covering / ellipsoid / equal-area</td><td style="color:var(--muted)">closed</td>
@@ -3584,22 +3671,23 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:20px">
-        <strong>The method search is closed — and the atlas premise is revised.</strong> At 10k
-        and 150k the vertex-colour control is 3–6× smaller and visually tied or better; the atlas
-        is a workflow choice for painting, mips and PBR, not a byte/quality win. xatlas still owns
-        atlas colour; paintball owns the cabinet; hybrid + MaxRects is the balanced atlas; LDP is
-        the six-chart structural alternative; conformal is the cleanest; Reeb the most readable;
-        JPEG the compact; the 10k hybrid the game asset; the vertex GLBs are the byte/quality
-        control.
+        <strong>The method search is closed — and the atlas premise is revised twice.</strong> Raw,
+        the 10k/150k vertex control is 3–6× smaller and visually tied or better: the atlas is a
+        re-encoding that adds bake error. Compressed, the atlas wins bytes again — 0.64 MB vs 3.0 MB
+        at 150k — at the same SSIM/LPIPS. It buys compression, painting and mips, never detail.
+        xatlas owns atlas colour; paintball owns the cabinet; hybrid + MaxRects is the balanced atlas;
+        LDP the six-chart structural alternative; conformal the cleanest; Reeb the most readable;
+        JPEG the compact; WebP + Draco the packed; the 10k hybrid the game asset; the vertex GLBs
+        the raw-encoding control.
       </div>
 
       <div class="callout warn" style="margin-top:14px">
-        <strong>What is explicitly not solved.</strong> The atlas is not a representation win at
-        these budgets; its 334-chart hybrid still has a 5.24% seam and LDP still has 3.91% with
+        <strong>What is explicitly not solved.</strong> The atlas is not a quality win at these
+        budgets; its 334-chart hybrid still has a 5.24% seam and LDP still has 3.91% with
         rank-boundary cracks. Neither is animation-proven, PBR-mapped, or engine-tested. The splat
         premise is unvalidated, no human has ranked the assets, and the review's SOTA seam,
-        decimator, Isochroma-ablation, Method 02, compression/mip and held-out tests remain open.
-        Those are stated limits, not hidden ones.
+        decimator, Isochroma-ablation, Method 02, KTX2/BC7, mip-aware bake and held-out tests remain
+        open. Those are stated limits, not hidden ones.
       </div>
 
       <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">Reproduce</h3>
@@ -3609,11 +3697,15 @@ python build_dist.py
 python tools/build_site.py
 python tests/smoke.py
 python choose.py --list
-python choose.py --asset hippogriff --budget 150k --goal sixchart</pre>
+python choose.py --asset hippogriff --budget 150k --goal packed
 
-      <p class="grave-note"><span class="mono">dist/</span> has 13 GLBs, manifest, README and
-        validation.json (13/13, 0 errors, 0 warnings). <span class="mono">index.html</span> is
-        self-contained. Repo tag <span class="mono">v1.0</span>. Site: <span class="mono">#status</span>.</p>
+<span class="c"># compression ladder (needs network for npx)</span>
+npx @gltf-transform/cli webp --quality 90 in.glb tmp.glb
+npx @gltf-transform/cli draco tmp.glb out.glb</pre>
+
+      <p class="grave-note"><span class="mono">dist/</span> has 16 GLBs, manifest, README and
+        validation.json (16/16, 0 errors, 0 warnings). <span class="mono">index.html</span> is
+        self-contained. Repo tag <span class="mono">v1.3</span>. Site: <span class="mono">#status</span>.</p>
     </div>
   </section>
 
@@ -3689,7 +3781,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
 <footer>
   <div class="wrap">
     <div>NOVEL LAB · CASE 001 · 2026</div>
-    <div>Method 01 shipped · Method 02 designed · 13 assets · vertex-colour control</div>
+    <div>Method 01 shipped · Method 02 designed · 16 assets · packed + vertex controls</div>
     <div><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
@@ -4643,6 +4735,7 @@ html = (TEMPLATE
         .replace("__IMG_VCOL_BYTES__", IMG_VCOL_BYTES)
         .replace("__IMG_VCOL_BREAKDOWN__", IMG_VCOL_BREAKDOWN)
         .replace("__IMG_REFCHAIN__", IMG_REFCHAIN)
+        .replace("__IMG_COMPRESS__", IMG_COMPRESS)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 

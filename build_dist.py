@@ -88,6 +88,24 @@ ASSETS = {
         method="vertex colour 8-bit", de=None, psnr=None,
         charts=0, seam=0, overlap=0, mb=0.2,
         note="0.20 MB no UV/texture"),
+    "hippo_150k_packed.glb": dict(
+        src=ROOT / "out/case009/compress/hippo150_2k_webp_draco.glb",
+        asset="hippogriff", budget="150k", goal="packed",
+        method="hybrid + WebP90 + Draco @2K", de=None, psnr=None,
+        charts=334, seam=5.24, overlap=0.037, mb=0.64,
+        note="0.64 MB; SSIM 0.9799 / LPIPS 0.0154; needs Draco + WebP"),
+    "hippo_10k_packed.glb": dict(
+        src=ROOT / "out/case009/compress/hippo10_1k_webp_draco.glb",
+        asset="hippogriff", budget="10k", goal="packed",
+        method="hybrid + WebP90 + Draco @1K", de=None, psnr=None,
+        charts=88, seam=11.80, overlap=0.19, mb=0.10,
+        note="0.10 MB; SSIM 0.9474 / LPIPS 0.0553; needs Draco + WebP"),
+    "cabinet_150k_packed.glb": dict(
+        src=ROOT / "out/case009/compress/cabinet150_2k_webp_draco.glb",
+        asset="cabinet", budget="150k", goal="packed",
+        method="paintball + WebP90 + Draco @2K", de=None, psnr=None,
+        charts=27, seam=0.39, overlap=0.005, mb=0.59,
+        note="0.59 MB; SSIM 0.9868 / LPIPS 0.0161; needs Draco + WebP"),
 }
 
 

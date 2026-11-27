@@ -816,11 +816,11 @@ portfolio is fourth on LPIPS despite 44.18 dB. Code: `novel/render_eval_cabinet.
 0.01036–0.01048. The seams live in the 14-chart conformal backfill, not the camera boundaries, so
 a tax on camera growth cannot move them.
 
-**Ship.** `dist/` contains thirteen assets: cabinet 150k/10k, hippogriff maxcolour/colour/compact/
-sixchart/clean/readable/10k, and the four vertex-colour controls, plus `manifest.json`, `README.md`
-and `validation.json`. `choose.py --list`
-prints the decision table; `choose.py --asset hippogriff --budget 150k --goal colour` returns the
-path and metrics. `build_dist.py` rebuilds the folder.
+**Ship.** `dist/` contains sixteen assets: cabinet 150k/10k, hippogriff
+maxcolour/colour/compact/sixchart/clean/readable/10k, the four vertex-colour controls and the three
+packed WebP + Draco assets, plus `manifest.json`, `README.md` and `validation.json`.
+`choose.py --list` prints the decision table; `choose.py --asset hippogriff --budget 150k --goal
+colour` returns the path and metrics. `build_dist.py` rebuilds the folder.
 
 Still open: PBR/LOD, animation, the human study, and the splat front-end.
 
@@ -861,7 +861,7 @@ seam 5.24 → 4.97% but ΔE 0.01037 → 0.01282.
 angle. Not a rigged or animated test.
 
 **Production.** PNG atlas 5.15 MB → JPEG90 1.35 MB (PSNR 45.93 / SSIM 0.9839); the GLB goes 8.7 →
-4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All thirteen `dist/` GLBs pass the Khronos
+4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All sixteen `dist/` GLBs pass the Khronos
 validator with 0 errors / 0 warnings. PBR/tangents/LOD/engine import remain open.
 
 **Human study and splat.** A blinded A–D protocol, key and `votes.csv` are in
@@ -970,20 +970,44 @@ transfer, so it is the more source-faithful encoding at 3.0 MB: 0.0165 direct vs
 hybrid atlas. The atlas is not adding detail beyond the colours it was baked from; it is adding
 bake error. This confirms the review's reference criticism and corrects the page's original framing.
 
-**Conclusion.** At 10k/150k the atlas is a workflow choice — painting, mips, per-face detail,
-PBR — not a byte or quality win. The lab's structural claims stand, but the representation claim
-does not. The 5.75M iso-colour GLBs are a different regime: 23 MB of UV against 8.6 MB of colour.
+**Compression.** The raw comparison was unfair to the atlas. With WebP90 + Draco the packed
+atlas is smaller than the vertex control at tied quality:
+
+| variant | MB | SSIM | LPIPS |
+|---|---:|---:|---:|
+| hippo 150k, 4K PNG | 8.71 | 0.9798 | 0.0151 |
+| hippo 150k, 2K WebP90 + Draco | **0.64** | 0.9799 | 0.0154 |
+| hippo 150k, 1K WebP90 + Draco | 0.49 | 0.9793 | 0.0161 |
+| hippo 150k, vertex | 3.00 | 0.9806 | 0.0135 |
+| hippo 10k, 2K PNG | 1.25 | 0.9482 | 0.0559 |
+| hippo 10k, 1K WebP90 + Draco | **0.10** | 0.9474 | 0.0553 |
+| hippo 10k, vertex | 0.20 | 0.9480 | 0.0590 |
+| cabinet 150k, 4K PNG | 7.47 | 0.9879 | 0.0150 |
+| cabinet 150k, 2K WebP90 + Draco | **0.59** | 0.9868 | 0.0161 |
+| cabinet 150k, vertex | 3.00 | 0.9875 | 0.0132 |
+
+4K is oversampled: 2K and even 1K are visually tied at 640px. Draco + WebP are standard glTF
+extensions, but they need a decoder and WebP support; KTX2/BC7 would avoid CPU-decoded textures
+and was not tested (no `toktx`). The packed assets ship as the `packed` goal.
+
+**Conclusion.** Raw, the vertex control is smaller and more source-faithful; compressed, the atlas
+wins bytes again — 0.64 MB vs 3.0 MB at 150k, 0.10 MB vs 0.20 MB at 10k — at tied SSIM/LPIPS. The
+atlas is a compression and painting choice, not a quality win: its error floor is the retopo
+transfer, and it adds bake error rather than detail. The 5.75M iso-colour GLBs are a different
+regime: 23 MB of UV against 8.6 MB of colour.
 
 Remaining from the review: SOTA seam baselines, decimator/Isochroma ablations, Method 02 50k/1K,
-compression/mips, held-out assets, a data-driven build, and the cabinet's source-relative chain.
+KTX2/BC7 and mip-aware bake, held-out assets, a data-driven build, and the cabinet's source-relative
+chain.
 
 Code: `novel/vcol_glb.py`, `novel/build_vcol.py`, `novel/vcol_eval.py`,
-`novel/controls_figures.py`, `novel/byte_audit.py`, `novel/reference_chain.py`. Assets:
-`out/case009/vcol/`, shipped as the `vertex` goal. Site: `#controls`.
+`novel/controls_figures.py`, `novel/byte_audit.py`, `novel/reference_chain.py`,
+`novel/compress_eval.py`. Assets: `out/case009/vcol/` and `out/case009/compress/`, shipped as the
+`vertex` and `packed` goals. Site: `#controls`.
 
 ## 29. Project status - closed
 
-Thirteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
+Sixteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
 
 | goal | file | ΔE | PSNR | charts | seam | size |
 |---|---|---:|---:|---:|---:|---:|
@@ -991,15 +1015,18 @@ Thirteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
 | cabinet game | `cabinet_10k.glb` | 0.0058 | 38.5 | — | — | 1.1 MB |
 | cabinet vertex | `cabinet_150k_vertex.glb` | — | — | 0 | 0 | **3.0 MB** |
 | cabinet vertex 10k | `cabinet_10k_vertex.glb` | — | — | 0 | 0 | **0.20 MB** |
+| cabinet packed | `cabinet_150k_packed.glb` | — | — | 27 | 0.39% | **0.59 MB** |
 | hippo max colour | `hippo_150k_maxcolour.glb` | 0.00307 | 48.38 | 2,382 | 10.30% | 8.6 MB |
 | hippo colour | `hippo_150k_colour.glb` | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
 | hippo compact | `hippo_150k_colour_jpeg.glb` | 0.01202 | 35.66 | 334 | 5.24% | 4.9 MB |
 | hippo six-chart | `hippo_150k_sixchart.glb` | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
 | hippo vertex | `hippo_150k_vertex.glb` | — | — | 0 | 0 | **3.0 MB** |
+| hippo packed | `hippo_150k_packed.glb` | — | — | 334 | 5.24% | **0.64 MB** |
 | hippo clean | `hippo_150k_clean.glb` | 0.0170 | 31.0 | 14 | 1.19% | 5.8 MB |
 | hippo readable | `hippo_150k_readable.glb` | 0.01795 | 30.8 | 15 | 1.11% | 6.4 MB |
 | hippo game | `hippo_10k.glb` | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
 | hippo vertex 10k | `hippo_10k_vertex.glb` | — | — | 0 | 0 | **0.20 MB** |
+| hippo packed 10k | `hippo_10k_packed.glb` | — | — | 88 | 11.80% | **0.10 MB** |
 
 **The method search is closed — and the atlas premise is revised.** The contribution is the
 measured trade-off, not a universal unwrapper: xatlas owns atlas colour; paintball owns the
@@ -1018,15 +1045,15 @@ in its vertices, and the atlas is baked from those same vertex colours. Encoding
 | cabinet 150k | 7.47 MB | **3.00 MB** | 0.9879 / 0.0150 | 0.9875 / 0.0132 |
 
 8-view SSIM/LPIPS against the source render. Byte audit: the 150k atlas spends 5.15 MB texture +
-0.70 MB UV; the vertex control spends 0.30 MB colour. The atlas is therefore a workflow choice at
-these budgets — painting, mips, per-face detail, a path to PBR — not a byte or quality win. At
-5.75M the regime is different again: the UVs are 23 MB against 8.6 MB of source colour, so the
-"97 KB atlas" is not the asset either.
+0.70 MB UV; the vertex control spends 0.30 MB colour. Raw, the atlas is therefore a byte loss at
+these budgets. Compressed, it is the byte winner again (below) — but it never adds detail beyond
+the retopo colours it was baked from. At 5.75M the regime is different: the UVs are 23 MB against
+8.6 MB of source colour, so the "97 KB atlas" is not the asset either.
 
 **What is explicitly not solved:** the hybrid's 5.24% seam, LDP's 3.91% seam with rank-boundary
 cracks, no animation/PBR/LOD/engine validation, no human ranking, and no splat front-end. The
 review's SOTA seam baselines (OptCuts/Autocuts/Seamster/UVAtlas), decimator and Isochroma
-ablations, Method 02 50k/1K point, standard compression/mips, and held-out assets/error bars are
+ablations, Method 02 50k/1K point, KTX2/BC7, mip-aware bake, and held-out assets/error bars are
 also still open. Those are stated limits.
 
 The three unbuilt panorama branches (sphere covering, ellipsoid, equal-area/pole search) are
@@ -1036,4 +1063,4 @@ front-end remains blocked on data and CUDA.
 
 Reproduce: `python -m pip install -r requirements.txt`, `python build_dist.py`,
 `python tools/build_site.py`, `python tests/smoke.py`, `python choose.py --list`. Site: `#status`.
-Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.1`.
+Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.3`.

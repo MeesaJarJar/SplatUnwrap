@@ -180,5 +180,47 @@
     "mb": 0.2,
     "note": "0.20 MB no UV/texture",
     "file": "cabinet_10k_vertex.glb"
+  },
+  "hippo_150k_packed.glb": {
+    "asset": "hippogriff",
+    "budget": "150k",
+    "goal": "packed",
+    "method": "hybrid + WebP90 + Draco @2K",
+    "de": null,
+    "psnr": null,
+    "charts": 334,
+    "seam": 5.24,
+    "overlap": 0.037,
+    "mb": 0.64,
+    "note": "0.64 MB; SSIM 0.9799 / LPIPS 0.0154; needs Draco + WebP",
+    "file": "hippo_150k_packed.glb"
+  },
+  "hippo_10k_packed.glb": {
+    "asset": "hippogriff",
+    "budget": "10k",
+    "goal": "packed",
+    "method": "hybrid + WebP90 + Draco @1K",
+    "de": null,
+    "psnr": null,
+    "charts": 88,
+    "seam": 11.8,
+    "overlap": 0.19,
+    "mb": 0.1,
+    "note": "0.10 MB; SSIM 0.9474 / LPIPS 0.0553; needs Draco + WebP",
+    "file": "hippo_10k_packed.glb"
+  },
+  "cabinet_150k_packed.glb": {
+    "asset": "cabinet",
+    "budget": "150k",
+    "goal": "packed",
+    "method": "paintball + WebP90 + Draco @2K",
+    "de": null,
+    "psnr": null,
+    "charts": 27,
+    "seam": 0.39,
+    "overlap": 0.005,
+    "mb": 0.59,
+    "note": "0.59 MB; SSIM 0.9868 / LPIPS 0.0161; needs Draco + WebP",
+    "file": "cabinet_150k_packed.glb"
   }
 }
