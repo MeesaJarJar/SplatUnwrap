@@ -158,6 +158,11 @@ IMG_CAMCURVE = data_uri(C6 / "camera_curve.png", 90)
 IMG_DEFORM = data_uri(C6 / "deform_compare.png", 84)
 IMG_HUMAN = data_uri(C6 / "human_study/sheet.png", 84)
 
+C7 = ROOT / "out/case007"
+IMG_PAN_RENDERS = data_uri(C7 / "panorama_renders.png", 84)
+IMG_PAN_ATLASES = data_uri(C7 / "panorama_atlases.png", 84)
+IMG_PAN_QUALITY = data_uri(C7 / "panorama_quality.png", 90)
+
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
     (ROOT / "out/isochroma/atlas_512_map.png").read_bytes()).decode("ascii")
@@ -609,6 +614,7 @@ footer a:hover{color:var(--gold)}
       <a href="#eye">Eye test</a>
       <a href="#reeb">Reeb</a>
       <a href="#round11">Round 11</a>
+      <a href="#panorama">Panorama</a>
       <a href="#summary">Summary</a>
       <a href="#files">Files</a>
     </nav>
@@ -2808,11 +2814,137 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
     </div>
   </section>
 
+  <!-- PANORAMA -->
+  <section id="panorama">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">24 / PANORAMA</div>
+        <div>
+          <h2>The view<br>from inside.</h2>
+          <p class="sub">One interior centre, rays in every direction, equirectangular UV. It is a
+            star-shaped parameterisation: a one-chart miracle on a sphere or closed box, and a folded
+            mess on a limbed character or an open cabinet.</p>
+        </div>
+      </div>
+
+      <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_PAN_QUALITY__" alt="Panorama UV overlap and Delta E by variation"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The shape decides everything.</strong>
+          Sphere and closed box: under 3% overlap, ΔE ≈ 0.001. Hippogriff and cabinet from one
+          centre: 96–97% overlap. Multi-centre helps, but only to 20%.
+        </figcaption>
+      </figure>
+
+      <div class="table-scroll" style="margin-top:22px">
+      <table class="data baseline-table wide">
+        <tr><th>variation</th><th>charts</th><th>UV overlap</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><td style="color:var(--gold2)">sphere · single</td><td class="num">1</td>
+          <td class="num ok">0.16%</td><td class="num ok">0.00115</td><td class="num ok">46.35 dB</td>
+          <td class="num">1.5 MB</td></tr>
+        <tr><td style="color:var(--gold2)">closed box · single</td><td class="num">1</td>
+          <td class="num">3.04%</td><td class="num ok">0.000925</td><td class="num ok">55.15 dB</td>
+          <td class="num">0.2 MB</td></tr>
+        <tr><td>hippogriff · single</td><td class="num">1</td><td class="num bad">96.57%</td>
+          <td class="num bad">0.07150</td><td class="num">24.11 dB</td><td class="num">6.1 MB</td></tr>
+        <tr><td>cabinet · single</td><td class="num">1</td><td class="num bad">97.48%</td>
+          <td class="num bad">0.19477</td><td class="num">13.66 dB</td><td class="num">7.4 MB</td></tr>
+        <tr><td>hippogriff · multi 8</td><td class="num">16</td><td class="num">20.51%</td>
+          <td class="num">0.03752</td><td class="num">27.19 dB</td><td class="num">7.8 MB</td></tr>
+        <tr><td>hippogriff · parts 8</td><td class="num ok">9</td><td class="num bad">41.86%</td>
+          <td class="num">0.05496</td><td class="num">25.53 dB</td><td class="num">5.6 MB</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The condition</h3>
+      <p class="sub" style="max-width:72ch;margin-bottom:20px">The map is a bijection only when the
+        surface is <strong>star-shaped</strong> from the centre: every ray hits it exactly once. The
+        valid centres are the surface's <strong>kernel</strong>. Ray-casting the actual assets:</p>
+
+      <div class="metrics" style="margin-bottom:22px">
+        <div class="metric"><div class="v">100%</div><div class="k">sphere / closed box first-hit</div></div>
+        <div class="metric"><div class="v">25.7%</div><div class="k">hippogriff first-hit</div></div>
+        <div class="metric"><div class="v">30.7%</div><div class="k">cabinet first-hit</div></div>
+        <div class="metric"><div class="v">1.3–28%</div><div class="k">Reeb parts first-hit</div></div>
+      </div>
+
+      <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_PAN_RENDERS__" alt="Six panorama variations rendered"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">Six variations.</strong>
+          Sphere and box are clean; the single-centre hippogriff/cabinet speckle; the multi-centre
+          hippogriff improves but does not clean; the part-level version is worse.
+        </figcaption>
+      </figure>
+
+      <figure style="margin:24px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_PAN_ATLASES__" alt="Six panorama UV atlases"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The same six UV maps.</strong>
+          Sphere: a checker panorama. Box: six face bands. Single-centre real assets: folded, dark
+          bands. Multi-centre: 16 overlapping patches. Parts: 9 patches, still folded.
+        </figcaption>
+      </figure>
+
+      <div class="decisions" style="margin-top:28px">
+        <div class="decision">
+          <span class="badge gold">01 · Star-shaped</span>
+          <h4>One chart is real</h4>
+          <p>A sphere or closed box gets 1 chart, 1 wrap seam, 2 poles and under 3% overlap.
+            ΔE ≈ 0.001. This is the cleanest possible structural result — better than xatlas's
+            2,382 charts, if the shape allows it.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">02 · Limbed</span>
+          <h4>One centre folds</h4>
+          <p>The hippogriff is first-hit from only 25.7% of the centroid. A single panorama
+            overwrites the other 74%; 96.6% UV overlap. The cabinet is 30.7% / 97.5% because of
+            the open door and interior.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">03 · Poles</span>
+          <h4>Equirectangular has two singularities</h4>
+          <p>The top and bottom of the panorama collapse to points; the box's top face shows the
+            artifact. A cube map (6 gnomonic faces) removes the poles at the cost of six charts.</p>
+        </div>
+        <div class="decision">
+          <span class="badge gold">04 · Fix</span>
+          <h4>Convex parts or many centres</h4>
+          <p>The multi-centre prototype reaches 16 charts but 20.5% overlap; the part-level version
+            is 9 charts / 41.9%. A true convex decomposition plus per-part panorama, or many more
+            centres with connected assignment and UV welding, is the next version.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:20px">
+        <strong>Verdict: a structural specialist, not a replacement.</strong> The inside-out
+        panorama is the best possible unwrap for a star-shaped prop — one chart, one island, no
+        visibility selection. It is not a colour win on the hippogriff or cabinet, and the
+        multi-centre version is not yet competitive with xatlas or the hybrid. The next honest test
+        is a convex-decomposition + panorama run, not more single-centre variants.
+      </div>
+
+      <p class="grave-note">Code: <span class="mono">novel/panorama.py</span> (single, multi,
+        part assignment), <span class="mono">novel/panorama_diag.py</span> (star-shapedness),
+        <span class="mono">novel/panorama_figures.py</span>. Assets:
+        <span class="mono">out/case007/pan_*_4096.glb</span>. Site: <span class="mono">#panorama</span>.</p>
+    </div>
+  </section>
+
   <!-- SUMMARY -->
   <section id="summary">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">24 / SUMMARY</div>
+        <div class="sec-num">25 / SUMMARY</div>
         <div>
           <h2>Four answers,<br>one trade-off.</h2>
           <p class="sub">The lab's result is not one unwrapper. It is a map of which method wins
@@ -2951,6 +3083,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td>8 → 128; ΔE bottoms at 96 (0.01019), 128 worse; chart count flat</td></tr>
         <tr><td>Reeb backfill</td><td style="color:#b5544a">negative</td>
           <td>seam 5.24 → 4.97%, ΔE 0.01037 → 0.01282</td></tr>
+        <tr><td>Inside-out panorama</td><td style="color:#b5544a">specialist</td>
+          <td>1 chart on sphere/box; 96.6/97.5% overlap on hippo/cabinet; multi 8 20.5%</td></tr>
         <tr><td>Deformation</td><td style="color:var(--gold2)">done</td>
           <td>45° twist, no visible tearing at this angle; not a rig</td></tr>
         <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
@@ -2972,8 +3106,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="callout" style="margin-top:14px">
         <strong>Bottom line.</strong> Colour is solved by xatlas, not the lab. The lab's value is
         the measured trade-off: hybrid + MaxRects balanced, conformal clean, Reeb readable, cabinet
-        paintball production, JPEG compact. Remaining work: PBR/LOD, animation, the human study,
-        and the splat front-end.
+        paintball production, JPEG compact. The inside-out panorama is a one-chart win for
+        star-shaped props only. Remaining work: PBR/LOD, animation, the human study, and the splat
+        front-end.
       </div>
 
       <p class="grave-note">Visuals: <span class="mono">novel/summary_figures.py</span>. All numbers
@@ -2986,7 +3121,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
   <section id="files">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">25 / REPRODUCE</div>
+        <div class="sec-num">26 / REPRODUCE</div>
         <div>
           <h2>Everything is on disk.</h2>
           <p class="sub">All paths are under <span class="mono">D:\repos\Novel</span>. The method
@@ -3996,6 +4131,9 @@ html = (TEMPLATE
         .replace("__IMG_CAMCURVE__", IMG_CAMCURVE)
         .replace("__IMG_DEFORM__", IMG_DEFORM)
         .replace("__IMG_HUMAN__", IMG_HUMAN)
+        .replace("__IMG_PAN_QUALITY__", IMG_PAN_QUALITY)
+        .replace("__IMG_PAN_RENDERS__", IMG_PAN_RENDERS)
+        .replace("__IMG_PAN_ATLASES__", IMG_PAN_ATLASES)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 

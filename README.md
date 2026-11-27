@@ -871,3 +871,28 @@ no PLY/SPZ or CUDA, so MILo/SuGaR/Gaussian Wrapping/MeshSplatting are surveyed o
 **The leaderboard changed.** xatlas is max colour; hybrid + MaxRects is balanced; JPEG90 is compact;
 conformal is cleanest; Reeb is readable; cabinet paintball is the production compromise. Site:
 `#round11`.
+
+## 26. Inside-out panorama — Round 12
+
+A centre inside the mesh, rays in every direction, equirectangular UV. The map is a bijection only
+if the surface is **star-shaped** from the centre; the valid centres are the surface's kernel.
+Ray-cast first-hit: sphere/box 100%, hippogriff 25.7%, cabinet 30.7%, Reeb parts 1.3–28%.
+
+| variation | charts | UV overlap | ΔE | PSNR | GLB |
+|---|---:|---:|---:|---:|---:|
+| sphere · single | 1 | **0.16%** | **0.00115** | 46.35 dB | 1.5 MB |
+| closed box · single | 1 | 3.04% | **0.000925** | 55.15 dB | 0.2 MB |
+| hippogriff · single | 1 | 96.57% | 0.07150 | 24.11 dB | 6.1 MB |
+| cabinet · single | 1 | 97.48% | 0.19477 | 13.66 dB | 7.4 MB |
+| hippogriff · multi 8 | 16 | 20.51% | 0.03752 | 27.19 dB | 7.8 MB |
+| hippogriff · parts 8 | 9 | 41.86% | 0.05496 | 25.53 dB | 5.6 MB |
+
+**A structural specialist, not a replacement.** One centre gives 1 chart, 1 island and under 3%
+overlap on a sphere or closed box — the cleanest possible atlas. The hippogriff and cabinet are
+not star-shaped: 96–97% overlap and corrupted renders. Multi-centre helps (20.5%) but is not
+competitive; part-level is worse (41.9%). Equirectangular also has two poles and a wrap seam; a
+cube map removes the poles at the cost of six charts. The next version is a convex decomposition
+plus per-part panorama, not more single-centre variants.
+
+Code: `novel/panorama.py`, `novel/panorama_diag.py`, `novel/panorama_figures.py`; assets:
+`out/case007/pan_*_4096.glb`. Site: `#panorama`.

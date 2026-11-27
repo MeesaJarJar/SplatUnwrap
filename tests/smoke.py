@@ -35,7 +35,8 @@ def main():
     html = ROOT / "index.html"
     assert html.exists(), "index.html missing"
     text = html.read_text(encoding="utf-8")
-    for anchor in ("id=\"summary\"", "id=\"round11\"", "id=\"injective\""):
+    for anchor in ("id=\"summary\"", "id=\"round11\"", "id=\"panorama\"",
+                   "id=\"injective\""):
         assert anchor in text, f"missing {anchor}"
     print("site ok")
     print("PASS")
