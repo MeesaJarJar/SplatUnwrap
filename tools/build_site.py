@@ -168,6 +168,7 @@ IMG_LDP_LAYERS = data_uri(C8 / "ldp_layers.png", 84)
 IMG_LDP_RENDERS = data_uri(C8 / "ldp_renders.png", 84)
 IMG_LDP_ATLASES = data_uri(C8 / "ldp_atlases.png", 84)
 IMG_LDP_QUALITY = data_uri(C8 / "ldp_quality.png", 90)
+IMG_FINAL = data_uri(ROOT / "out/final/final_portfolio.png", 84)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -623,6 +624,7 @@ footer a:hover{color:var(--gold)}
       <a href="#panorama">Panorama</a>
       <a href="#ldp">Layers</a>
       <a href="#summary">Summary</a>
+      <a href="#status">Status</a>
       <a href="#files">Files</a>
     </nav>
   </div>
@@ -3280,11 +3282,134 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
     </div>
   </section>
 
+  <!-- STATUS -->
+  <section id="status">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">27 / STATUS</div>
+        <div>
+          <h2>The project,<br>closed.</h2>
+          <p class="sub">Every thread is shipped, measured, or explicitly blocked. Nine assets,
+            one decision table, and a clear line between what the lab solved and what it did not.</p>
+        </div>
+      </div>
+
+      <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_FINAL__" alt="Final portfolio: cabinet paintball, xatlas, hybrid, LDP, conformal, Reeb"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The final portfolio.</strong>
+          Cabinet paintball, xatlas max colour, hybrid + MaxRects, LDP six-chart, conformal clean,
+          Reeb readable. One asset per goal, all shipped.
+        </figcaption>
+      </figure>
+
+      <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">What ships</h3>
+      <div class="table-scroll" style="margin-top:12px">
+      <table class="data baseline-table wide">
+        <tr><th>goal</th><th>file</th><th>method</th><th>ΔE</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
+        <tr><td>cabinet colour</td><td class="mono">cabinet_150k.glb</td><td>paintball</td>
+          <td class="num ok">0.00324</td><td class="num ok">45.91 dB</td><td class="num">27</td>
+          <td class="num ok">0.39%</td><td class="num">7.1 MB</td></tr>
+        <tr><td>cabinet game</td><td class="mono">cabinet_10k.glb</td><td>HideTree 2K</td>
+          <td class="num">0.0058</td><td class="num">38.5 dB</td><td class="num">—</td>
+          <td class="num">—</td><td class="num ok">1.1 MB</td></tr>
+        <tr><td>hippo max colour</td><td class="mono">hippo_150k_maxcolour.glb</td><td>xatlas</td>
+          <td class="num ok">0.00307</td><td class="num ok">48.38 dB</td><td class="num">2,382</td>
+          <td class="num">10.30%</td><td class="num">8.6 MB</td></tr>
+        <tr><td>hippo colour</td><td class="mono">hippo_150k_colour.glb</td><td>hybrid + MaxRects</td>
+          <td class="num ok">0.00963</td><td class="num ok">35.71 dB</td><td class="num">334</td>
+          <td class="num">5.24%</td><td class="num">8.7 MB</td></tr>
+        <tr><td>hippo compact</td><td class="mono">hippo_150k_colour_jpeg.glb</td><td>hybrid + JPEG90</td>
+          <td class="num">0.01202</td><td class="num">35.66 dB</td><td class="num">334</td>
+          <td class="num">5.24%</td><td class="num ok">4.9 MB</td></tr>
+        <tr><td>hippo six-chart</td><td class="mono">hippo_150k_sixchart.glb</td><td>LDP</td>
+          <td class="num">0.01620</td><td class="num">31.46 dB</td><td class="num ok">6</td>
+          <td class="num">3.91%</td><td class="num">6.0 MB</td></tr>
+        <tr><td>hippo clean</td><td class="mono">hippo_150k_clean.glb</td><td>conformal</td>
+          <td class="num">0.0170</td><td class="num">31.0 dB</td><td class="num ok">14</td>
+          <td class="num ok">1.19%</td><td class="num ok">5.8 MB</td></tr>
+        <tr><td>hippo readable</td><td class="mono">hippo_150k_readable.glb</td><td>Reeb</td>
+          <td class="num">0.01795</td><td class="num">30.8 dB</td><td class="num ok">15</td>
+          <td class="num ok">1.11%</td><td class="num">6.4 MB</td></tr>
+        <tr><td>hippo game</td><td class="mono">hippo_10k.glb</td><td>hybrid @2K</td>
+          <td class="num">0.01353</td><td class="num">33.48 dB</td><td class="num">88</td>
+          <td class="num">11.80%</td><td class="num ok">1.3 MB</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">Thread status</h3>
+      <div class="table-scroll" style="margin-top:12px">
+      <table class="data baseline-table wide">
+        <tr><th>thread</th><th>status</th><th>outcome</th></tr>
+        <tr><td>Isochroma + traditional methods</td><td style="color:var(--gold2)">done</td>
+          <td>512² colour study; HideTree/PartKit/SeamHider/FiveView/Readable/RigidNet compared</td></tr>
+        <tr><td>Cabinet 00008 / 00009, 10k / 150k</td><td style="color:var(--gold2)">done</td>
+          <td>00009 paintball 0.00324 / 45.91 dB; 10k HideTree 0.0058 / 1.1 MB</td></tr>
+        <tr><td>Seam audit + DustOff</td><td style="color:#b5544a">done / negative</td>
+          <td>portfolio 8,991 islands / 7.79% seam; absorb lands on conformal; stitch overlaps</td></tr>
+        <tr><td>Injective hybrid + MaxRects + JPEG</td><td style="color:var(--gold2)">shipped</td>
+          <td>0.00963 / 35.71 / 334 charts; JPEG 4.9 MB at near-identical SSIM/LPIPS</td></tr>
+        <tr><td>Eye tests + boundary + camera + deformation</td><td style="color:var(--gold2)">done</td>
+          <td>xatlas wins perception; 96 cameras is the knee; 45° twist survives</td></tr>
+        <tr><td>Reeb anatomy</td><td style="color:var(--gold2)">shipped</td>
+          <td>15 named charts, 1.11% seam, ΔE 0.01795</td></tr>
+        <tr><td>xatlas baseline</td><td style="color:var(--gold2)">done</td>
+          <td>max colour 0.00307 / 48.38; 2,382 charts; the baseline the lab was missing</td></tr>
+        <tr><td>Panorama (single / multi)</td><td style="color:#b5544a">specialist</td>
+          <td>1 chart on sphere/box; 96.6/97.5% overlap on hippo/cabinet; multi 8 20.5%</td></tr>
+        <tr><td>Layered depth panorama</td><td style="color:var(--gold2)">shipped</td>
+          <td>6 charts, 187 islands, 3.91% seam, ΔE 0.01620; box cube 6 charts / 0% overlap</td></tr>
+        <tr><td>Sphere covering / ellipsoid / equal-area</td><td style="color:var(--muted)">closed</td>
+          <td>Not built: LDP's depth ranks already cover the surface; cube map tested on the box;
+            equal-area is a refinement, not a new capability</td></tr>
+        <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
+          <td>Blinded A–D sheet + votes.csv; not run, no human ratings claimed</td></tr>
+        <tr><td>Splat front-end</td><td style="color:#b5544a">blocked</td>
+          <td>No PLY/SPZ or CUDA; MILo/SuGaR/Gaussian Wrapping surveyed, not measured</td></tr>
+        <tr><td>PBR / LOD / engine import</td><td style="color:var(--muted)">open</td>
+          <td>Diffuse-only GLBs; normal/roughness/AO, tangents, KTX2/BC7, LOD chain, engine test</td></tr>
+      </table>
+      </div>
+
+      <div class="callout" style="margin-top:20px">
+        <strong>The method search is closed.</strong> The lab's contribution is the measured
+        trade-off, not a universal unwrapper: xatlas owns colour, paintball owns the cabinet,
+        hybrid + MaxRects is the balanced organic asset, LDP is the six-chart structural
+        alternative, conformal is the cleanest, Reeb the most readable, JPEG the compact, and the
+        10k hybrid the game asset. The remaining work is external or production: splat data + CUDA,
+        human ratings, and PBR/LOD/engine.
+      </div>
+
+      <div class="callout warn" style="margin-top:14px">
+        <strong>What is explicitly not solved.</strong> The 334-chart hybrid still has a 5.24% seam
+        and the LDP still has 3.91% seam with visible rank-boundary cracks. Neither is animation-
+        proven, PBR-mapped, or engine-tested. The splat premise is unvalidated, and no human has
+        ranked the assets. Those are stated limits, not hidden ones.
+      </div>
+
+      <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">Reproduce</h3>
+      <pre class="code"><span class="c"># install, rebuild, choose</span>
+python -m pip install -r requirements.txt
+python build_dist.py
+python tools/build_site.py
+python tests/smoke.py
+python choose.py --list
+python choose.py --asset hippogriff --budget 150k --goal sixchart</pre>
+
+      <p class="grave-note"><span class="mono">dist/</span> has 9 GLBs, manifest, README and
+        validation.json (9/9, 0 errors, 0 warnings). <span class="mono">index.html</span> is
+        self-contained. Repo tag <span class="mono">v1.0</span>. Site: <span class="mono">#status</span>.</p>
+    </div>
+  </section>
+
   <!-- FILES -->
   <section id="files">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">27 / REPRODUCE</div>
+        <div class="sec-num">28 / REPRODUCE</div>
         <div>
           <h2>Everything is on disk.</h2>
           <p class="sub">All paths are under <span class="mono">D:\repos\Novel</span>. The method
@@ -4301,6 +4426,7 @@ html = (TEMPLATE
         .replace("__IMG_LDP_RENDERS__", IMG_LDP_RENDERS)
         .replace("__IMG_LDP_ATLASES__", IMG_LDP_ATLASES)
         .replace("__IMG_LDP_QUALITY__", IMG_LDP_QUALITY)
+        .replace("__IMG_FINAL__", IMG_FINAL)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 

@@ -57,6 +57,7 @@ def tradeoff():
         ("cabinet 00009", 0.39, 0.00324, 27, "#d9a05b", "o", (12, 8)),
         ("xatlas", 10.30, 0.00307, 2382, "#5fb3c9", "o", (10, -18)),
         ("hybrid 64", 5.24, 0.00963, 334, "#d9a05b", "o", (12, 8)),
+        ("LDP 6", 3.91, 0.01620, 6, "#8a6fb5", "o", (10, 8)),
         ("portfolio", 7.79, 0.01310, 8991, "#b5544a", "o", (12, 8)),
         ("conformal", 1.19, 0.01700, 14, "#5f8f6f", "s", (10, 8)),
         ("Reeb", 1.11, 0.01795, 15, "#5a7fb5", "D", (-52, 8)),
@@ -82,7 +83,7 @@ def tradeoff():
     ax.annotate("max colour", (10.30, 0.00307), xytext=(7.5, 0.0052),
                 color=MUTED, fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.7))
-    ax.annotate("clean corner", (1.19, 0.0170), xytext=(3.2, 0.0165),
+    ax.annotate("clean corner", (1.19, 0.0170), xytext=(2.2, 0.0167),
                 color=MUTED, fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.7))
     ax.annotate("fragmented", (7.79, 0.0131), xytext=(6.2, 0.0143),

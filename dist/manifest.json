@@ -55,6 +55,20 @@
     "note": "maximum colour; 2,382 charts; SSIM 0.9823 / LPIPS 0.0134",
     "file": "hippo_150k_maxcolour.glb"
   },
+  "hippo_150k_sixchart.glb": {
+    "asset": "hippogriff",
+    "budget": "150k",
+    "goal": "sixchart",
+    "method": "layered depth panorama",
+    "de": 0.0162,
+    "psnr": 31.46,
+    "charts": 6,
+    "seam": 3.91,
+    "overlap": 3.14,
+    "mb": 5.97,
+    "note": "6 charts / 187 islands; clean structural alternative",
+    "file": "hippo_150k_sixchart.glb"
+  },
   "hippo_150k_colour_jpeg.glb": {
     "asset": "hippogriff",
     "budget": "150k",

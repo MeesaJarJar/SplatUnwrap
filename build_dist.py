@@ -34,6 +34,12 @@ ASSETS = {
         method="xatlas", de=0.00307, psnr=48.38,
         charts=2382, seam=10.30, overlap=0.0002, mb=8.6,
         note="maximum colour; 2,382 charts; SSIM 0.9823 / LPIPS 0.0134"),
+    "hippo_150k_sixchart.glb": dict(
+        src=ROOT / "out/case008/ldp_hippo_eq_s3_c1_4096.glb",
+        asset="hippogriff", budget="150k", goal="sixchart",
+        method="layered depth panorama", de=0.01620, psnr=31.46,
+        charts=6, seam=3.91, overlap=3.14, mb=6.0,
+        note="6 charts / 187 islands; clean structural alternative"),
     "hippo_150k_colour_jpeg.glb": dict(
         src=ROOT / "out/case006/hippo_150k_colour_jpeg.glb",
         asset="hippogriff", budget="150k", goal="compact",

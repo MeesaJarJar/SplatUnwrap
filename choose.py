@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--asset", default=None)
     ap.add_argument("--budget", default=None, choices=["10k", "150k"])
-    ap.add_argument("--goal", default=None, choices=["colour", "maxcolour", "compact", "clean", "readable", "game"])
+    ap.add_argument("--goal", default=None, choices=["colour", "maxcolour", "compact", "sixchart", "clean", "readable", "game"])
     ap.add_argument("--copy", default=None)
     a = ap.parse_args()
 

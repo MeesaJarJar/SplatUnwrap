@@ -929,3 +929,37 @@ LDP layer + xatlas/ABF colour bake.
 
 Code: `novel/layered.py`, `novel/ldp_figures.py`; assets: `out/case008/ldp_*_4096.glb`. Site:
 `#ldp`.
+
+## 28. Project status — closed
+
+Nine assets ship in `dist/`, all validated with 0 errors / 0 warnings:
+
+| goal | file | ΔE | PSNR | charts | seam | size |
+|---|---|---:|---:|---:|---:|---:|
+| cabinet colour | `cabinet_150k.glb` | 0.00324 | 45.91 | 27 | 0.39% | 7.1 MB |
+| cabinet game | `cabinet_10k.glb` | 0.0058 | 38.5 | — | — | 1.1 MB |
+| hippo max colour | `hippo_150k_maxcolour.glb` | 0.00307 | 48.38 | 2,382 | 10.30% | 8.6 MB |
+| hippo colour | `hippo_150k_colour.glb` | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
+| hippo compact | `hippo_150k_colour_jpeg.glb` | 0.01202 | 35.66 | 334 | 5.24% | 4.9 MB |
+| hippo six-chart | `hippo_150k_sixchart.glb` | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
+| hippo clean | `hippo_150k_clean.glb` | 0.0170 | 31.0 | 14 | 1.19% | 5.8 MB |
+| hippo readable | `hippo_150k_readable.glb` | 0.01795 | 30.8 | 15 | 1.11% | 6.4 MB |
+| hippo game | `hippo_10k.glb` | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
+
+**The method search is closed.** The contribution is the measured trade-off, not a universal
+unwrapper: xatlas owns colour; paintball owns the cabinet; hybrid + MaxRects is balanced; LDP is
+the six-chart structural alternative; conformal is cleanest; Reeb is readable; JPEG is compact;
+the 10k hybrid is the game asset.
+
+**What is explicitly not solved:** the hybrid's 5.24% seam, LDP's 3.91% seam with rank-boundary
+cracks, no animation/PBR/LOD/engine validation, no human ranking, and no splat front-end. Those are
+stated limits.
+
+The three unbuilt panorama branches (sphere covering, ellipsoid, equal-area/pole search) are
+closed: LDP's depth ranks already cover the surface, the cube map was tested on the box, and the
+rest are refinements rather than a new capability. The human study remains a protocol; the splat
+front-end remains blocked on data and CUDA.
+
+Reproduce: `python -m pip install -r requirements.txt`, `python build_dist.py`,
+`python tools/build_site.py`, `python tests/smoke.py`, `python choose.py --list`. Site: `#status`.
+Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.0`.

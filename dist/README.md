@@ -5,6 +5,7 @@ Eight GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 
 | file | asset | goal | method | ΔE | PSNR | charts | seam | size |
 |---|---|---|---|---:|---:|---:|---:|---:|
 | `hippo_150k_maxcolour.glb` | hippogriff | max colour | xatlas | **0.00307** | **48.38** | 2,382 | 10.30% | 8.6 MB |
+| `hippo_150k_sixchart.glb` | hippogriff | six-chart | layered depth panorama | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
 | `hippo_150k_colour.glb` | hippogriff | balanced colour | hybrid 64 + MaxRects | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
 | `hippo_150k_colour_jpeg.glb` | hippogriff | compact | hybrid + MaxRects + JPEG90 | 0.01202 | 35.66 | 334 | 5.24% | **4.9 MB** |
 | `hippo_150k_clean.glb` | hippogriff | clean | conformal + repair | 0.01700 | 31.0 | 14 | 1.19% | 5.8 MB |
@@ -21,13 +22,14 @@ python choose.py --asset hippogriff --budget 150k --goal maxcolour
 python choose.py --asset cabinet --budget 10k --copy selected.glb
 ```
 
-Goals: `colour`, `maxcolour`, `compact`, `clean`, `readable`, `game`.
+Goals: `colour`, `maxcolour`, `compact`, `sixchart`, `clean`, `readable`, `game`.
 
 ## What the goals mean
 
 - **maxcolour** — the absolute lowest colour error. xatlas, 2,382 charts, 10.3% seam. Use for stills or a bake source, not for animation.
 - **colour** — the best balance. 334 charts, 5.24% seam, 46.6% UV coverage. The perceptual winner among the balanced assets.
 - **compact** — JPEG90 atlas, 44% smaller, nearly identical SSIM/LPIPS, higher ΔE. Use for web/download.
+- **sixchart** — layered depth panorama: 6 charts, 187 islands, 3.91% seam, ΔE 0.01620. The structural clean alternative; fewer charts and better ΔE than conformal, but more seam.
 - **clean** — 14 charts, 1.19% seam. The safest for animation or hand editing.
 - **readable** — 15 named anatomical charts, 1.11% seam. Use when the atlas must be understood.
 - **game** — 10k / 2K, 1.1–1.3 MB.

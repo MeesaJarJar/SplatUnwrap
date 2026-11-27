@@ -54,5 +54,12 @@
     "warnings": 0,
     "infos": 0,
     "messages": []
+  },
+  {
+    "file": "hippo_150k_sixchart.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "messages": []
   }
 ]
