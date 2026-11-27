@@ -762,14 +762,17 @@ Code: `novel/reeb.py`; asset: `out/case004/hippo_reeb_150_4096.glb`. Site: `#ree
 | cabinet, 150k | 00009 paintball | ΔE 0.00324 · 45.91 dB · 27 charts · 0.39% seam |
 | cabinet, 10k | HideTree 2K | ΔE 0.0058 · 38.5 dB · 1.1 MB |
 | hippogriff, 10k | hybrid 64 @2K | ΔE 0.01353 · 33.48 dB · 88 charts · 1.3 MB |
-| hippogriff, colour | hybrid 64 | ΔE 0.01037 · 35.56 dB · 334 charts · SSIM 0.9799 · LPIPS 0.0154 |
+| hippogriff, max colour | **xatlas** | ΔE **0.00307** · 48.38 dB · 2,382 charts · 10.30% seam |
+| hippogriff, colour | hybrid + MaxRects | ΔE 0.00963 · 35.71 dB · 334 charts · 8.7 MB |
+| hippogriff, compact | hybrid + JPEG90 | ΔE 0.01202 · 35.66 dB · 4.9 MB |
 | hippogriff, clean | conformal + repair | 14 charts · 1.19% seam · ΔE 0.0170 · 5.8 MB |
 | hippogriff, readable | Reeb anatomy | 15 named charts · 1.11% seam · ΔE 0.01795 |
 | 512², tiny | Isochroma | ΔE 0.0051 · 97 KB |
 
-Four lessons: centroid ΔE is blind to seams; fragmentation can be the mechanism that produces the
+Five lessons: centroid ΔE is blind to seams; fragmentation can be the mechanism that produces the
 colour; visibility makes paintball injective by construction; there is no single winner, only a
-colour / clean / readable trade-off.
+colour / clean / readable trade-off; **xatlas wins colour outright**, so the lab's value is the
+structure/clean/readable trade-off, not the lowest ΔE.
 
 Six moves: **10k hybrid at 2K**, **cabinet eye test**, **chart fusion** (334 → under 100 charts),
 **seam tax at 64**, **atlas packing**, **ship** (`choose.py` + `dist/`). The first two close the
@@ -813,8 +816,58 @@ portfolio is fourth on LPIPS despite 44.18 dB. Code: `novel/render_eval_cabinet.
 0.01036–0.01048. The seams live in the 14-chart conformal backfill, not the camera boundaries, so
 a tax on camera growth cannot move them.
 
-**Ship.** `dist/` contains six assets: cabinet 150k/10k, hippogriff colour/clean/readable/10k, plus
-`manifest.json`. `choose.py --list` prints the decision table; `choose.py --asset hippogriff
---budget 150k --goal colour` returns the path and metrics. `build_dist.py` rebuilds the folder.
+**Ship.** `dist/` contains eight assets: cabinet 150k/10k, hippogriff maxcolour/colour/compact/
+clean/readable/10k, plus `manifest.json`, `README.md` and `validation.json`. `choose.py --list`
+prints the decision table; `choose.py --asset hippogriff --budget 150k --goal colour` returns the
+path and metrics. `build_dist.py` rebuilds the folder.
 
-Still open: atlas packing (1.2–1.4× density) and the seam budget at 150k.
+Still open: PBR/LOD, animation, the human study, and the splat front-end.
+
+## 25. Round 11 — the audit, measured
+
+**The baseline we never ran.** xatlas on the same meshes, same 4096² bake.
+
+| asset | method | charts | seam | ΔE | PSNR | GLB |
+|---|---|---:|---:|---:|---:|---:|
+| hippogriff | **xatlas** | 2,382 | 10.30% | **0.00307** | **48.38 dB** | 8.6 MB |
+| hippogriff | hybrid + MaxRects | 334 | 5.24% | 0.00963 | 35.71 dB | 8.7 MB |
+| cabinet | **xatlas** | 1,986 | — | **0.00266** | **46.17 dB** | 8.4 MB |
+| cabinet | paintball v4 | 27 | 0.39% | 0.00324 | 45.91 dB | 7.1 MB |
+
+xatlas wins colour on both. On the cabinet it is a 0.0006 ΔE gain for 73× the charts. The lab's
+custom methods are not colour-competitive; their value is structure, seam budget and readability.
+
+**Boundary error.** Near-edge samples (0.7/0.15/0.15 barycentric, per corner) versus centroids:
+
+| method | centroid | near-edge | edge p95 |
+|---|---:|---:|---:|
+| xatlas | **0.00307** | **0.01044** | **0.03726** |
+| hybrid + MaxRects | 0.00963 | 0.01561 | 0.05269 |
+| hybrid | 0.01037 | 0.01596 | 0.05436 |
+| conformal | 0.01700 | 0.02108 | 0.09095 |
+| Reeb | 0.01795 | 0.02241 | 0.11201 |
+
+The ranking is stable at the edges. xatlas's edge/centroid ratio is the highest (3.4×) because its
+centroid is so low; conformal/Reeb have smaller ratios but higher absolute error.
+
+**Camera curve.** 8 → 128 cameras at 150k/4K. ΔE bottoms at 96 (0.01019), 128 is worse (0.01122),
+and the chart count is flat (~310–360). 64 is the practical knee; 96 is a marginal gain.
+
+**Reeb backfill — trade, not a win.** Replacing the conformal backfill with the Reeb charts moves
+seam 5.24 → 4.97% but ΔE 0.01037 → 0.01282.
+
+**Deformation.** A 45° Simple Deform twist on the hybrid and conformal: no visible tearing at this
+angle. Not a rigged or animated test.
+
+**Production.** PNG atlas 5.15 MB → JPEG90 1.35 MB (PSNR 45.93 / SSIM 0.9839); the GLB goes 8.7 →
+4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All eight `dist/` GLBs pass the Khronos
+validator with 0 errors / 0 warnings. PBR/tangents/LOD/engine import remain open.
+
+**Human study and splat.** A blinded A–D protocol, key and `votes.csv` are in
+`out/case006/human_study/`; not run, no human ratings claimed. The splat front-end remains blocked:
+no PLY/SPZ or CUDA, so MILo/SuGaR/Gaussian Wrapping/MeshSplatting are surveyed only
+(`out/case006/SPLAT.md`).
+
+**The leaderboard changed.** xatlas is max colour; hybrid + MaxRects is balanced; JPEG90 is compact;
+conformal is cleanest; Reeb is readable; cabinet paintball is the production compromise. Site:
+`#round11`.
