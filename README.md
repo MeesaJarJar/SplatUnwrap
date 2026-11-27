@@ -816,8 +816,9 @@ portfolio is fourth on LPIPS despite 44.18 dB. Code: `novel/render_eval_cabinet.
 0.01036–0.01048. The seams live in the 14-chart conformal backfill, not the camera boundaries, so
 a tax on camera growth cannot move them.
 
-**Ship.** `dist/` contains eight assets: cabinet 150k/10k, hippogriff maxcolour/colour/compact/
-clean/readable/10k, plus `manifest.json`, `README.md` and `validation.json`. `choose.py --list`
+**Ship.** `dist/` contains thirteen assets: cabinet 150k/10k, hippogriff maxcolour/colour/compact/
+sixchart/clean/readable/10k, and the four vertex-colour controls, plus `manifest.json`, `README.md`
+and `validation.json`. `choose.py --list`
 prints the decision table; `choose.py --asset hippogriff --budget 150k --goal colour` returns the
 path and metrics. `build_dist.py` rebuilds the folder.
 
@@ -860,7 +861,7 @@ seam 5.24 → 4.97% but ΔE 0.01037 → 0.01282.
 angle. Not a rigged or animated test.
 
 **Production.** PNG atlas 5.15 MB → JPEG90 1.35 MB (PSNR 45.93 / SSIM 0.9839); the GLB goes 8.7 →
-4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All eight `dist/` GLBs pass the Khronos
+4.9 MB with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. All thirteen `dist/` GLBs pass the Khronos
 validator with 0 errors / 0 warnings. PBR/tangents/LOD/engine import remain open.
 
 **Human study and splat.** A blinded A–D protocol, key and `votes.csv` are in
@@ -930,30 +931,86 @@ LDP layer + xatlas/ABF colour bake.
 Code: `novel/layered.py`, `novel/ldp_figures.py`; assets: `out/case008/ldp_*_4096.glb`. Site:
 `#ldp`.
 
-## 28. Project status — closed
+## 28. Review controls - Round 14
 
-Nine assets ship in `dist/`, all validated with 0 errors / 0 warnings:
+The external review claimed the atlas re-encodes the retopo's own vertex colours. The control
+confirms it. Eight-view renders, SSIM/LPIPS against the source render, 8-bit `COLOR_0` GLBs with
+no UV and no texture:
+
+| asset | atlas | vertex | ratio |
+|---|---:|---:|---:|
+| hippogriff 150k | 8.71 MB | 3.00 MB | 2.9× |
+| hippogriff 150k, 16-bit | 8.71 MB | 3.30 MB | 2.6× |
+| hippogriff 10k | 1.25 MB | 0.20 MB | 6.3× |
+| cabinet 150k | 7.47 MB | 3.00 MB | 2.5× |
+
+Quality is tied or better: 150k SSIM 0.9798 → 0.9806 and LPIPS 0.0151 → 0.0135; 16-bit reaches
+0.9832 / 0.0123. The cabinet ties SSIM at 0.9875 and improves LPIPS 0.0150 → 0.0132. Per-corner
+wedge colour costs 9.0 MB, so it is not a compactness option.
+
+The byte audit explains why: `hippo_150k_colour.glb` is 8.71 MB, of which 5.15 MB texture, 0.70 MB
+UV, 1.80 MB index and 1.05 MB position. The vertex GLB replaces texture+UV with 0.30 MB colour and
+drops 3.0 MB total. At 10k the atlas is already small (1.25 MB) but the vertex control is 0.20 MB.
+
+**Conclusion.** At 10k/150k the atlas is a workflow choice — painting, mips, per-face detail,
+PBR — not a byte or quality win. The lab's structural claims stand, but the representation claim
+does not. The 5.75M iso-colour GLBs are a different regime: 23 MB of UV against 8.6 MB of colour.
+
+Remaining from the review: reference decomposition (partial: ΔE retopo-relative, SSIM/LPIPS
+source-relative), SOTA seam baselines, decimator/Isochroma ablations, Method 02 50k/1K,
+compression/mips, held-out assets and a data-driven build.
+
+Code: `novel/vcol_glb.py`, `novel/build_vcol.py`, `novel/vcol_eval.py`,
+`novel/controls_figures.py`, `novel/byte_audit.py`. Assets: `out/case009/vcol/`, shipped as the
+`vertex` goal. Site: `#controls`.
+
+## 29. Project status - closed
+
+Thirteen assets ship in `dist/`, all validated with 0 errors / 0 warnings:
 
 | goal | file | ΔE | PSNR | charts | seam | size |
 |---|---|---:|---:|---:|---:|---:|
 | cabinet colour | `cabinet_150k.glb` | 0.00324 | 45.91 | 27 | 0.39% | 7.1 MB |
 | cabinet game | `cabinet_10k.glb` | 0.0058 | 38.5 | — | — | 1.1 MB |
+| cabinet vertex | `cabinet_150k_vertex.glb` | — | — | 0 | 0 | **3.0 MB** |
+| cabinet vertex 10k | `cabinet_10k_vertex.glb` | — | — | 0 | 0 | **0.20 MB** |
 | hippo max colour | `hippo_150k_maxcolour.glb` | 0.00307 | 48.38 | 2,382 | 10.30% | 8.6 MB |
 | hippo colour | `hippo_150k_colour.glb` | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
 | hippo compact | `hippo_150k_colour_jpeg.glb` | 0.01202 | 35.66 | 334 | 5.24% | 4.9 MB |
 | hippo six-chart | `hippo_150k_sixchart.glb` | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
+| hippo vertex | `hippo_150k_vertex.glb` | — | — | 0 | 0 | **3.0 MB** |
 | hippo clean | `hippo_150k_clean.glb` | 0.0170 | 31.0 | 14 | 1.19% | 5.8 MB |
 | hippo readable | `hippo_150k_readable.glb` | 0.01795 | 30.8 | 15 | 1.11% | 6.4 MB |
 | hippo game | `hippo_10k.glb` | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
+| hippo vertex 10k | `hippo_10k_vertex.glb` | — | — | 0 | 0 | **0.20 MB** |
 
-**The method search is closed.** The contribution is the measured trade-off, not a universal
-unwrapper: xatlas owns colour; paintball owns the cabinet; hybrid + MaxRects is balanced; LDP is
-the six-chart structural alternative; conformal is cleanest; Reeb is readable; JPEG is compact;
-the 10k hybrid is the game asset.
+**The method search is closed — and the atlas premise is revised.** The contribution is the
+measured trade-off, not a universal unwrapper: xatlas owns atlas colour; paintball owns the
+cabinet; hybrid + MaxRects is the balanced atlas; LDP is the six-chart structural alternative;
+conformal is cleanest; Reeb is readable; JPEG is compact; the 10k hybrid is the game asset.
+
+The new controls change what the atlas is for. At 10k and 150k the retopo already carries colour
+in its vertices, and the atlas is baked from those same vertex colours. Encoding that colour as
+`COLOR_0` instead is 3–6× smaller and visually tied or better:
+
+| asset | atlas | GLB | atlas SSIM / LPIPS | vertex SSIM / LPIPS |
+|---|---|---:|---|---|
+| hippogriff 150k | 8.71 MB | **3.00 MB** | 0.9798 / 0.0151 | **0.9806 / 0.0135** |
+| hippogriff 150k, 16-bit | 8.71 MB | **3.30 MB** | 0.9798 / 0.0151 | **0.9832 / 0.0123** |
+| hippogriff 10k | 1.25 MB | **0.20 MB** | 0.9482 / 0.0559 | 0.9480 / 0.0590 |
+| cabinet 150k | 7.47 MB | **3.00 MB** | 0.9879 / 0.0150 | 0.9875 / 0.0132 |
+
+8-view SSIM/LPIPS against the source render. Byte audit: the 150k atlas spends 5.15 MB texture +
+0.70 MB UV; the vertex control spends 0.30 MB colour. The atlas is therefore a workflow choice at
+these budgets — painting, mips, per-face detail, a path to PBR — not a byte or quality win. At
+5.75M the regime is different again: the UVs are 23 MB against 8.6 MB of source colour, so the
+"97 KB atlas" is not the asset either.
 
 **What is explicitly not solved:** the hybrid's 5.24% seam, LDP's 3.91% seam with rank-boundary
-cracks, no animation/PBR/LOD/engine validation, no human ranking, and no splat front-end. Those are
-stated limits.
+cracks, no animation/PBR/LOD/engine validation, no human ranking, and no splat front-end. The
+review's SOTA seam baselines (OptCuts/Autocuts/Seamster/UVAtlas), decimator and Isochroma
+ablations, Method 02 50k/1K point, standard compression/mips, and held-out assets/error bars are
+also still open. Those are stated limits.
 
 The three unbuilt panorama branches (sphere covering, ellipsoid, equal-area/pole search) are
 closed: LDP's depth ranks already cover the surface, the cube map was tested on the box, and the
@@ -962,4 +1019,4 @@ front-end remains blocked on data and CUDA.
 
 Reproduce: `python -m pip install -r requirements.txt`, `python build_dist.py`,
 `python tools/build_site.py`, `python tests/smoke.py`, `python choose.py --list`. Site: `#status`.
-Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.0`.
+Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.1`.

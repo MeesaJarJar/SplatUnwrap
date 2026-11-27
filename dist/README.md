@@ -1,6 +1,6 @@
 # Novel UV lab — shippable assets
 
-Eight GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 0 warnings**.
+Thirteen GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 0 warnings**.
 
 | file | asset | goal | method | ΔE | PSNR | charts | seam | size |
 |---|---|---|---|---:|---:|---:|---:|---:|
@@ -8,11 +8,15 @@ Eight GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 
 | `hippo_150k_sixchart.glb` | hippogriff | six-chart | layered depth panorama | 0.01620 | 31.46 | 6 | 3.91% | 6.0 MB |
 | `hippo_150k_colour.glb` | hippogriff | balanced colour | hybrid 64 + MaxRects | 0.00963 | 35.71 | 334 | 5.24% | 8.7 MB |
 | `hippo_150k_colour_jpeg.glb` | hippogriff | compact | hybrid + MaxRects + JPEG90 | 0.01202 | 35.66 | 334 | 5.24% | **4.9 MB** |
+| `hippo_150k_vertex.glb` | hippogriff | vertex | COLOR_0 only | — | — | 0 | 0 | **3.0 MB** |
 | `hippo_150k_clean.glb` | hippogriff | clean | conformal + repair | 0.01700 | 31.0 | 14 | 1.19% | 5.8 MB |
 | `hippo_150k_readable.glb` | hippogriff | readable | Reeb anatomy | 0.01795 | 30.8 | 15 named | 1.11% | 6.4 MB |
 | `hippo_10k.glb` | hippogriff | game | hybrid 64 @ 2K | 0.01353 | 33.48 | 88 | 11.80% | 1.3 MB |
+| `hippo_10k_vertex.glb` | hippogriff | vertex | COLOR_0 only | — | — | 0 | 0 | **0.20 MB** |
 | `cabinet_150k.glb` | cabinet | colour | paintball v4 | 0.00324 | 45.91 | 27 | 0.39% | 7.1 MB |
+| `cabinet_150k_vertex.glb` | cabinet | vertex | COLOR_0 only | — | — | 0 | 0 | **3.0 MB** |
 | `cabinet_10k.glb` | cabinet | game | HideTree 2K | 0.00580 | 38.5 | — | — | 1.1 MB |
+| `cabinet_10k_vertex.glb` | cabinet | vertex | COLOR_0 only | — | — | 0 | 0 | **0.20 MB** |
 
 ## Choose
 
@@ -22,13 +26,14 @@ python choose.py --asset hippogriff --budget 150k --goal maxcolour
 python choose.py --asset cabinet --budget 10k --copy selected.glb
 ```
 
-Goals: `colour`, `maxcolour`, `compact`, `sixchart`, `clean`, `readable`, `game`.
+Goals: `colour`, `maxcolour`, `compact`, `sixchart`, `clean`, `readable`, `game`, `vertex`.
 
 ## What the goals mean
 
 - **maxcolour** — the absolute lowest colour error. xatlas, 2,382 charts, 10.3% seam. Use for stills or a bake source, not for animation.
-- **colour** — the best balance. 334 charts, 5.24% seam, 46.6% UV coverage. The perceptual winner among the balanced assets.
+- **colour** — the best atlas balance. 334 charts, 5.24% seam, 46.6% UV coverage. The 3.0 MB vertex-colour control matches/beats its SSIM/LPIPS; the atlas is a workflow choice (painting, mips, per-face detail), not a byte/quality win at this budget.
 - **compact** — JPEG90 atlas, 44% smaller, nearly identical SSIM/LPIPS, higher ΔE. Use for web/download.
+- **vertex** — COLOR_0 only, no UV/texture: 3.0 MB at 150k (SSIM 0.9806 / LPIPS 0.0135) and 0.20 MB at 10k (0.9480 / 0.0590). Use for unlit/vertex-colour pipelines; not paintable or PBR.
 - **sixchart** — layered depth panorama: 6 charts, 187 islands, 3.91% seam, ΔE 0.01620. The structural clean alternative; fewer charts and better ΔE than conformal, but more seam.
 - **clean** — 14 charts, 1.19% seam. The safest for animation or hand editing.
 - **readable** — 15 named anatomical charts, 1.11% seam. Use when the atlas must be understood.

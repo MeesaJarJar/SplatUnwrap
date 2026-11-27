@@ -33,22 +33,25 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--asset", default=None)
     ap.add_argument("--budget", default=None, choices=["10k", "150k"])
-    ap.add_argument("--goal", default=None, choices=["colour", "maxcolour", "compact", "sixchart", "clean", "readable", "game"])
+    ap.add_argument("--goal", default=None, choices=["colour", "maxcolour", "compact", "sixchart", "clean", "readable", "game", "vertex"])
     ap.add_argument("--copy", default=None)
     a = ap.parse_args()
 
     if a.list or not a.asset:
         print(f"{'file':32} {'asset':12} {'budget':7} {'goal':9} {'dE':>8} {'PSNR':>7}")
         for name, m in sorted(MANIFEST.items()):
+            de = f"{m['de']:8.5f}" if m.get("de") is not None else "     n/a"
+            ps = f"{m['psnr']:7.2f}" if m.get("psnr") is not None else "    n/a"
             print(f"{name:32} {m['asset']:12} {m['budget']:7} {m['goal']:9} "
-                  f"{m['de']:8.5f} {m['psnr']:7.2f}")
+                  f"{de} {ps}")
         return
 
     m = pick(a.asset, a.budget, a.goal)
     path = DIST / m["file"]
     print(f"{path}")
-    print(f"  {m['method']} | dE {m['de']:.5f} | {m['psnr']:.2f} dB | "
-          f"{m['mb']:.1f} MB")
+    de = f"{m['de']:.5f}" if m.get("de") is not None else "n/a"
+    ps = f"{m['psnr']:.2f} dB" if m.get("psnr") is not None else "n/a"
+    print(f"  {m['method']} | dE {de} | {ps} | {m['mb']:.1f} MB")
     print(f"  {m['note']}")
     if a.copy:
         shutil.copy2(path, a.copy)

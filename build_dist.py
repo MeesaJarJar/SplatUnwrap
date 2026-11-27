@@ -64,6 +64,30 @@ ASSETS = {
         method="hybrid 64 @2K", de=0.01353, psnr=33.48,
         charts=88, seam=11.80, overlap=0.19, mb=1.3,
         note="10k game asset; 88 charts"),
+    "hippo_150k_vertex.glb": dict(
+        src=ROOT / "out/case009/vcol/hippo150_vcol8.glb",
+        asset="hippogriff", budget="150k", goal="vertex",
+        method="vertex colour 8-bit", de=None, psnr=None,
+        charts=0, seam=0, overlap=0, mb=3.0,
+        note="3.0 MB no UV/texture; SSIM 0.9806 / LPIPS 0.0135"),
+    "hippo_10k_vertex.glb": dict(
+        src=ROOT / "out/case009/vcol/hippo10_vcol8.glb",
+        asset="hippogriff", budget="10k", goal="vertex",
+        method="vertex colour 8-bit", de=None, psnr=None,
+        charts=0, seam=0, overlap=0, mb=0.2,
+        note="0.20 MB no UV/texture; SSIM 0.9480 / LPIPS 0.0590"),
+    "cabinet_150k_vertex.glb": dict(
+        src=ROOT / "out/case009/vcol/cabinet150_vcol8.glb",
+        asset="cabinet", budget="150k", goal="vertex",
+        method="vertex colour 8-bit", de=None, psnr=None,
+        charts=0, seam=0, overlap=0, mb=3.0,
+        note="3.0 MB no UV/texture; SSIM 0.9875 / LPIPS 0.0132"),
+    "cabinet_10k_vertex.glb": dict(
+        src=ROOT / "out/case009/vcol/cabinet10_vcol8.glb",
+        asset="cabinet", budget="10k", goal="vertex",
+        method="vertex colour 8-bit", de=None, psnr=None,
+        charts=0, seam=0, overlap=0, mb=0.2,
+        note="0.20 MB no UV/texture"),
 }
 
 

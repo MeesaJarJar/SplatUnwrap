@@ -124,5 +124,61 @@
     "mb": 1.25,
     "note": "10k game asset; 88 charts",
     "file": "hippo_10k.glb"
+  },
+  "hippo_150k_vertex.glb": {
+    "asset": "hippogriff",
+    "budget": "150k",
+    "goal": "vertex",
+    "method": "vertex colour 8-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 3.0,
+    "note": "3.0 MB no UV/texture; SSIM 0.9806 / LPIPS 0.0135",
+    "file": "hippo_150k_vertex.glb"
+  },
+  "hippo_10k_vertex.glb": {
+    "asset": "hippogriff",
+    "budget": "10k",
+    "goal": "vertex",
+    "method": "vertex colour 8-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 0.2,
+    "note": "0.20 MB no UV/texture; SSIM 0.9480 / LPIPS 0.0590",
+    "file": "hippo_10k_vertex.glb"
+  },
+  "cabinet_150k_vertex.glb": {
+    "asset": "cabinet",
+    "budget": "150k",
+    "goal": "vertex",
+    "method": "vertex colour 8-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 3.0,
+    "note": "3.0 MB no UV/texture; SSIM 0.9875 / LPIPS 0.0132",
+    "file": "cabinet_150k_vertex.glb"
+  },
+  "cabinet_10k_vertex.glb": {
+    "asset": "cabinet",
+    "budget": "10k",
+    "goal": "vertex",
+    "method": "vertex colour 8-bit",
+    "de": null,
+    "psnr": null,
+    "charts": 0,
+    "seam": 0,
+    "overlap": 0,
+    "mb": 0.2,
+    "note": "0.20 MB no UV/texture",
+    "file": "cabinet_10k_vertex.glb"
   }
 }
