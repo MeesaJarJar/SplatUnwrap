@@ -3368,7 +3368,96 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         </figcaption>
       </figure>
 
-      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The four lessons</h3>
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">Choose by goal</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 14px">
+        The same manifest <span class="mono">choose.py</span> reads. Pick an asset, budget and goal;
+        the card shows the shipped file, its method and its source-relative numbers where available.
+        Download links are relative to this page (<span class="mono">dist/</span>).
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;
+        background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px">
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          asset
+          <select id="ch-asset" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          budget
+          <select id="ch-budget" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          goal
+          <select id="ch-goal" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+      </div>
+      <div id="chooser-result" style="margin-top:14px"></div>
+      <script type="application/json" id="asset-data">{"cabinet_150k.glb":{"asset":"cabinet","budget":"150k","goal":"colour","method":"paintball v4","de":0.00324,"psnr":45.91,"charts":27,"seam":0.39,"overlap":0.005,"mb":7.47,"note":"best cabinet; perceptual winner (SSIM 0.9879 / LPIPS 0.0150)","file":"cabinet_150k.glb"},"cabinet_10k.glb":{"asset":"cabinet","budget":"10k","goal":"game","method":"HideTree 2K","de":0.0058,"psnr":38.5,"charts":null,"seam":null,"overlap":null,"mb":1.1,"note":"game prop; 2K atlas","file":"cabinet_10k.glb"},"hippo_150k_colour.glb":{"asset":"hippogriff","budget":"150k","goal":"colour","method":"hybrid 64 + MaxRects","de":0.00963,"psnr":35.71,"charts":334,"seam":5.24,"overlap":0.037,"mb":8.71,"note":"best balanced colour; 46.6% UV coverage; SSIM 0.9798 / LPIPS 0.0151","file":"hippo_150k_colour.glb"},"hippo_150k_maxcolour.glb":{"asset":"hippogriff","budget":"150k","goal":"maxcolour","method":"xatlas","de":0.00307,"psnr":48.38,"charts":2382,"seam":10.3,"overlap":0.0002,"mb":8.64,"note":"maximum colour; 2,382 charts; SSIM 0.9823 / LPIPS 0.0134","file":"hippo_150k_maxcolour.glb"},"hippo_150k_sixchart.glb":{"asset":"hippogriff","budget":"150k","goal":"sixchart","method":"layered depth panorama","de":0.0162,"psnr":31.46,"charts":6,"seam":3.91,"overlap":3.14,"mb":5.97,"note":"6 charts / 187 islands; clean structural alternative","file":"hippo_150k_sixchart.glb"},"hippo_150k_colour_jpeg.glb":{"asset":"hippogriff","budget":"150k","goal":"compact","method":"hybrid 64 + MaxRects + JPEG90","de":0.01202,"psnr":35.66,"charts":334,"seam":5.24,"overlap":0.037,"mb":4.91,"note":"44% smaller; SSIM 0.9795 / LPIPS 0.0152","file":"hippo_150k_colour_jpeg.glb"},"hippo_150k_clean.glb":{"asset":"hippogriff","budget":"150k","goal":"clean","method":"conformal + repair","de":0.017,"psnr":31.0,"charts":14,"seam":1.19,"overlap":0.008,"mb":5.78,"note":"cleanest and smallest; 14 charts","file":"hippo_150k_clean.glb"},"hippo_150k_readable.glb":{"asset":"hippogriff","budget":"150k","goal":"readable","method":"Reeb anatomy","de":0.01795,"psnr":30.8,"charts":15,"seam":1.11,"overlap":0.087,"mb":6.43,"note":"named anatomical charts; cleanest seam","file":"hippo_150k_readable.glb"},"hippo_10k.glb":{"asset":"hippogriff","budget":"10k","goal":"game","method":"hybrid 64 @2K","de":0.01353,"psnr":33.48,"charts":88,"seam":11.8,"overlap":0.19,"mb":1.25,"note":"10k game asset; 88 charts","file":"hippo_10k.glb"},"hippo_150k_vertex.glb":{"asset":"hippogriff","budget":"150k","goal":"vertex","method":"vertex colour 8-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":3.0,"note":"3.0 MB no UV/texture; SSIM 0.9806 / LPIPS 0.0135","file":"hippo_150k_vertex.glb"},"hippo_10k_vertex.glb":{"asset":"hippogriff","budget":"10k","goal":"vertex","method":"vertex colour 8-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":0.2,"note":"0.20 MB no UV/texture; SSIM 0.9480 / LPIPS 0.0590","file":"hippo_10k_vertex.glb"},"hippo_150k_vertex16.glb":{"asset":"hippogriff","budget":"150k","goal":"vertex16","method":"surface barycentric, 16-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":3.3,"note":"3.3 MB; SSIM 0.9919 / LPIPS 0.0116; direct dE 0.0091","file":"hippo_150k_vertex16.glb"},"hippo_10k_vertex16.glb":{"asset":"hippogriff","budget":"10k","goal":"vertex16","method":"surface barycentric, 16-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":0.22,"note":"0.22 MB; SSIM 0.9539 / LPIPS 0.0565; direct dE 0.0261","file":"hippo_10k_vertex16.glb"},"cabinet_150k_vertex.glb":{"asset":"cabinet","budget":"150k","goal":"vertex","method":"vertex colour 8-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":3.0,"note":"3.0 MB no UV/texture; SSIM 0.9875 / LPIPS 0.0132","file":"cabinet_150k_vertex.glb"},"cabinet_10k_vertex.glb":{"asset":"cabinet","budget":"10k","goal":"vertex","method":"vertex colour 8-bit","de":null,"psnr":null,"charts":0,"seam":0,"overlap":0,"mb":0.2,"note":"0.20 MB no UV/texture","file":"cabinet_10k_vertex.glb"},"hippo_150k_packed.glb":{"asset":"hippogriff","budget":"150k","goal":"packed","method":"hybrid + WebP90 + Draco @2K","de":null,"psnr":null,"charts":334,"seam":5.24,"overlap":0.037,"mb":0.64,"note":"0.64 MB; SSIM 0.9799 / LPIPS 0.0154; needs Draco + WebP","file":"hippo_150k_packed.glb"},"hippo_10k_packed.glb":{"asset":"hippogriff","budget":"10k","goal":"packed","method":"hybrid + WebP90 + Draco @1K","de":null,"psnr":null,"charts":88,"seam":11.8,"overlap":0.19,"mb":0.1,"note":"0.10 MB; SSIM 0.9474 / LPIPS 0.0553; needs Draco + WebP","file":"hippo_10k_packed.glb"},"cabinet_150k_packed.glb":{"asset":"cabinet","budget":"150k","goal":"packed","method":"paintball + WebP90 + Draco @2K","de":null,"psnr":null,"charts":27,"seam":0.39,"overlap":0.005,"mb":0.59,"note":"0.59 MB; SSIM 0.9868 / LPIPS 0.0161; needs Draco + WebP","file":"cabinet_150k_packed.glb"}}</script>
+      <script>
+      (function () {
+        const data = Object.values(JSON.parse(document.getElementById("asset-data").textContent));
+        const sel = {
+          asset: document.getElementById("ch-asset"),
+          budget: document.getElementById("ch-budget"),
+          goal: document.getElementById("ch-goal")
+        };
+        const state = { asset: "hippogriff", budget: "150k", goal: "packed" };
+        const out = document.getElementById("chooser-result");
+        function uniq(key) { return [...new Set(data.map(d => d[key]))].sort(); }
+        function fill(key) {
+          const values = uniq(key);
+          sel[key].innerHTML = values.map(v =>
+            `<option value="${v}"${v === state[key] ? " selected" : ""}>${v}</option>`).join("");
+        }
+        function render() {
+          const rows = data.filter(d => d.asset === state.asset &&
+            d.budget === state.budget && d.goal === state.goal);
+          if (!rows.length) {
+            out.innerHTML = `<div class="callout" style="margin:0">No shipped asset for that
+              combination. Try another goal.</div>`;
+            return;
+          }
+          const d = rows[0];
+          const de = d.de == null ? "—" : d.de.toFixed(5);
+          const ps = d.psnr == null ? "—" : d.psnr.toFixed(2) + " dB";
+          out.innerHTML = `<div style="background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+              align-items:baseline">
+              <div><span style="color:var(--gold2);font-size:.72rem;letter-spacing:.08em;
+                text-transform:uppercase">${d.goal}</span>
+                <div style="font-size:1.05rem;margin-top:2px">${d.method}</div></div>
+              <div style="color:var(--muted);font-size:.82rem">${d.mb.toFixed(2)} MB · ΔE ${de} ·
+                ${ps} · ${d.charts ?? 0} charts · seam ${d.seam == null ? "—" : d.seam + "%"}</div>
+            </div>
+            <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin:10px 0 8px">
+              ${d.note || ""}</p>
+            <a href="dist/${d.file}" download style="color:var(--gold2);font-size:.82rem">
+              ${d.file} ↓</a>
+          </div>`;
+        }
+        for (const key of Object.keys(sel)) {
+          fill(key);
+          sel[key].addEventListener("change", e => {
+            state[key] = e.target.value;
+            if (key === "asset") {
+              const budgets = [...new Set(data.filter(d => d.asset === state.asset)
+                .map(d => d.budget))].sort();
+              if (!budgets.includes(state.budget)) state.budget = budgets[0];
+              fill("budget");
+            }
+            render();
+          });
+        }
+        render();
+      })();
+      </script>
+
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The six lessons</h3>
       <div class="decisions">
         <div class="decision">
           <span class="badge gold">01 · Measure</span>

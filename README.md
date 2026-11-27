@@ -1093,4 +1093,6 @@ front-end remains blocked on data and CUDA.
 
 Reproduce: `python -m pip install -r requirements.txt`, `python build_dist.py`,
 `python tools/build_site.py`, `python tests/smoke.py`, `python choose.py --list`. Site: `#status`.
-Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.4`.
+The `#summary` section has a manifest-driven chooser with download links; `choose.py` is the CLI
+equivalent.
+Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.5`.

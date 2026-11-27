@@ -8,6 +8,9 @@ from PIL import Image
 
 ROOT = Path(r"D:\repos\Novel")
 OUT = ROOT / "index.html"
+MANIFEST_JSON = json.dumps(
+    json.loads((ROOT / "dist/manifest.json").read_text()),
+    separators=(",", ":")).replace("</", "<\\/")
 
 
 def data_uri(path: Path, quality=88, max_size=None):
@@ -3479,7 +3482,96 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         </figcaption>
       </figure>
 
-      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The four lessons</h3>
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">Choose by goal</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 14px">
+        The same manifest <span class="mono">choose.py</span> reads. Pick an asset, budget and goal;
+        the card shows the shipped file, its method and its source-relative numbers where available.
+        Download links are relative to this page (<span class="mono">dist/</span>).
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;
+        background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px">
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          asset
+          <select id="ch-asset" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          budget
+          <select id="ch-budget" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+        <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+          goal
+          <select id="ch-goal" style="display:block;width:100%;margin-top:6px;padding:8px;
+            background:var(--bg);color:var(--text);border:1px solid var(--line);
+            border-radius:8px;font:inherit"></select>
+        </label>
+      </div>
+      <div id="chooser-result" style="margin-top:14px"></div>
+      <script type="application/json" id="asset-data">__MANIFEST_JSON__</script>
+      <script>
+      (function () {
+        const data = Object.values(JSON.parse(document.getElementById("asset-data").textContent));
+        const sel = {
+          asset: document.getElementById("ch-asset"),
+          budget: document.getElementById("ch-budget"),
+          goal: document.getElementById("ch-goal")
+        };
+        const state = { asset: "hippogriff", budget: "150k", goal: "packed" };
+        const out = document.getElementById("chooser-result");
+        function uniq(key) { return [...new Set(data.map(d => d[key]))].sort(); }
+        function fill(key) {
+          const values = uniq(key);
+          sel[key].innerHTML = values.map(v =>
+            `<option value="${v}"${v === state[key] ? " selected" : ""}>${v}</option>`).join("");
+        }
+        function render() {
+          const rows = data.filter(d => d.asset === state.asset &&
+            d.budget === state.budget && d.goal === state.goal);
+          if (!rows.length) {
+            out.innerHTML = `<div class="callout" style="margin:0">No shipped asset for that
+              combination. Try another goal.</div>`;
+            return;
+          }
+          const d = rows[0];
+          const de = d.de == null ? "—" : d.de.toFixed(5);
+          const ps = d.psnr == null ? "—" : d.psnr.toFixed(2) + " dB";
+          out.innerHTML = `<div style="background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+              align-items:baseline">
+              <div><span style="color:var(--gold2);font-size:.72rem;letter-spacing:.08em;
+                text-transform:uppercase">${d.goal}</span>
+                <div style="font-size:1.05rem;margin-top:2px">${d.method}</div></div>
+              <div style="color:var(--muted);font-size:.82rem">${d.mb.toFixed(2)} MB · ΔE ${de} ·
+                ${ps} · ${d.charts ?? 0} charts · seam ${d.seam == null ? "—" : d.seam + "%"}</div>
+            </div>
+            <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin:10px 0 8px">
+              ${d.note || ""}</p>
+            <a href="dist/${d.file}" download style="color:var(--gold2);font-size:.82rem">
+              ${d.file} ↓</a>
+          </div>`;
+        }
+        for (const key of Object.keys(sel)) {
+          fill(key);
+          sel[key].addEventListener("change", e => {
+            state[key] = e.target.value;
+            if (key === "asset") {
+              const budgets = [...new Set(data.filter(d => d.asset === state.asset)
+                .map(d => d.budget))].sort();
+              if (!budgets.includes(state.budget)) state.budget = budgets[0];
+              fill("budget");
+            }
+            render();
+          });
+        }
+        render();
+      })();
+      </script>
+
+      <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The six lessons</h3>
       <div class="decisions">
         <div class="decision">
           <span class="badge gold">01 · Measure</span>
@@ -4801,6 +4893,7 @@ html = (TEMPLATE
         .replace("__IMG_REFCHAIN__", IMG_REFCHAIN)
         .replace("__IMG_COMPRESS__", IMG_COMPRESS)
         .replace("__IMG_TRANSFER__", IMG_TRANSFER)
+        .replace("__MANIFEST_JSON__", MANIFEST_JSON)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
 
