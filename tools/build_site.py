@@ -203,7 +203,7 @@ TEMPLATE = r"""<!doctype html>
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -230,15 +230,55 @@ figure{margin:0}
   color:var(--text);white-space:nowrap}
 .brand b{color:var(--gold);font-weight:500}
 .brand span{color:var(--dim);margin-left:.55em;letter-spacing:.14em;font-size:.62rem}
-nav{display:flex;gap:20px;overflow:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{font-family:var(--mono);font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;padding:7px 0;border-bottom:1px solid transparent;
-  white-space:nowrap;transition:color .2s,border-color .2s}
-nav a:hover,nav a.active{color:var(--text);border-color:var(--gold)}
+.menu-toggle{display:none;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text);background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.menu-toggle:hover{border-color:var(--gold);color:var(--gold2)}
+.side-nav{display:none}
+.side-title{font-family:var(--mono);font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--dim);padding:0 10px;margin-bottom:10px}
+.side-nav a{display:flex;gap:8px;align-items:baseline;padding:5px 8px 5px 10px;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;border-left:1px solid transparent;
+  line-height:1.35;transition:color .18s,border-color .18s,background .18s}
+.side-nav a .n{color:var(--dim);font-size:.52rem;min-width:15px;text-align:right}
+.side-nav a:hover{color:var(--text)}
+.side-nav a.active{color:var(--gold2);border-left-color:var(--gold);
+  background:linear-gradient(90deg,rgba(217,160,91,.09),transparent)}
+.nav-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:65;opacity:0;
+  pointer-events:none;transition:opacity .25s}
+.nav-backdrop.show{opacity:1;pointer-events:auto}
+.side-close{display:none;position:absolute;top:18px;right:14px;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);
+  font-size:1.1rem;line-height:1;cursor:pointer}
+.side-close:hover{color:var(--text);border-color:var(--gold)}
+section[id]{scroll-margin-top:78px}
+@media (min-width:1200px){
+  .wrap{padding-left:190px}
+  .topbar .wrap,footer .wrap{padding-left:28px}
+  .side-nav{display:block;position:fixed;top:84px;bottom:22px;
+    left:calc((100vw - 1180px)/2 + 14px);width:152px;overflow-y:auto;z-index:35;
+    padding:8px 4px 10px 0;border-right:1px solid var(--line);
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .side-nav::-webkit-scrollbar{width:4px}
+  .side-nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+}
+@media (max-width:1199px){
+  .menu-toggle{display:inline-flex;align-items:center}
+  .side-nav{display:block;position:fixed;top:0;left:0;bottom:0;width:min(84vw,310px);
+    background:rgba(10,11,13,.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-right:1px solid var(--line);z-index:70;padding:80px 16px 24px;overflow-y:auto;
+    transform:translateX(-104%);transition:transform .28s ease;
+    box-shadow:30px 0 80px rgba(0,0,0,.45)}
+  .side-nav.open{transform:none}
+  .side-nav a{font-size:.68rem;padding:8px 10px}
+  .side-title{font-size:.6rem;padding:0 10px}
+  .side-close{display:block}
+  body.nav-open{overflow:hidden}
+}
 
 /* hero */
-.hero{padding:80px 0 0;display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center}
+.hero{padding-top:80px;display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center}
 .eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;
   color:var(--gold);display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
@@ -608,40 +648,46 @@ footer a:hover{color:var(--gold)}
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><b>SPLAT UNWRAP</b><span>/ MEESAJARJAR</span></a>
-    <nav>
-      <a href="#asset">Asset</a>
-      <a href="#graveyard">Prior art</a>
-      <a href="#isochroma">Method</a>
-      <a href="#results">Results</a>
-      <a href="#paint">Paint</a>
-      <a href="#baseline">Baseline</a>
-      <a href="#method2">Method 02</a>
-      <a href="#experiments">Tests</a>
-      <a href="#readable">Readable</a>
-      <a href="#case002">Case 002</a>
-      <a href="#splat10k">Budget</a>
-      <a href="#round5">Round 5</a>
-      <a href="#round6">Round 6</a>
-      <a href="#round7">Round 7</a>
-      <a href="#round8">Round 8</a>
-      <a href="#paintball">Paintball</a>
-      <a href="#dustoff">DustOff</a>
-      <a href="#case003">Case 003</a>
-      <a href="#injective">Injective</a>
-      <a href="#pareto">Pareto</a>
-      <a href="#eye">Eye test</a>
-      <a href="#reeb">Reeb</a>
-      <a href="#round11">Round 11</a>
-      <a href="#panorama">Panorama</a>
-      <a href="#ldp">Layers</a>
-      <a href="#controls">Controls</a>
-      <a href="#summary">Summary</a>
-      <a href="#status">Status</a>
-      <a href="#files">Files</a>
-      <a href="#paper">Paper</a>
-    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-controls="side-nav" aria-expanded="false">Sections</button>
   </div>
 </header>
+
+<aside class="side-nav" id="side-nav" aria-label="Sections">
+  <div class="side-title">Sections</div>
+  <button class="side-close" id="side-close" aria-label="Close sections">×</button>
+  <a href="#asset"><span class="n">01</span><span>Asset</span></a>
+  <a href="#graveyard"><span class="n">02</span><span>Prior art</span></a>
+  <a href="#isochroma"><span class="n">03</span><span>Method</span></a>
+  <a href="#results"><span class="n">04</span><span>Results</span></a>
+  <a href="#paint"><span class="n">05</span><span>Paint</span></a>
+  <a href="#baseline"><span class="n">06</span><span>Baseline</span></a>
+  <a href="#method2"><span class="n">07</span><span>Method 02</span></a>
+  <a href="#experiments"><span class="n">08</span><span>Tests</span></a>
+  <a href="#readable"><span class="n">09</span><span>Readable</span></a>
+  <a href="#case002"><span class="n">10</span><span>Case 002</span></a>
+  <a href="#splat10k"><span class="n">11</span><span>Budget</span></a>
+  <a href="#round5"><span class="n">12</span><span>Round 5</span></a>
+  <a href="#round6"><span class="n">13</span><span>Round 6</span></a>
+  <a href="#round7"><span class="n">14</span><span>Round 7</span></a>
+  <a href="#round8"><span class="n">15</span><span>Round 8</span></a>
+  <a href="#paintball"><span class="n">16</span><span>Paintball</span></a>
+  <a href="#dustoff"><span class="n">17</span><span>DustOff</span></a>
+  <a href="#case003"><span class="n">18</span><span>Case 003</span></a>
+  <a href="#injective"><span class="n">19</span><span>Injective</span></a>
+  <a href="#pareto"><span class="n">20</span><span>Pareto</span></a>
+  <a href="#eye"><span class="n">21</span><span>Eye test</span></a>
+  <a href="#reeb"><span class="n">22</span><span>Reeb</span></a>
+  <a href="#round11"><span class="n">23</span><span>Round 11</span></a>
+  <a href="#panorama"><span class="n">24</span><span>Panorama</span></a>
+  <a href="#ldp"><span class="n">25</span><span>Layers</span></a>
+  <a href="#controls"><span class="n">26</span><span>Controls</span></a>
+  <a href="#summary"><span class="n">27</span><span>Summary</span></a>
+  <a href="#status"><span class="n">28</span><span>Status</span></a>
+  <a href="#files"><span class="n">29</span><span>Files</span></a>
+  <a href="#paper"><span class="n">30</span><span>Paper</span></a>
+  <a href="#eli5"><span class="n">31</span><span>ELI5</span></a>
+</aside>
+<div class="nav-backdrop" id="nav-backdrop"></div>
 
 <main id="top">
 
@@ -4212,6 +4258,26 @@ python D:\repos\Novel\tools\build_site.py</pre>
     </div>
   </section>
 
+  <!-- ELI5 -->
+  <section id="eli5">
+    <div class="wrap">
+      <div style="max-width:88ch;background:var(--panel);border-left:3px solid var(--gold);
+        border-radius:0 14px 14px 0;padding:20px 24px;margin:10px 0 40px">
+        <div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
+          text-transform:uppercase;color:var(--gold);margin-bottom:8px">ELI5 · the whole lab in one paragraph</div>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin:0">
+          Picture a huge 3D model whose colour is stored as millions of tiny coloured dots on its
+          corners, with no picture wrapped around it. We tried to turn those dots into one normal
+          texture. The texture is brilliant for making the file small after compression (0.64 MB
+          instead of 3 MB of dots) and for painting or game engines, but it cannot add detail that
+          was never in the dots; it actually adds a little error. So use the packed texture when you
+          need a tiny, paintable, engine-friendly file, and use 16-bit vertex colour when you want
+          the closest possible match to the original.
+        </p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -4234,18 +4300,80 @@ python D:\repos\Novel\tools\build_site.py</pre>
 
 <script>
 (function(){
-  // active nav
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
-  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  // section rail + mobile drawer
+  var sideNav = document.getElementById('side-nav');
+  var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+  var sections = sideLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var menuBtn = document.getElementById('menu-toggle');
+  var backdrop = document.getElementById('nav-backdrop');
+  var sideClose = document.getElementById('side-close');
+
+  function setMenu(open){
+    if(!sideNav) return;
+    sideNav.classList.toggle('open', open);
+    if(backdrop) backdrop.classList.toggle('show', open);
+    document.body.classList.toggle('nav-open', open);
+    if(menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if(menuBtn) menuBtn.addEventListener('click', function(){
+    setMenu(!sideNav.classList.contains('open'));
+  });
+  if(backdrop) backdrop.addEventListener('click', function(){ setMenu(false); });
+  if(sideClose) sideClose.addEventListener('click', function(){ setMenu(false); });
+
   function setActive(){
     var y = window.scrollY + 120, best = 0;
     for (var i=0;i<sections.length;i++){
       if (sections[i] && sections[i].offsetTop <= y) best = i;
     }
-    links.forEach(function(a,i){ a.classList.toggle('active', i===best); });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+      best = sections.length - 1;
+    }
+    sideLinks.forEach(function(a,i){ a.classList.toggle('active', i===best); });
+    var act = sideLinks[best];
+    if (act && sideNav){
+      var ar = act.getBoundingClientRect(), nr = sideNav.getBoundingClientRect();
+      if (ar.top < nr.top + 8 || ar.bottom > nr.bottom - 8){
+        sideNav.scrollTop += ar.top - nr.top - 40;
+      }
+    }
   }
   window.addEventListener('scroll', setActive, {passive:true});
   setActive();
+
+  // eased scroll for every same-page anchor
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function smoothTo(hash){
+    var target = document.querySelector(hash);
+    if(!target) return;
+    var start = window.pageYOffset;
+    var end = target.getBoundingClientRect().top + start - 74;
+    if(reduce){ window.scrollTo(0, end); setActive(); return; }
+    var dist = end - start;
+    var dur = Math.min(950, Math.max(320, Math.abs(dist) * 0.55));
+    var t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2;
+      window.scrollTo(0, start + dist * e);
+      if(p < 1) requestAnimationFrame(step);
+      else setActive();
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var href = a.getAttribute('href');
+      if(!href || href.length < 2) return;
+      var target = document.querySelector(href);
+      if(!target) return;
+      ev.preventDefault();
+      smoothTo(href);
+      history.replaceState(null, '', href);
+      if(sideNav && sideNav.classList.contains('open')) setMenu(false);
+    });
+  });
 
   // lightbox
   var lb = document.getElementById('lightbox');

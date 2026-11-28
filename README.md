@@ -1313,3 +1313,12 @@ Rebuild with `python build_dist.py`, `python tools/build_site.py` and `python te
   url    = {https://github.com/MeesaJarJar/SplatUnwrap}
 }
 ```
+
+### ELI5 / TL;DR
+
+Picture a huge 3D model whose colour is stored as millions of tiny coloured dots on its corners,
+with no picture wrapped around it. We tried to turn those dots into one normal texture. The texture
+is brilliant for making the file small after compression (0.64 MB instead of 3 MB of dots) and for
+painting or game engines, but it cannot add detail that was never in the dots; it actually adds a
+little error. So use the packed texture when you need a tiny, paintable, engine-friendly file, and
+use 16-bit vertex colour when you want the closest possible match to the original.
