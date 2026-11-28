@@ -3,5 +3,4 @@ __pycache__/
 work/
 out/
 tools/gv/node_modules/
-dist/*.glb
 *.blend1

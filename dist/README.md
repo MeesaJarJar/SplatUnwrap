@@ -1,5 +1,8 @@
 # Novel UV lab — shippable assets
 
+**Splat Unwrap · MeesaJarJar.** Live site: https://meesajarjar.github.io/SplatUnwrap/ ·
+Code: https://github.com/MeesaJarJar/SplatUnwrap
+
 Eighteen GLBs, one per goal. All pass the Khronos glTF Validator with **0 errors / 0 warnings**.
 
 | file | asset | goal | method | ΔE | PSNR | charts | seam | size |

@@ -192,8 +192,8 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novel — Isochroma / Royal Hippogriff</title>
-<meta name="description" content="Case 001: a 5.75M-triangle untextured GLB, one 512² diffuse atlas, and a UV map made of color curves.">
+<title>Splat Unwrap — MeesaJarJar's UV Lab</title>
+<meta name="description" content="Splat Unwrap: MeesaJarJar's measured UV lab. 18 validated GLBs, atlas vs vertex colour, compressed atlases, error decomposition, and the full paper.">
 <style>
 :root{
   --bg:#0a0b0d; --panel:#101215; --panel2:#14171b; --line:#24282e;
@@ -607,7 +607,7 @@ footer a:hover{color:var(--gold)}
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top"><b>NOVEL</b><span>/ CASE 001</span></a>
+    <a class="brand" href="#top"><b>SPLAT UNWRAP</b><span>/ MEESAJARJAR</span></a>
     <nav>
       <a href="#asset">Asset</a>
       <a href="#graveyard">Prior art</a>
@@ -638,6 +638,7 @@ footer a:hover{color:var(--gold)}
       <a href="#summary">Summary</a>
       <a href="#status">Status</a>
       <a href="#files">Files</a>
+      <a href="#paper">Paper</a>
     </nav>
   </div>
 </header>
@@ -647,11 +648,16 @@ footer a:hover{color:var(--gold)}
   <!-- HERO -->
   <div class="wrap hero">
     <div>
-      <div class="eyebrow">Case 001 · Royal Hippogriff</div>
+      <div class="eyebrow">MeesaJarJar · Splat Unwrap · Case 001</div>
       <h1>Unwrap the <em>appearance</em>,<br>not the mesh.</h1>
       <p class="lede">A 5.75-million-triangle GLB with <b>no UVs and no texture</b>. Its entire
         look is one unlit per-vertex color field. Isochroma turns that field into a
         <b>512² atlas of 97 KB</b>, at a mean OKLab error of 0.0051.</p>
+      <p style="margin:16px 0 0;font-size:.82rem;color:var(--muted)">
+        <a href="https://github.com/MeesaJarJar/SplatUnwrap" style="color:var(--gold2)">GitHub</a>
+        · <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">Live site</a>
+        · <a href="#paper" style="color:var(--gold2)">Paper</a>
+      </p>
     </div>
     <figure class="hero-figure">
       <img src="__IMG_STRIPS__" alt="The Royal Hippogriff rendered with the Isochroma 512 atlas">
@@ -3869,7 +3875,7 @@ npx @gltf-transform/cli draco tmp.glb out.glb</pre>
 
       <p class="grave-note"><span class="mono">dist/</span> has 18 GLBs, manifest, README and
         validation.json (18/18, 0 errors, 0 warnings). <span class="mono">index.html</span> is
-        self-contained. Repo tag <span class="mono">v1.4</span>. Site: <span class="mono">#status</span>.</p>
+        self-contained. Repo tag <span class="mono">v1.7</span>. Site: <span class="mono">#status</span>.</p>
     </div>
   </section>
 
@@ -3940,13 +3946,281 @@ python D:\repos\Novel\tools\build_site.py</pre>
     </div>
   </section>
 
+  <!-- PAPER -->
+  <section id="paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">30 / PAPER</div>
+        <div>
+          <h2>Splat Unwrap</h2>
+          <p class="sub">A measured study of colour-preserving UV atlases for vertex-coloured
+            meshes. Technical report, 28 November 2026.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:22px 24px;max-width:86ch">
+        <div style="font-size:1.25rem;font-weight:600">MeesaJarJar</div>
+        <div style="color:var(--muted);font-size:.88rem;margin-top:2px">Independent researcher ·
+          Splat Unwrap</div>
+        <div style="color:var(--muted);font-size:.82rem;margin-top:8px">
+          <a href="https://github.com/MeesaJarJar/SplatUnwrap" style="color:var(--gold2)">github.com/MeesaJarJar/SplatUnwrap</a>
+          · <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">meesajarjar.github.io/SplatUnwrap</a>
+          · 28 November 2026
+        </div>
+      </div>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">Abstract</h3>
+      <div style="background:var(--panel);border-left:3px solid var(--gold);
+        border-radius:0 12px 12px 0;padding:18px 22px;max-width:88ch">
+        <p style="color:var(--muted);line-height:1.75;font-size:.9rem;margin:0">
+          Texture atlases are usually justified as a compact, paintable representation of
+          appearance. This report tests that justification on large, untextured, vertex-coloured
+          meshes where a single diffuse atlas is the only target. The testbed is a
+          5.75-million-triangle hippogriff with no UVs and no textures, plus a 5.9-million-triangle
+          cabinet. We compare more than twenty unwrapping and encoding strategies: colour-aware
+          Isochroma charts, traditional segmentation and flattening, conformal and Reeb atlases,
+          paintball visibility charts, layered depth panoramas, xatlas, hybrid + MaxRects, JPEG,
+          WebP + Draco, and 8/16-bit vertex-colour controls. Every result is reported with
+          retopo-relative and source-relative OKLab ΔE, PSNR, SSIM, LPIPS, seam length, chart count
+          and GLB bytes. The central result is a correction. At 10k and 150k the atlas is baked from
+          the retopo's own vertex colours, and the retopo colour transfer (ΔE 0.0140) is larger than
+          the best atlas bake (0.0031). Raw 8-bit vertex colour is 3–6× smaller, but its linear
+          encoding is lossy; 16-bit barycentric vertex colour is the quality ceiling (direct ΔE
+          0.0091, SSIM 0.9919). With standard WebP + Draco compression the atlas wins bytes again
+          (0.64 MB vs 3.0 MB at 150k, SSIM 0.9799), so the atlas is a compression and painting
+          choice, not a detail win. Eighteen validated GLBs and the full measurement pipeline are
+          released.
+        </p>
+      </div>
+      <p style="color:var(--muted);font-size:.86rem;line-height:1.7;margin-top:14px">
+        <strong style="color:var(--text)">Keywords:</strong> UV unwrapping · texture atlases ·
+        vertex colour · perceptual metrics · glTF · compression · Gaussian splatting
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">1. Introduction</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        Modern asset pipelines increasingly produce dense meshes whose appearance is carried by
+        per-vertex colour rather than by a texture. The Royal Hippogriff used here is one example:
+        5.75 million triangles, no <span class="mono">TEXCOORD_0</span>, no images, one unlit
+        <span class="mono">COLOR_0</span> field. The practical question is whether a single diffuse
+        atlas is worth building for such an asset, and at what budget.
+      </p>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        The lab's original bet was that the atlas is the representation: if the colour field is
+        low-dimensional, a small atlas should preserve it. That bet produced Isochroma, a
+        colour-curve method that reaches a 512² / 97 KB atlas at ΔE 0.0051 on the 5.75M source.
+        The later control experiments changed the conclusion. At the 10k and 150k game budgets the
+        atlas is not the asset; it is a re-encoding of colours that already live on the retopo's
+        vertices. The interesting question is therefore not "which unwrap wins" but "which
+        representation wins at a given byte budget, and what error does each step add".
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">2. Contributions</h3>
+      <ol style="color:var(--muted);line-height:1.8;font-size:.9rem;max-width:88ch">
+        <li><strong style="color:var(--text)">Isochroma.</strong> A colour-aware atlas method that
+          builds charts from iso-colour structure and packs them into a single 512² diffuse map;
+          97 KB at ΔE 0.0051 on the 5.75M source.</li>
+        <li><strong style="color:var(--text)">A measured portfolio.</strong> More than twenty
+          unwrapping and encoding strategies on two assets at 10k and 150k, including xatlas,
+          hybrid + MaxRects, paintball, layered depth panoramas, conformal, Reeb and named
+          anatomical charts.</li>
+        <li><strong style="color:var(--text)">Source-relative decomposition.</strong> A separation
+          of retopo colour transfer, atlas bake and encoding error, measured against the dense
+          source surface rather than against the retopo alone.</li>
+        <li><strong style="color:var(--text)">Vertex-colour controls.</strong> 8-bit and 16-bit
+          <span class="mono">COLOR_0</span> assets, per-corner wedge colours for hard edges, and
+          surface-barycentric transfer instead of nearest-vertex transfer.</li>
+        <li><strong style="color:var(--text)">A bytes-vs-quality Pareto.</strong> Texture-size and
+          codec sweeps (4K/2K/1K/512, PNG/JPEG/WebP, Draco) that identify the packed atlas point:
+          0.64 MB at 150k, 0.10 MB at 10k, 0.59 MB for the cabinet.</li>
+        <li><strong style="color:var(--text)">Negative and ablation results.</strong> Chart fusion,
+          seam tax, Reeb backfill, and a decimator ablation that improves ΔE but worsens
+          SSIM/LPIPS.</li>
+        <li><strong style="color:var(--text)">Reproducibility.</strong> Eighteen validated GLBs,
+          a machine-readable manifest, a CLI and web chooser, validation reports, and tagged
+          releases.</li>
+      </ol>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">3. Method</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        The pipeline has five stages. (1) Build a retopo at the target triangle budget by voxel
+        remeshing and quadric decimation. (2) Transfer source colour to the retopo, either by
+        nearest source vertex or by exact closest-point barycentric interpolation. (3) Segment the
+        surface into charts and flatten them, using the methods under test. (4) Pack the charts and
+        bake a single diffuse atlas. (5) Encode the result as a GLB and measure it.
+      </p>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        Colour error is reported as mean OKLab ΔE, with a 95th percentile; image quality is
+        reported as PSNR, SSIM and LPIPS against the source render; structure is reported as chart
+        count, seam length as a fraction of total edge length, and UV overlap. Bytes are split into
+        texture, UV, index, position and colour. The source-relative decomposition samples the exact
+        closest point on the 149,859-triangle source surface and interpolates its vertex colours, so
+        transfer, bake and encoding can be separated rather than conflated.
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">4. Results</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        xatlas produces the lowest atlas ΔE on both assets, but at a structural cost: 2,382 charts
+        and 10.3% seam on the hippogriff, 1,986 charts on the cabinet. Hybrid + MaxRects is the
+        balanced organic atlas; paintball is the cabinet production choice; LDP is the six-chart
+        structural alternative; conformal is the cleanest; Reeb is the most readable.
+      </p>
+      <div class="table-scroll" style="margin-top:14px">
+      <table class="data baseline-table wide">
+        <tr><th>method</th><th>asset</th><th>ΔE</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
+        <tr><td>xatlas</td><td>hippo 150k</td><td class="num ok">0.00307</td><td class="num ok">48.38</td><td class="num">2,382</td><td class="num">10.30%</td><td class="num">8.6 MB</td></tr>
+        <tr><td>hybrid + MaxRects</td><td>hippo 150k</td><td class="num">0.00963</td><td class="num">35.71</td><td class="num">334</td><td class="num">5.24%</td><td class="num">8.7 MB</td></tr>
+        <tr><td>JPEG90</td><td>hippo 150k</td><td class="num">0.01202</td><td class="num">35.66</td><td class="num">334</td><td class="num">5.24%</td><td class="num ok">4.9 MB</td></tr>
+        <tr><td>layered depth panorama</td><td>hippo 150k</td><td class="num">0.01620</td><td class="num">31.46</td><td class="num ok">6</td><td class="num">3.91%</td><td class="num">6.0 MB</td></tr>
+        <tr><td>conformal + repair</td><td>hippo 150k</td><td class="num">0.01700</td><td class="num">31.0</td><td class="num ok">14</td><td class="num ok">1.19%</td><td class="num ok">5.8 MB</td></tr>
+        <tr><td>Reeb anatomy</td><td>hippo 150k</td><td class="num">0.01795</td><td class="num">30.8</td><td class="num ok">15</td><td class="num ok">1.11%</td><td class="num">6.4 MB</td></tr>
+        <tr><td>paintball v4</td><td>cabinet 150k</td><td class="num ok">0.00324</td><td class="num ok">45.91</td><td class="num">27</td><td class="num ok">0.39%</td><td class="num">7.1 MB</td></tr>
+        <tr><td>hybrid @2K</td><td>hippo 10k</td><td class="num">0.01353</td><td class="num">33.48</td><td class="num">88</td><td class="num">11.80%</td><td class="num ok">1.3 MB</td></tr>
+      </table>
+      </div>
+
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch;margin-top:20px">
+        The vertex and compression controls change the ranking. Raw 8-bit vertex colour is
+        3–6× smaller than the uncompressed atlas, but its direct ΔE is worse because 8-bit
+        <em>linear</em> <span class="mono">COLOR_0</span> loses precision in dark values. 16-bit
+        barycentric vertex colour removes both the transfer error and the quantization error and
+        becomes the quality ceiling. WebP + Draco restores the atlas on bytes while leaving its
+        quality below the vertex16 point.
+      </p>
+      <div class="table-scroll" style="margin-top:14px">
+      <table class="data baseline-table wide">
+        <tr><th>representation</th><th>size</th><th>direct ΔE</th><th>PSNR</th><th>SSIM / LPIPS</th></tr>
+        <tr><td>hippo 150k atlas, 4K PNG</td><td class="num">8.71 MB</td><td class="num">0.0194</td><td class="num">33.23</td><td class="num">0.9798 / 0.0151</td></tr>
+        <tr><td>hippo 150k packed, 2K WebP + Draco</td><td class="num ok">0.64 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9799 / 0.0154</td></tr>
+        <tr><td>hippo 150k vertex, 8-bit nearest</td><td class="num">3.00 MB</td><td class="num">0.0328</td><td class="num">36.67</td><td class="num">0.9806 / 0.0135</td></tr>
+        <tr><td class="ok">hippo 150k vertex16, barycentric</td><td class="num ok">3.30 MB</td><td class="num ok">0.0091</td><td class="num ok">40.26</td><td class="num ok">0.9919 / 0.0116</td></tr>
+        <tr><td>hippo 10k packed, 1K WebP + Draco</td><td class="num ok">0.10 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9474 / 0.0553</td></tr>
+        <tr><td class="ok">hippo 10k vertex16, barycentric</td><td class="num ok">0.22 MB</td><td class="num ok">0.0261</td><td class="num ok">32.03</td><td class="num ok">0.9539 / 0.0565</td></tr>
+        <tr><td>cabinet 150k packed, 2K WebP + Draco</td><td class="num ok">0.59 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9868 / 0.0161</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">5. Error decomposition</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        Measuring against the retopo's own vertex colours hides the error that is already in the
+        retopo. The exact source-surface measurement separates the chain. Transfer is source
+        surface → retopo vertex colour; bake is retopo → atlas; direct is source → atlas. At 150k
+        the transfer alone (0.0140) exceeds the hybrid bake (0.0096); xatlas is almost entirely
+        transfer error. Re-baking the hybrid with barycentric colours improves direct ΔE from
+        0.0226 to 0.0186 and SSIM from 0.9798 to 0.9871, but the bake adds ~0.0096 and cannot reach
+        the vertex16 control's 0.0091.
+      </p>
+      <div class="table-scroll" style="margin-top:14px">
+      <table class="data baseline-table wide">
+        <tr><th>case</th><th>transfer</th><th>bake</th><th>direct</th><th>direct PSNR</th><th>p95</th></tr>
+        <tr><td>150k hybrid</td><td class="num">0.01396</td><td class="num">0.00963</td><td class="num">0.01935</td><td class="num">33.23</td><td class="num">0.0717</td></tr>
+        <tr><td>150k xatlas</td><td class="num">0.01396</td><td class="num ok">0.00307</td><td class="num ok">0.01475</td><td class="num ok">36.50</td><td class="num">0.0564</td></tr>
+        <tr><td>150k six-chart</td><td class="num">0.01396</td><td class="num">0.01620</td><td class="num">0.02381</td><td class="num">30.58</td><td class="num">0.0991</td></tr>
+        <tr><td>10k hybrid</td><td class="num">0.02765</td><td class="num">0.01353</td><td class="num">0.03184</td><td class="num">30.47</td><td class="num">0.1257</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">6. Discussion and limitations</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        The practical reading is a two-point frontier. If the constraint is bytes, the packed atlas
+        wins: 0.64 MB at 150k, 0.10 MB at 10k, 0.59 MB for the cabinet, at SSIM 0.9799 / 0.9474 /
+        0.9868. If the constraint is fidelity, the 16-bit barycentric vertex control wins: 0.0091
+        direct ΔE and 0.9919 SSIM at 3.3 MB. The atlas is the right choice when the asset must be
+        painted, mip-mapped, or imported into a texture-based engine; the vertex control is the
+        right choice for unlit or vertex-colour pipelines. The uncompressed atlas is not a byte
+        win at these budgets.
+      </p>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        The limits are explicit. Only two assets are tested, with one seed and one decimator; there
+        are no held-out assets or error bars. No human ranking has been run, only a blinded
+        protocol. The SOTA seam methods (OptCuts, Autocuts, Seamster, UVAtlas, PartUV) are surveyed
+        but not run; xatlas is a packer/unwrapper, not a seam-SOTA baseline. The assets are diffuse
+        only: no normal, tangent, roughness or AO maps; no KTX2/BC7; no mip-aware bake or
+        chart-mask dilation; no engine import, animation or LOD chain. The 5.75M Isochroma atlas
+        is 97 KB, but its UVs are 23 MB, so the atlas is not the asset at that scale either. The
+        splat front-end remains blocked on PLY/SPZ data and CUDA in the lab; the separate splat
+        conversion in this repo's history is a surface reconstruction, not a splat renderer.
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">7. Conclusion</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        A single diffuse atlas is a good compression format and a good painting surface, but it is
+        not a source of detail. On vertex-coloured assets the retopo transfer sets the colour floor;
+        the bake adds a second loss; 8-bit linear vertex colour adds a third. Fixing the transfer
+        and the encoding makes the vertex representation the fidelity ceiling, while standard
+        texture and mesh compression makes the atlas the byte winner. The measured frontier —
+        packed atlas at 0.64 MB, vertex16 at 3.3 MB — is more useful than a single “best” method,
+        and it is the result this lab publishes.
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">Data and code availability</h3>
+      <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
+        Code, assets and the self-contained site are at
+        <a href="https://github.com/MeesaJarJar/SplatUnwrap" style="color:var(--gold2)">github.com/MeesaJarJar/SplatUnwrap</a>.
+        The live page is
+        <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">meesajarjar.github.io/SplatUnwrap</a>.
+        The 18 shipped GLBs, <span class="mono">manifest.json</span>, <span class="mono">README.md</span>
+        and <span class="mono">validation.json</span> are in <span class="mono">dist/</span>;
+        <span class="mono">choose.py</span> is the CLI chooser and <span class="mono">#summary</span>
+        is the web chooser. Rebuild with <span class="mono">python build_dist.py</span>,
+        <span class="mono">python tools/build_site.py</span> and
+        <span class="mono">python tests/smoke.py</span>.
+      </p>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">References</h3>
+      <ol style="color:var(--muted);font-size:.78rem;line-height:1.6;max-width:92ch;padding-left:22px">
+        <li>Khronos Group. <em>glTF 2.0 Specification</em>. 2024. https://www.khronos.org/gltf/</li>
+        <li>Young, J. <em>xatlas: Mesh parameterization / UV unwrapping library</em>. https://github.com/jpcy/xatlas</li>
+        <li>Castaño, I. <em>thekla_atlas</em>. https://github.com/Thekla/thekla_atlas</li>
+        <li>Jylänki, J. (2010). <em>A Thousand Ways to Pack the Bin – A Practical Approach to Two-Dimensional Rectangle Bin Packing</em>.</li>
+        <li>Lévy, B., Petitjean, S., Ray, N., &amp; Maillot, J. (2002). Least squares conformal maps for automatic texture atlas generation. <em>ACM TOG</em> 21(3), SIGGRAPH.</li>
+        <li>Sheffer, A., &amp; de Sturler, E. (2001). Parameterization of faceted surfaces for meshing using angle-based flattening. <em>Engineering with Computers</em> 17.</li>
+        <li>Sheffer, A., Lévy, B., Mogilnitsky, M., &amp; Bogomyakov, A. (2005). ABF++: fast and robust angle based flattening. <em>ACM TOG</em> 24(2).</li>
+        <li>Liu, L., Zhang, L., Xu, Y., Gotsman, C., &amp; Gortler, S. J. (2008). A local/global approach to mesh parameterization. <em>SGP</em>.</li>
+        <li>Zhou, K., Sýkora, D., &amp; Kavan, L. (2004). Iso-charts: stretch-driven mesh parameterization using spectral analysis. <em>SGP</em>.</li>
+        <li>Sheffer, A., &amp; Hart, J. C. (2002). Seamster: inconspicuous low-distortion texture seam layout. <em>IEEE Visualization</em>, 291–298.</li>
+        <li>Li, M., Kaufman, D. M., Kim, V. G., Solomon, J., &amp; Sheffer, A. (2018). OptCuts: joint optimization of surface cuts and parameterization. <em>ACM TOG</em> 37(6), SIGGRAPH Asia.</li>
+        <li>Poranne, R., Tarini, M., Huber, S., Panozzo, D., &amp; Sorkine-Hornung, O. (2017). Autocuts: simultaneous distortion and cut optimization for UV mapping. <em>ACM TOG</em> 36(6), SIGGRAPH Asia.</li>
+        <li>Microsoft. <em>UVAtlas: Chart-based UV Atlas Generation Library</em>. https://github.com/microsoft/UVAtlas</li>
+        <li>Wang, Z., Wei, X., Shi, R., Zhang, X., Su, H., &amp; Liu, M. (2025). PartUV: part-based UV unwrapping of 3D meshes. <em>arXiv:2511.16659</em>.</li>
+        <li>Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. (2018). The unreasonable effectiveness of deep features as a perceptual metric. <em>CVPR</em>.</li>
+        <li>Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. (2004). Image quality assessment: from error visibility to structural similarity. <em>IEEE TIP</em> 13(4).</li>
+        <li>Ottosson, B. (2020). <em>A perceptual color space for image processing</em> (Oklab). https://bottosson.github.io/posts/oklab/</li>
+        <li>Kazhdan, M., &amp; Hoppe, H. (2013). Screened Poisson surface reconstruction. <em>ACM TOG</em> 32(3).</li>
+        <li>Zhou, Q.-Y., Park, J., &amp; Koltun, V. (2018). Open3D: a modern library for 3D data processing. <em>arXiv:1801.09847</em>.</li>
+        <li>Blender Foundation. <em>Blender 5.1</em>. https://www.blender.org</li>
+        <li>Google. <em>Draco: 3D Graphics Compression</em>. https://github.com/google/draco</li>
+        <li>Google. <em>WebP</em>. https://developers.google.com/speed/webp</li>
+        <li>Kerbl, B., Kopanas, G., Leimkühler, T., &amp; Drettakis, G. (2023). 3D Gaussian splatting for real-time radiance field rendering. <em>ACM TOG</em> 42(4).</li>
+        <li>Guédon, A., &amp; Lepetit, V. (2024). SuGaR: surface-aligned Gaussian splatting for efficient 3D mesh reconstruction and high-quality mesh rendering. <em>CVPR</em>.</li>
+        <li>Huang, B., Yu, Z., Chen, A., Geiger, A., &amp; Gao, S. (2024). 2D Gaussian splatting for geometrically accurate radiance fields. <em>SIGGRAPH</em>.</li>
+        <li>Cignoni, P., Callieri, M., Corsini, M., Dellepiane, M., Ganovelli, F., &amp; Ranzuglia, G. (2008). MeshLab: an open-source mesh processing tool. <em>Eurographics Italian Chapter</em>.</li>
+        <li>Khronos Group. <em>glTF Validator</em>. https://github.com/KhronosGroup/glTF-Validator</li>
+        <li>MeesaJarJar (2026). <em>Splat Unwrap: a measured study of colour-preserving UV atlases for vertex-coloured meshes</em>. https://github.com/MeesaJarJar/SplatUnwrap</li>
+      </ol>
+
+      <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">Cite this work</h3>
+      <pre class="code">@techreport{meesajarjar2026splatunwrap,
+  title  = {Splat Unwrap: A Measured Study of Colour-Preserving UV Atlases for Vertex-Coloured Meshes},
+  author = {MeesaJarJar},
+  year   = {2026},
+  month  = {November},
+  note   = {Technical report},
+  url    = {https://github.com/MeesaJarJar/SplatUnwrap}
+}</pre>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
-    <div>NOVEL LAB · CASE 001 · 2026</div>
-    <div>Method 01 shipped · Method 02 designed · 18 assets · packed + vertex16 controls</div>
-    <div><a href="#top">Back to top ↑</a></div>
+    <div>SPLAT UNWRAP · MEESAJARJAR · 2026</div>
+    <div><a href="https://github.com/MeesaJarJar/SplatUnwrap" target="_blank" rel="noopener">github.com/MeesaJarJar/SplatUnwrap</a>
+      · Method 01 shipped · Method 02 designed · 18 assets</div>
+    <div><a href="https://meesajarjar.github.io/SplatUnwrap/" target="_blank" rel="noopener">Live site</a>
+      · <a href="#paper">Paper</a> · <a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 

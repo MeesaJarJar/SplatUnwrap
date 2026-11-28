@@ -1,4 +1,4 @@
-"""Build dist/: the six shippable assets plus a machine-readable manifest."""
+"""Build dist/: the shippable assets, manifest and validation copies."""
 from __future__ import annotations
 
 import json
