@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Splat Unwrap, please cite this technical report."
+title: "Splat Unwrap: A Measured Study of Colour-Preserving UV Atlases for Vertex-Coloured Meshes"
+authors:
+  - name: "MeesaJarJar"
+type: report
+date-released: 2026-11-28
+repository-code: "https://github.com/MeesaJarJar/SplatUnwrap"
+url: "https://meesajarjar.github.io/SplatUnwrap/"
+abstract: >-
+  A measured study of colour-preserving UV atlases for vertex-coloured meshes.
+  The report compares more than twenty unwrapping and encoding strategies on a
+  5.75M-triangle hippogriff and a 5.9M-triangle cabinet, decomposes source-relative
+  colour error into retopo transfer, atlas bake and encoding, and identifies the
+  packed-atlas (0.64 MB at 150k) and 16-bit barycentric vertex (3.3 MB) frontier.
+keywords:
+  - UV unwrapping
+  - texture atlases
+  - vertex colour
+  - glTF
+  - compression
+  - Gaussian splatting
