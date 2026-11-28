@@ -1,4 +1,4 @@
-# Novel UV lab — shippable assets
+# Splat Unwrap — shippable assets
 
 **Splat Unwrap · MeesaJarJar.** Live site: https://meesajarjar.github.io/SplatUnwrap/ ·
 Code: https://github.com/MeesaJarJar/SplatUnwrap
