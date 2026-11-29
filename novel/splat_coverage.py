@@ -107,6 +107,7 @@ def main():
     ap.add_argument("--pitch", type=float, default=0.012)
     ap.add_argument("--size", type=int, default=512)
     ap.add_argument("--target", type=float, default=0.985)
+    ap.add_argument("--reachable-target", type=float, default=0.95)
     ap.add_argument("--max-new", type=int, default=30)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -235,9 +236,13 @@ def main():
         eye, target = cand[best]
         covered |= vis_list[best]
         planned.append(dict(eye=eye.tolist(), target=target.tolist(),
-                            gain=gain, coverage=float(covered.mean())))
+                            gain=gain, coverage=float(covered.mean()),
+                            reachable=float(covered.mean() / max(union.mean(), 1e-9))))
         print(f"add {step+1:02d}: +{gain} voxels -> {covered.mean()*100:.1f}% "
+              f"({covered.mean()/max(union.mean(),1e-9)*100:.1f}% reachable) "
               f"eye {np.round(eye,2).tolist()}")
+        if covered.mean() / max(union.mean(), 1e-9) >= a.reachable_target:
+            break
         if covered.mean() >= a.target:
             break
 
@@ -277,6 +282,8 @@ def main():
         voxels=int(nv), initial_views=len(initial), initial_coverage=cov0,
         planned=planned, final_coverage=float(covered.mean()),
         candidate_union=float(union.mean()),
+        reachable_coverage=float(covered.mean() / max(union.mean(), 1e-9)),
+        reachable_target=float(a.reachable_target),
         uncovered_clusters=[dict(voxels=int(c[0]), centroid=pp[c[1]].mean(0).tolist())
                             for c in clusters],
         seconds=round(time.time() - t0, 1))

@@ -46,16 +46,19 @@ def main():
     a = Image.open(OUT / "redcut_before.png").convert("RGB")
     b = Image.open(OUT / "redcut_after.png").convert("RGB")
     s = 600
+    j30 = json.loads((OUT / "coverage.json").read_text())
+    j60 = json.loads((OUT60 / "coverage.json").read_text())
+    nviews = 15 + len(j60["planned"])
+    final = j60["final_coverage"] * 100
     sheet = Image.new("RGB", (s * 2, s + 44), (10, 11, 13))
     sheet.paste(a, (0, 44)); sheet.paste(b, (s, 44))
     dr = ImageDraw.Draw(sheet)
     dr.text((16, 14), "15 VIEWS · 57.7% COVERED", fill=(217, 160, 91), font=font(16))
-    dr.text((s + 16, 14), "75 VIEWS · 88.1% COVERED", fill=(217, 160, 91), font=font(16))
+    dr.text((s + 16, 14), f"{nviews} VIEWS · {final:.1f}% COVERED",
+            fill=(217, 160, 91), font=font(16))
     sheet.save(OUT / "coverage_cutaway.png", optimize=True)
     print("wrote", OUT / "coverage_cutaway.png")
 
-    j30 = json.loads((OUT / "coverage.json").read_text())
-    j60 = json.loads((OUT60 / "coverage.json").read_text())
     xs = [15]; ys = [j60["initial_coverage"]]
     for i, p in enumerate(j60["planned"]):
         xs.append(15 + i + 1); ys.append(p["coverage"])
@@ -67,19 +70,21 @@ def main():
     ax.plot(xs, np.array(ys) * 100, color=GOLD, lw=2)
     ax.scatter([15], [j60["initial_coverage"] * 100], s=55, color=GOLD, zorder=4)
     ax.scatter([45], [j30["final_coverage"] * 100], s=45, color="#5fb3c9", zorder=4)
-    ax.scatter([75], [j60["final_coverage"] * 100], s=45, color="#5fb3c9", zorder=4)
+    final_x = 15 + len(j60["planned"])
+    ax.scatter([final_x], [j60["final_coverage"] * 100], s=45, color="#5fb3c9", zorder=4)
     ax.axhline(j60["candidate_union"] * 100, color="#b5544a", ls="--", lw=1)
     ax.text(17, j60["candidate_union"] * 100 + 1.2,
             f"candidate ceiling {j60['candidate_union']*100:.1f}%",
             color="#c8796a", fontsize=8)
     for x, y, label in [(15, j60["initial_coverage"] * 100, "15 views · 57.7%"),
                         (45, j30["final_coverage"] * 100, "+30 · 83.0%"),
-                        (75, j60["final_coverage"] * 100, "+60 · 88.1%")]:
+                        (final_x, j60["final_coverage"] * 100,
+                         f"+{len(j60['planned'])} · {j60['final_coverage']*100:.1f}%")]:
         ax.annotate(label, (x, y), textcoords="offset points", xytext=(6, 8),
                     color=MUTED, fontsize=8)
     ax.set_xlabel("rendered views", color=MUTED, fontsize=9)
     ax.set_ylabel("surface voxels covered (%)", color=MUTED, fontsize=9)
-    ax.set_ylim(50, 100); ax.set_xlim(10, 82)
+    ax.set_ylim(50, 100); ax.set_xlim(10, final_x + 7)
     ax.tick_params(colors=MUTED, labelsize=8)
     ax.grid(color="#1a1c20", lw=0.6)
     ax.set_title("COVERAGE VS VIEWS", loc="left", color=GOLD,
@@ -103,7 +108,7 @@ def main():
     ax.set_facecolor(BG)
     ax.scatter(init[:, 0], init[:, 2], s=40, c=GOLD, label="15 initial views", zorder=3)
     ax.scatter(planned[:, 0], planned[:, 2], s=26, c="#5fb3c9",
-               label="60 planned views", zorder=4)
+               label=f"{len(planned)} planned views", zorder=4)
     mn, mx = d["pp"].min(0), d["pp"].max(0)
     ax.plot([mn[0], mx[0], mx[0], mn[0], mn[0]],
             [mn[2], mn[2], mx[2], mx[2], mn[2]], color="#6f747a", lw=1)

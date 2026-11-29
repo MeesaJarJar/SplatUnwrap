@@ -186,6 +186,7 @@ IMG_COV_INITIAL = data_uri(C10 / "initial_views.png", 88)
 IMG_COV_CURVE = data_uri(C10 / "coverage_curve.png", 92)
 IMG_COV_CAM = data_uri(C10 / "camera_positions.png", 92)
 IMG_COV_CUT = data_uri(C10 / "coverage_cutaway.png", 86)
+IMG_COV_OVER = data_uri(C10 / "coverage_overlay.png", 86)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -3516,8 +3517,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
             color:var(--muted);line-height:1.6">
             <strong style="color:var(--text);font-weight:500">The curve has a ceiling.</strong>
-            +30 views reach 83.0%, +60 reach 88.1%. The candidate set tops out at 91.9%; the last
-            8.1% are buried or back-facing and no tested camera can see them.
+            +30 views reach 83.0%; +53 reach 87.3%, which is 95.1% of the reachable surface. The
+            candidate set tops out at 91.9%; the last 8.1% are buried or back-facing and no tested
+            camera sees them.
           </figcaption>
         </figure>
         <figure style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
@@ -3527,7 +3529,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
             color:var(--muted);line-height:1.6">
             <strong style="color:var(--text);font-weight:500">Where the new cameras go.</strong>
-            Gold are the 15 initial turntable views; cyan are the 60 planned views. The planner
+            Gold are the 15 initial turntable views; cyan are the 53 planned views. The planner
             places cameras inside the chest footprint and at oblique angles aimed at uncovered
             surface points.
           </figcaption>
@@ -3536,14 +3538,27 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <figure style="margin:26px 0 0;background:var(--panel);border:1px solid var(--line);
         border-radius:16px;overflow:hidden">
-        <img class="zoom" src="__IMG_COV_CUT__" alt="Cutaway of never-seen surface samples before and after planning"
+        <img class="zoom" src="__IMG_COV_OVER__" alt="Ghosted chest with never-seen surface in red"
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">The never-seen samples.</strong>
-          Red points are surface samples that never survived a depth test; the mesh is cut at
-          y &lt; 0.08 to show the cavity. Left: 15 views. Right: 75 views. The interior shell goes
-          from a solid red slab to scattered patches.
+          <strong style="color:var(--text);font-weight:500">90% see-through, failures in red.</strong>
+          The left panel is the normal render. The next two show the same camera with the model at
+          10% opacity and every never-seen surface sample in red. Left: 15 views. Right: 68 views.
+          The red patches are where the multi-view set has no information.
+        </figcaption>
+      </figure>
+
+      <figure style="margin:26px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_COV_CUT__" alt="Rendered cutaway and never-seen surface samples before and after planning"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">Rendered cut, then the failures.</strong>
+          The left panel is the rendered chest with the near half cut away. The next two use the
+          same camera and cut; red samples were never seen by any view. Left: 15 views. Right: 68
+          views. The remaining red is the inner back/bottom of the chest, not a display artifact.
         </figcaption>
       </figure>
 
@@ -3551,8 +3566,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>views</th><th>coverage of potentially visible surface</th><th>what changed</th></tr>
         <tr><td>15</td><td class="num">57.7%</td><td>5 × 3 turntable baseline</td></tr>
-        <tr><td>45</td><td class="num">83.0%</td><td>+30 greedy views; interior cameras dominate</td></tr>
-        <tr><td>75</td><td class="num ok">88.1%</td><td>+60 greedy views; gains fall below ~30 voxels/view</td></tr>
+        <tr><td>45</td><td class="num">83.0%</td><td>+30 greedy views; 90.4% of reachable</td></tr>
+        <tr><td>68</td><td class="num ok">87.3%</td><td>+53 greedy views; 95.1% of reachable; target met</td></tr>
         <tr><td>332 candidates</td><td class="num">91.9%</td><td>the candidate ceiling: every camera we tried</td></tr>
         <tr><td>unreachable</td><td class="num bad">8.1%</td><td>buried / back-facing; not seen by any tested candidate</td></tr>
       </table>
@@ -3571,13 +3586,16 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         exterior orbit (24 azimuths × 6 elevations), surface-targeted rings around each uncovered
         cluster, and free-space positions inside the chest aimed at the nearest uncovered voxel.
         Every candidate is rendered once through the ID buffer; a greedy set cover then picks the
-        camera with the largest number of previously unseen voxels. The loop stops at the target,
-        when the gain falls below a threshold, or when the candidate list is exhausted.
+        camera with the largest number of previously unseen voxels. The loop stops at 95% of the
+        candidate-reachable surface, when the gain falls below a threshold, or when the candidate
+        list is exhausted.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
         rasterizer), <span class="mono">novel/splat_coverage.py</span> (audit + greedy planner),
-        <span class="mono">novel/splat_coverage_figures.py</span>. Committed result:
+        <span class="mono">novel/splat_coverage_figures.py</span>,
+        <span class="mono">novel/splat_coverage_overlay.py</span> (ghost overlay),
+        <span class="mono">novel/splat_cutaway.py</span> (rendered cut). Committed result:
         <span class="mono">splat/chest_coverage.json</span> with per-view
         <span class="mono">eye</span>/<span class="mono">target</span> poses; usage in
         <span class="mono">splat/README.md</span>. Run:
@@ -5427,6 +5445,7 @@ html = (TEMPLATE
         .replace("__IMG_COV_CURVE__", IMG_COV_CURVE)
         .replace("__IMG_COV_CAM__", IMG_COV_CAM)
         .replace("__IMG_COV_CUT__", IMG_COV_CUT)
+        .replace("__IMG_COV_OVER__", IMG_COV_OVER)
         .replace("__MANIFEST_JSON__", MANIFEST_JSON)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))

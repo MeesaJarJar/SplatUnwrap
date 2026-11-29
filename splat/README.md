@@ -38,13 +38,14 @@ The default 15-view turntable is a 5 x 3 orbit. Candidate cameras come from:
 | views | coverage of potentially visible surface |
 |---:|---:|
 | 15 | 57.7% |
-| 45 | 83.0% |
-| 75 | 88.1% |
+| 45 | 83.0% (90.4% of reachable) |
+| 68 | 87.3% (95.1% of reachable) |
 | candidate ceiling | 91.9% |
 | not seen by any tested candidate | 8.1% |
 
-The last 8.1% is buried/back-facing; 100% of *all* Gaussians is not a meaningful target for a
-multi-view generator. The useful target is 100% of potentially visible surface.
+The planner stops at **95% of the candidate-reachable surface**; on the chest that is 68 total
+views. The last 8.1% is buried/back-facing; 100% of *all* Gaussians is not a meaningful target for
+a multi-view generator. The useful target is 95%+ of potentially visible **and reachable** surface.
 
 Preview renders use the **area-equivalent Gaussian radius** `sqrt(σ_mid · σ_max)`, not the largest
 axis; the audit itself uses 12 mm voxel proxies so a voxel is covered when its surface is visible.
@@ -55,3 +56,5 @@ The earlier previews used the largest axis plus a 6.6 mm minimum and looked abou
 - `novel/splat_render.py` — point-splat ID-buffer rasterizer.
 - `novel/splat_coverage.py` — voxelization, audit, candidate generation, greedy planner.
 - `novel/splat_coverage_figures.py` — coverage curve, camera map, cutaway, planned-view sheet.
+- `novel/splat_coverage_overlay.py` — 10% ghost overlay with never-seen surface in red.
+- `novel/splat_cutaway.py` — rendered cutaway plus red never-seen panels.
