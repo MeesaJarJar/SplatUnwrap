@@ -3518,8 +3518,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
             color:var(--muted);line-height:1.6">
             <strong style="color:var(--text);font-weight:500">The curve has a ceiling.</strong>
             +30 views reach 83.0%; +53 reach 87.3%, which is 95.1% of the reachable surface. The
-            candidate set tops out at 91.9%; the last 8.1% are buried or back-facing and no tested
-            camera sees them.
+            older orbit/ring candidate set tops out at 91.9%; the ComfyUI node below adds
+            surface-normal and free-space cameras and reaches 100% of the potentially visible
+            voxels.
           </figcaption>
         </figure>
         <figure style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
@@ -3568,17 +3569,20 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>15</td><td class="num">57.7%</td><td>5 × 3 turntable baseline</td></tr>
         <tr><td>45</td><td class="num">83.0%</td><td>+30 greedy views; 90.4% of reachable</td></tr>
         <tr><td>68</td><td class="num ok">87.3%</td><td>+53 greedy views; 95.1% of reachable; target met</td></tr>
-        <tr><td>332 candidates</td><td class="num">91.9%</td><td>the candidate ceiling: every camera we tried</td></tr>
-        <tr><td>unreachable</td><td class="num bad">8.1%</td><td>buried / back-facing; not seen by any tested candidate</td></tr>
+        <tr><td class="ok">17 · ComfyUI node</td><td class="num ok">97.2%</td>
+          <td>surface-normal + free-space cameras; 100% of visible voxels</td></tr>
+        <tr><td>332 candidates</td><td class="num">91.9%</td><td>older orbit/ring candidate ceiling</td></tr>
+        <tr><td>buried</td><td class="num bad">8.1%</td><td>old candidate set only; not a physical limit</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:18px">
         <strong>So: yes, this is verifiable — but “all Gaussians” is the wrong target.</strong>
-        Around 8% of a typical splat sits inside geometry or faces the wrong way, and our camera
-        search never sees it. The useful target is <em>100% of potentially visible surface</em>.
-        The audit reports the ceiling, the planner stops when no candidate adds enough new surface,
-        and the remaining views are written out as camera poses for the multi-view generator.
+        The older orbit/ring candidate set misses about 8% and tops out at 91.9%. That was a
+        candidate-set limit, not a physical one: the ComfyUI node adds surface-normal and
+        free-space cameras and reaches <strong>100% of the potentially visible voxels</strong> on
+        the chest in 17 views. The useful target is still the visible surface, not buried/back-facing
+        Gaussians.
       </div>
 
       <div class="callout" style="margin-top:14px">
@@ -3589,6 +3593,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         camera with the largest number of previously unseen voxels. The loop stops at 95% of the
         candidate-reachable surface, when the gain falls below a threshold, or when the candidate
         list is exhausted.
+      </div>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>ComfyUI node.</strong> The same audit is packaged as
+        <span class="mono">JarJar: Splat Coverage Views</span> in
+        <a href="https://github.com/MeesaJarJar/ComfyUI-MeesaJarJar" style="color:var(--gold2)">ComfyUI-MeesaJarJar</a>.
+        Drop in a splat PLY, set <span class="mono">target_coverage=0.95</span>, and connect the
+        IMAGE batch to Save Image or the multi-view generator. It renders with ComfyUI's own
+        anisotropic splat rasterizer, so the outputs are actual splat views, not point proxies.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point

@@ -1121,9 +1121,12 @@ answers the missing-information question directly:
 
 The 15-view turntable covers **57.7%** of the visible surface. Adding 30 planned views reaches
 **83.0%**; 53 reaches **87.3%**, which is **95.1% of the candidate-reachable surface**, where the
-planner stops. The candidate set tops out at **91.9%**, so **8.1%** of the surface is never seen by
-any tested camera (buried inside wood or facing the wrong way). That is the honest ceiling: the
-target is 95%+ of *potentially visible and reachable* surface, not 100% of all Gaussians.
+planner stops. The older orbit/ring candidate set tops out at **91.9%**, so **8.1%** was a
+candidate-set limit, not a physical one. The ComfyUI node in
+`https://github.com/MeesaJarJar/ComfyUI-MeesaJarJar` (`JarJar: Splat Coverage Views`) adds
+surface-normal and free-space cameras and reaches **97.2% overall / 100% of potentially visible
+voxels** on the same chest in 17 views. The target is 95%+ of *potentially visible* surface, not
+100% of all Gaussians.
 
 The planner writes per-view `eye`/`target` poses to `splat/chest_coverage.json` (and
 `out/splat/chest/coverage.json` locally), which can be fed back into the splat renderer and the
