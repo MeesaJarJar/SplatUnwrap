@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "width": 512,
+    "height": 512,
+    "voxel_mm": 12,
+    "max_views": 6,
+    "smart_groups": 10,
+    "seed": 0,
+    "min_camera_distance": 1.0,
+    "splat_scale": 1.0,
+    "sharpen": 2.0
+  },
+  "greedy_coverage": 0.9614,
+  "smart_best": 0.9652,
+  "smart_best_group": 4,
+  "smart_group_scores": [
+    0.9541,
+    0.959,
+    0.9452,
+    0.9472,
+    0.9652,
+    0.9548,
+    0.9652,
+    0.9469,
+    0.9516,
+    0.9554
+  ],
+  "framing_tradeoff_greedy": {
+    "0.7": 0.9636,
+    "1.0": 0.9614,
+    "1.6": 0.8368,
+    "2.2": 0.719
+  },
+  "asset": "chest.splat / ComfyUI_TripoSplat_00001_.ply (262,176 points)",
+  "node": "JarJar: Splat Coverage Views (ComfyUI-MeesaJarJar)",
+  "note": "Group 4 and group 6 tie at 96.52%; group 4 is rendered because it is scanned first."
+}

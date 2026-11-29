@@ -1138,8 +1138,8 @@ because random cameras duplicate viewpoints instead of closing gaps. Greedy sits
 spread, so best-of-10 buys +0.4 pt at this budget. Framing is the real constraint: greedy six-view
 coverage is 96.4 / 96.1 / 83.7 / 71.9% at `min_camera_distance` 0.7 / 1.0 / 1.6 / 2.2 — the 95%+
 sets are macro views, not product shots. Renders and the per-group chart:
-`out/splat/smart_vs_greedy.png`, `out/splat/smart_groups.png`, numbers in
-`out/splat/smart_results.json`.
+`out/splat/smart_vs_greedy.png`, `out/splat/smart_groups.png`, committed numbers in
+`splat/chest_smart_results.json`.
 
 The planner writes per-view `eye`/`target` poses to `splat/chest_coverage.json` (and
 `out/splat/chest/coverage.json` locally), which can be fed back into the splat renderer and the
