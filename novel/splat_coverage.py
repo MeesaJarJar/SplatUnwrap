@@ -23,7 +23,7 @@ from scipy.spatial import cKDTree
 from sklearn.cluster import DBSCAN
 
 sys.path.insert(0, r"D:\repos\Novel")
-from novel.splat_render import SplatRaster, load_splat
+from novel.splat_render import SplatRaster, effective_radius, load_splat
 
 ROOT = Path(r"D:\repos\Novel")
 DEFAULT = Path(r"D:\ComfyUIPortable\ComfyUI\output\3d\ComfyUI_TripoSplat_00001_.ply")
@@ -120,11 +120,13 @@ def main():
     rad = s["scale"][keep].max(1) * 2.0
     pvs = pvs_mask(pos, a.pitch)
     pos, col, rad = pos[pvs], col[pvs], rad[pvs]
+    reff = effective_radius(s["scale"][keep])[pvs]
     print(f"potentially visible {pvs.sum()} of {keep.sum()} surface points")
     pp, cc, rr, nv = voxelize(pos, col, rad, a.pitch)
     print(f"surface {len(pos)} pts -> {nv} voxels @ {a.pitch*1000:.0f} mm "
           f"({time.time()-t0:.1f}s)")
 
+    visual = SplatRaster(pos, col, (reff * 2.0).astype(np.float32), size=a.size)
     raster = SplatRaster(pp, cc, rr, size=a.size)
     kd = cKDTree(pos)
     center = (pp.min(0) + pp.max(0)) / 2
@@ -139,7 +141,7 @@ def main():
         u = np.unique(ids); u = u[u > 0] - 1
         covered[u] = True
         p = out / f"initial_{i:02d}.png"
-        raster.render_rgb(eye, target, p)
+        visual.render_rgb(eye, target, p)
         cover_paths.append(p)
     cov0 = float(covered.mean())
     print(f"initial 15 views: {cov0*100:.1f}% of surface voxels")
@@ -263,7 +265,7 @@ def main():
     for i, p in enumerate(planned):
         eye, target = np.array(p["eye"]), np.array(p["target"])
         fn = out / f"planned_{i:02d}.png"
-        raster.render_rgb(eye, target, fn)
+        visual.render_rgb(eye, target, fn)
         planned_imgs.append(fn)
         planned_labels.append(f"P{i+1:02d}  +{p['gain']}")
     if planned_imgs:

@@ -46,6 +46,10 @@ The default 15-view turntable is a 5 x 3 orbit. Candidate cameras come from:
 The last 8.1% is buried/back-facing; 100% of *all* Gaussians is not a meaningful target for a
 multi-view generator. The useful target is 100% of potentially visible surface.
 
+Preview renders use the **area-equivalent Gaussian radius** `sqrt(σ_mid · σ_max)`, not the largest
+axis; the audit itself uses 12 mm voxel proxies so a voxel is covered when its surface is visible.
+The earlier previews used the largest axis plus a 6.6 mm minimum and looked about 2–3× too fat.
+
 ## Files
 
 - `novel/splat_render.py` — point-splat ID-buffer rasterizer.

@@ -23,6 +23,12 @@ def load_splat(path):
     return dict(pos=pos, col=col, opacity=op, scale=sc)
 
 
+def effective_radius(scale):
+    """Area-equivalent in-plane radius: sqrt(second-largest * largest)."""
+    s = np.sort(np.asarray(scale), axis=1)
+    return np.sqrt(s[:, 2] * s[:, 1])
+
+
 def normalize(v):
     n = np.linalg.norm(v)
     return v / max(n, 1e-12)
