@@ -187,6 +187,8 @@ IMG_COV_CURVE = data_uri(C10 / "coverage_curve.png", 92)
 IMG_COV_CAM = data_uri(C10 / "camera_positions.png", 92)
 IMG_COV_CUT = data_uri(C10 / "coverage_cutaway.png", 86)
 IMG_COV_OVER = data_uri(C10 / "coverage_overlay.png", 86)
+IMG_SMART_RENDERS = data_uri(ROOT / "out/splat/smart_vs_greedy.png", 88)
+IMG_SMART_GROUPS = data_uri(ROOT / "out/splat/smart_groups.png", 92)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -3571,6 +3573,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>68</td><td class="num ok">87.3%</td><td>+53 greedy views; 95.1% of reachable; target met</td></tr>
         <tr><td class="ok">17 · ComfyUI node</td><td class="num ok">97.2%</td>
           <td>surface-normal + free-space cameras; 100% of visible voxels</td></tr>
+        <tr><td class="ok">6 · greedy</td><td class="num ok">96.4%</td>
+          <td>no baseline; next-best-view</td></tr>
+        <tr><td class="ok">6 · smart ×10</td><td class="num ok">95.5%</td>
+          <td>best randomized group; range 93.8–95.5%</td></tr>
+        <tr><td>6 · uniform random</td><td class="num bad">73–78%</td>
+          <td>random placement alone is weak</td></tr>
         <tr><td>332 candidates</td><td class="num">91.9%</td><td>older orbit/ring candidate ceiling</td></tr>
         <tr><td>buried</td><td class="num bad">8.1%</td><td>old candidate set only; not a physical limit</td></tr>
       </table>
@@ -3602,6 +3610,56 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         Drop in a splat PLY, set <span class="mono">target_coverage=0.95</span>, and connect the
         IMAGE batch to Save Image or the multi-view generator. It renders with ComfyUI's own
         anisotropic splat rasterizer, so the outputs are actual splat views, not point proxies.
+      </div>
+
+      <h3 style="margin:32px 0 10px;font-size:1.05rem;letter-spacing:.01em;color:var(--text)">
+        Greedy vs smart: where six cameras go</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 16px">
+        Neither mode uses a turntable. The node exposes two searches over the same arbitrary camera
+        pool. <strong style="color:var(--text);font-weight:500">Greedy</strong> takes the single
+        highest-gain camera, adds it, and repeats. <strong style="color:var(--text);font-weight:500">Smart</strong>
+        builds ten different groups and keeps the best one.
+      </p>
+
+      <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_SMART_RENDERS__"
+             alt="Six rendered chest views from greedy and smart camera modes"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">Same six-view budget, two searches.</strong>
+          Top: greedy next-best-view, <span class="mono">96.4%</span> surface coverage. Bottom: smart
+          mode, best of ten randomized groups, <span class="mono">95.5%</span>. Camera positions are
+          free-space and coverage-driven; no fixed azimuths, elevations or zoom.
+        </figcaption>
+      </figure>
+
+      <figure style="margin:18px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_SMART_GROUPS__"
+             alt="Bar chart of coverage for ten randomized smart camera groups of six views"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">Ten groups, 6 cameras each, seed 0.</strong>
+          Every group is a randomized greedy set: at each step it samples among the ten highest-gain
+          candidates, weighted by gain. Scores span <span class="mono">93.8–95.5%</span>; group 6 wins
+          and is the one rendered above. Uniform random placement, by contrast, only reaches
+          <span class="mono">73–78%</span> — random cameras duplicate viewpoints instead of closing
+          gaps.
+        </figcaption>
+      </figure>
+
+      <div class="callout" style="margin-top:18px">
+        <strong>What smart mode actually randomizes.</strong> The candidate pool is fixed
+        (exterior orbit, surface-normal views, cluster rings, free-space interior cameras). Each
+        group starts with nothing covered and, for each of the <span class="mono">max_views</span>
+        slots, samples among the top ten remaining-gain candidates with probability proportional to
+        gain. The group is scored by the union of its cameras' visible surface voxels; the highest
+        score wins. So the randomness explores whole camera sets, while every set stays
+        coverage-driven. <span class="mono">seed</span> makes the search reproducible, and
+        <span class="mono">smart_groups</span> trades time for quality.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
@@ -5459,6 +5517,8 @@ html = (TEMPLATE
         .replace("__IMG_COV_CAM__", IMG_COV_CAM)
         .replace("__IMG_COV_CUT__", IMG_COV_CUT)
         .replace("__IMG_COV_OVER__", IMG_COV_OVER)
+        .replace("__IMG_SMART_RENDERS__", IMG_SMART_RENDERS)
+        .replace("__IMG_SMART_GROUPS__", IMG_SMART_GROUPS)
         .replace("__MANIFEST_JSON__", MANIFEST_JSON)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))

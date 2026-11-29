@@ -1128,6 +1128,15 @@ surface-normal and free-space cameras and reaches **97.2% overall / 100% of pote
 voxels** on the same chest in 17 views. The target is 95%+ of *potentially visible* surface, not
 100% of all Gaussians.
 
+The node also has two camera searches over the same arbitrary candidate pool. **Greedy** takes the
+highest-gain camera, adds it, and repeats. **Smart** builds `smart_groups` (default 10) randomized
+groups of `max_views` cameras — at each slot it samples among the top ten remaining-gain candidates
+with probability proportional to gain — scores each group by union coverage, and renders the best.
+Chest, `max_views=6`, seed 0: greedy **96.4%**; smart best group **95.5%** (range 93.8–95.5%);
+uniformly random groups only **73–78%**, because random cameras duplicate viewpoints instead of
+closing gaps. Renders and the per-group chart: `out/splat/smart_vs_greedy.png`,
+`out/splat/smart_groups.png`, numbers in `out/splat/smart_results.json`.
+
 The planner writes per-view `eye`/`target` poses to `splat/chest_coverage.json` (and
 `out/splat/chest/coverage.json` locally), which can be fed back into the splat renderer and the
 multi-view generator. Code: `novel/splat_render.py` (ID-buffer point rasterizer),
