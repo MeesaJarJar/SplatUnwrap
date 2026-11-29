@@ -1132,10 +1132,14 @@ The node also has two camera searches over the same arbitrary candidate pool. **
 highest-gain camera, adds it, and repeats. **Smart** builds `smart_groups` (default 10) randomized
 groups of `max_views` cameras — at each slot it samples among the top ten remaining-gain candidates
 with probability proportional to gain — scores each group by union coverage, and renders the best.
-Chest, `max_views=6`, seed 0: greedy **96.4%**; smart best group **95.5%** (range 93.8–95.5%);
-uniformly random groups only **73–78%**, because random cameras duplicate viewpoints instead of
-closing gaps. Renders and the per-group chart: `out/splat/smart_vs_greedy.png`,
-`out/splat/smart_groups.png`, numbers in `out/splat/smart_results.json`.
+Chest, `max_views=6`, `min_camera_distance=1.0`, seed 0: greedy **96.1%**; smart best group
+**96.5%** (range 94.5–96.5%, group 4, tied with group 6). Uniformly random groups only **73–78%**,
+because random cameras duplicate viewpoints instead of closing gaps. Greedy sits inside the smart
+spread, so best-of-10 buys +0.4 pt at this budget. Framing is the real constraint: greedy six-view
+coverage is 96.4 / 96.1 / 83.7 / 71.9% at `min_camera_distance` 0.7 / 1.0 / 1.6 / 2.2 — the 95%+
+sets are macro views, not product shots. Renders and the per-group chart:
+`out/splat/smart_vs_greedy.png`, `out/splat/smart_groups.png`, numbers in
+`out/splat/smart_results.json`.
 
 The planner writes per-view `eye`/`target` poses to `splat/chest_coverage.json` (and
 `out/splat/chest/coverage.json` locally), which can be fed back into the splat renderer and the

@@ -3573,11 +3573,11 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>68</td><td class="num ok">87.3%</td><td>+53 greedy views; 95.1% of reachable; target met</td></tr>
         <tr><td class="ok">17 · ComfyUI node</td><td class="num ok">97.2%</td>
           <td>surface-normal + free-space cameras; 100% of visible voxels</td></tr>
-        <tr><td class="ok">6 · greedy</td><td class="num ok">96.4%</td>
+        <tr><td class="ok">6 · greedy · dist 1.0</td><td class="num ok">96.1%</td>
           <td>no baseline; next-best-view</td></tr>
-        <tr><td class="ok">6 · smart ×10</td><td class="num ok">95.5%</td>
-          <td>best randomized group; range 93.8–95.5%</td></tr>
-        <tr><td>6 · uniform random</td><td class="num bad">73–78%</td>
+        <tr><td class="ok">6 · smart ×10 · dist 1.0</td><td class="num ok">96.5%</td>
+          <td>best randomized group; range 94.5–96.5%</td></tr>
+        <tr><td>6 · uniform random · dist 0.7</td><td class="num bad">73–78%</td>
           <td>random placement alone is weak</td></tr>
         <tr><td>332 candidates</td><td class="num">91.9%</td><td>older orbit/ring candidate ceiling</td></tr>
         <tr><td>buried</td><td class="num bad">8.1%</td><td>old candidate set only; not a physical limit</td></tr>
@@ -3629,9 +3629,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">Same six-view budget, two searches.</strong>
-          Top: greedy next-best-view, <span class="mono">96.4%</span> surface coverage. Bottom: smart
-          mode, best of ten randomized groups, <span class="mono">95.5%</span>. Camera positions are
-          free-space and coverage-driven; no fixed azimuths, elevations or zoom.
+          Top: greedy next-best-view, <span class="mono">96.1%</span> surface coverage. Bottom: smart
+          mode, best of ten randomized groups, <span class="mono">96.5%</span>. Both runs use
+          <span class="mono">min_camera_distance = 1.0</span>, <span class="mono">splat_scale = 1.0</span>,
+          <span class="mono">sharpen = 2.0</span>. Six coverage-optimal cameras are close-ups: with that
+          budget the planner spends views on surface area, not on beauty framing. Raise
+          <span class="mono">min_camera_distance</span> for whole-object views and coverage drops (table
+          below).
         </figcaption>
       </figure>
 
@@ -3644,10 +3648,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">Ten groups, 6 cameras each, seed 0.</strong>
           Every group is a randomized greedy set: at each step it samples among the ten highest-gain
-          candidates, weighted by gain. Scores span <span class="mono">93.8–95.5%</span>; group 6 wins
-          and is the one rendered above. Uniform random placement, by contrast, only reaches
-          <span class="mono">73–78%</span> — random cameras duplicate viewpoints instead of closing
-          gaps.
+          candidates, weighted by gain. Scores span <span class="mono">94.5–96.5%</span>; group 4 wins
+          and is the set rendered above (group 6 ties it at 96.5%; group 4 is scanned first). Greedy's
+          <span class="mono">96.1%</span> sits inside this spread, so best-of-10 buys
+          <span class="mono">+0.4 pt</span> here: smart is a stochastic refinement of greedy, not a
+          different regime. Uniform random placement only reaches <span class="mono">73–78%</span> —
+          random cameras duplicate viewpoints instead of closing gaps.
         </figcaption>
       </figure>
 
@@ -3660,6 +3666,18 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         score wins. So the randomness explores whole camera sets, while every set stays
         coverage-driven. <span class="mono">seed</span> makes the search reproducible, and
         <span class="mono">smart_groups</span> trades time for quality.
+
+        <table class="data baseline-table" style="margin-top:12px">
+          <tr><th>greedy, 6 views · min_camera_distance</th><th>0.7</th><th>1.0</th>
+            <th>1.6</th><th>2.2</th></tr>
+          <tr><td>coverage of visible surface</td><td class="num ok">96.4%</td>
+            <td class="num ok">96.1%</td><td class="num">83.7%</td>
+            <td class="num bad">71.9%</td></tr>
+        </table>
+        Six cameras can have coverage or whole-object framing, not both. At
+        <span class="mono">1.6</span> the views look like product shots and coverage falls to 83.7%;
+        at <span class="mono">2.2</span> it is 71.9%. The 95%+ six-view results are macro views.
+        More views at a larger distance is the way to get both.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
