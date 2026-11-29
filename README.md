@@ -1107,7 +1107,30 @@ The `#summary` section has a manifest-driven chooser with download links; `choos
 equivalent.
 Final portfolio figure: `out/final/final_portfolio.png`. Repo tag: `v1.7`.
 
-## 30. Paper - full summary
+## 30. Splat coverage - Round 16
+
+A multi-view generator only reconstructs surfaces the cameras actually saw. The new coverage tool
+answers the missing-information question directly:
+
+1. Collapse the splat to 12 mm surface voxels and keep only voxels that touch outside-connected air.
+   On the open chest: 240,399 high-opacity Gaussians -> 174,286 potentially visible points ->
+   32,676 voxels.
+2. Render every voxel through an ID-buffer splat pass and mark what survives a depth test.
+3. Generate exterior orbit, surface-targeted and interior free-space cameras.
+4. Greedy set cover: add the camera that sees the most never-seen voxels.
+
+The 15-view turntable covers **57.7%** of the visible surface. Adding 30 planned views reaches
+**83.0%**; 60 reaches **88.1%**. The candidate set tops out at **91.9%**, so **8.1%** of the surface
+is never seen by any tested camera (buried inside wood or facing the wrong way). That is the honest
+ceiling: the target is 100% of *potentially visible* surface, not 100% of all Gaussians.
+
+The planner writes per-view `eye`/`target` poses to `splat/chest_coverage.json` (and
+`out/splat/chest/coverage.json` locally), which can be fed back into the splat renderer and the
+multi-view generator. Code: `novel/splat_render.py` (ID-buffer point rasterizer),
+`novel/splat_coverage.py` (audit + planner), `novel/splat_coverage_figures.py`; usage in
+`splat/README.md`. Site: `#coverage`.
+
+## 31. Paper - full summary
 
 **Splat Unwrap: A Measured Study of Colour-Preserving UV Atlases for Vertex-Coloured Meshes**
 

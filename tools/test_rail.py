@@ -18,6 +18,12 @@ with sync_playwright() as p:
     active = pg.evaluate("document.querySelector('.side-nav a.active').textContent")
     print("desktop scrollY", round(y), "controls top", round(top), "active", repr(active.strip()))
 
+    pg.click('.side-nav a[href="#coverage"]')
+    pg.wait_for_timeout(1300)
+    top3 = pg.evaluate("document.querySelector('#coverage').getBoundingClientRect().top")
+    active3 = pg.evaluate("document.querySelector('.side-nav a.active').textContent")
+    print("coverage top", round(top3), "active", repr(active3.strip()))
+
     pg.click('.side-nav a[href="#eli5"]')
     pg.wait_for_timeout(1300)
     top2 = pg.evaluate("document.querySelector('#eli5').getBoundingClientRect().top")

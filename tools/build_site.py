@@ -181,6 +181,12 @@ IMG_REFCHAIN = data_uri(C9 / "reference_chain.png", 90)
 IMG_COMPRESS = data_uri(C9 / "compress_pareto.png", 90)
 IMG_TRANSFER = data_uri(C9 / "transfer" / "transfer_ablation.png", 90)
 
+C10 = ROOT / "out/splat/chest"
+IMG_COV_INITIAL = data_uri(C10 / "initial_views.png", 88)
+IMG_COV_CURVE = data_uri(C10 / "coverage_curve.png", 92)
+IMG_COV_CAM = data_uri(C10 / "camera_positions.png", 92)
+IMG_COV_CUT = data_uri(C10 / "coverage_cutaway.png", 86)
+
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
     (ROOT / "out/isochroma/atlas_512_map.png").read_bytes()).decode("ascii")
@@ -681,11 +687,12 @@ footer a:hover{color:var(--gold)}
   <a href="#panorama"><span class="n">24</span><span>Panorama</span></a>
   <a href="#ldp"><span class="n">25</span><span>Layers</span></a>
   <a href="#controls"><span class="n">26</span><span>Controls</span></a>
-  <a href="#summary"><span class="n">27</span><span>Summary</span></a>
-  <a href="#status"><span class="n">28</span><span>Status</span></a>
-  <a href="#files"><span class="n">29</span><span>Files</span></a>
-  <a href="#paper"><span class="n">30</span><span>Paper</span></a>
-  <a href="#eli5"><span class="n">31</span><span>ELI5</span></a>
+  <a href="#coverage"><span class="n">27</span><span>Coverage</span></a>
+  <a href="#summary"><span class="n">28</span><span>Summary</span></a>
+  <a href="#status"><span class="n">29</span><span>Status</span></a>
+  <a href="#files"><span class="n">30</span><span>Files</span></a>
+  <a href="#paper"><span class="n">31</span><span>Paper</span></a>
+  <a href="#eli5"><span class="n">32</span><span>ELI5</span></a>
 </aside>
 <div class="nav-backdrop" id="nav-backdrop"></div>
 
@@ -1046,7 +1053,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
             <button class="btn" id="redo" disabled>Redo</button>
             <button class="btn" id="reset">Reset</button>
             <button class="btn" id="download">Download PNG</button>
-            <label class="check"><input id="coverage" type="checkbox"> UV coverage</label>
+            <label class="check"><input id="uvcoverage" type="checkbox"> UV coverage</label>
             <span class="paint-status" id="paintStatus">512 × 512</span>
           </div>
 
@@ -3466,11 +3473,124 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
     </div>
   </section>
 
+  <!-- COVERAGE -->
+  <section id="coverage">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">27 / COVERAGE</div>
+        <div>
+          <h2>Did every splat<br>get seen?</h2>
+          <p class="sub">A multi-view generator can only reconstruct what the cameras saw. This audit
+            gives every surface Gaussian a unique ID, renders it through a depth buffer, and finds
+            the ones that never survived a single view. A greedy planner then adds cameras until
+            the visible surface is covered.</p>
+        </div>
+      </div>
+
+      <p style="color:var(--muted);line-height:1.75;font-size:.92rem;max-width:88ch">
+        The test asset is the open treasure chest splat: 240,399 high-opacity Gaussians. We collapse
+        them to 12 mm surface voxels (32,676 representatives) and keep only voxels that touch
+        outside-connected air, so Gaussians buried inside the wood are not counted as missing
+        surface. The baseline is the 15-view turntable below — the same kind of multi-view set that
+        produced the holes in the generated chest.
+      </p>
+
+      <figure style="margin:20px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_COV_INITIAL__" alt="Fifteen-view turntable of the chest splat"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">15 views, 57.7% of the visible surface.</strong>
+          The outside reads well, but the inside of the lid, the inner back wall and the cavity
+          corners are either hidden or seen only at grazing angles. Those are the regions the
+          generator has to invent.
+        </figcaption>
+      </figure>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:26px;margin-top:26px">
+        <figure style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
+          overflow:hidden">
+          <img class="zoom" src="__IMG_COV_CURVE__" alt="Coverage versus number of rendered views"
+               style="display:block;width:100%">
+          <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+            color:var(--muted);line-height:1.6">
+            <strong style="color:var(--text);font-weight:500">The curve has a ceiling.</strong>
+            +30 views reach 83.0%, +60 reach 88.1%. The candidate set tops out at 91.9%; the last
+            8.1% are buried or back-facing and no tested camera can see them.
+          </figcaption>
+        </figure>
+        <figure style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
+          overflow:hidden;max-width:640px;margin:0 auto">
+          <img class="zoom" src="__IMG_COV_CAM__" alt="Top view of initial and planned camera positions"
+               style="display:block;width:100%">
+          <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+            color:var(--muted);line-height:1.6">
+            <strong style="color:var(--text);font-weight:500">Where the new cameras go.</strong>
+            Gold are the 15 initial turntable views; cyan are the 60 planned views. The planner
+            places cameras inside the chest footprint and at oblique angles aimed at uncovered
+            surface points.
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure style="margin:26px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <img class="zoom" src="__IMG_COV_CUT__" alt="Cutaway of never-seen surface samples before and after planning"
+             style="display:block;width:100%">
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">The never-seen samples.</strong>
+          Red points are surface samples that never survived a depth test; the mesh is cut at
+          y &lt; 0.08 to show the cavity. Left: 15 views. Right: 75 views. The interior shell goes
+          from a solid red slab to scattered patches.
+        </figcaption>
+      </figure>
+
+      <div class="table-scroll" style="margin-top:22px">
+      <table class="data baseline-table wide">
+        <tr><th>views</th><th>coverage of potentially visible surface</th><th>what changed</th></tr>
+        <tr><td>15</td><td class="num">57.7%</td><td>5 × 3 turntable baseline</td></tr>
+        <tr><td>45</td><td class="num">83.0%</td><td>+30 greedy views; interior cameras dominate</td></tr>
+        <tr><td>75</td><td class="num ok">88.1%</td><td>+60 greedy views; gains fall below ~30 voxels/view</td></tr>
+        <tr><td>332 candidates</td><td class="num">91.9%</td><td>the candidate ceiling: every camera we tried</td></tr>
+        <tr><td>unreachable</td><td class="num bad">8.1%</td><td>buried / back-facing; not seen by any tested candidate</td></tr>
+      </table>
+      </div>
+
+      <div class="callout" style="margin-top:18px">
+        <strong>So: yes, this is verifiable — but “all Gaussians” is the wrong target.</strong>
+        Around 8% of a typical splat sits inside geometry or faces the wrong way, and our camera
+        search never sees it. The useful target is <em>100% of potentially visible surface</em>.
+        The audit reports the ceiling, the planner stops when no candidate adds enough new surface,
+        and the remaining views are written out as camera poses for the multi-view generator.
+      </div>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>How the planner works.</strong> Candidate cameras come from three sources: an
+        exterior orbit (24 azimuths × 6 elevations), surface-targeted rings around each uncovered
+        cluster, and free-space positions inside the chest aimed at the nearest uncovered voxel.
+        Every candidate is rendered once through the ID buffer; a greedy set cover then picks the
+        camera with the largest number of previously unseen voxels. The loop stops at the target,
+        when the gain falls below a threshold, or when the candidate list is exhausted.
+      </div>
+
+      <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
+        rasterizer), <span class="mono">novel/splat_coverage.py</span> (audit + greedy planner),
+        <span class="mono">novel/splat_coverage_figures.py</span>. Committed result:
+        <span class="mono">splat/chest_coverage.json</span> with per-view
+        <span class="mono">eye</span>/<span class="mono">target</span> poses; usage in
+        <span class="mono">splat/README.md</span>. Run:
+        <span class="mono">python novel/splat_coverage.py --input chest.ply --max-new 60</span>.
+        Site: <span class="mono">#coverage</span>.</p>
+    </div>
+  </section>
+
   <!-- SUMMARY -->
   <section id="summary">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">27 / SUMMARY</div>
+        <div class="sec-num">28 / SUMMARY</div>
         <div>
           <h2>The portfolio,<br>one trade-off.</h2>
           <p class="sub">The lab's result is not one unwrapper. It is a map of which method wins
@@ -3760,7 +3880,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
   <section id="status">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">28 / STATUS</div>
+        <div class="sec-num">29 / STATUS</div>
         <div>
           <h2>The project,<br>closed.</h2>
           <p class="sub">Every thread is shipped, measured, or explicitly blocked. Eighteen assets,
@@ -3929,7 +4049,7 @@ npx @gltf-transform/cli draco tmp.glb out.glb</pre>
   <section id="files">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">29 / REPRODUCE</div>
+        <div class="sec-num">30 / REPRODUCE</div>
         <div>
           <h2>Everything is on disk.</h2>
           <p class="sub">All paths are under <span class="mono">D:\repos\Novel</span>. The method
@@ -3996,7 +4116,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
   <section id="paper">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">30 / PAPER</div>
+        <div class="sec-num">31 / PAPER</div>
         <div>
           <h2>Splat Unwrap</h2>
           <p class="sub">A measured study of colour-preserving UV atlases for vertex-coloured
@@ -4466,7 +4586,7 @@ var sizeInput = document.getElementById("size");
 var sizeVal = document.getElementById("sizeVal");
 var sizeLabel = document.getElementById("sizeLabel");
 var colorInput = document.getElementById("color");
-var coverage = document.getElementById("coverage");
+var coverage = document.getElementById("uvcoverage");
 var undoBtn = document.getElementById("undo");
 var redoBtn = document.getElementById("redo");
 var adjustPanel = document.getElementById("adjustPanel");
@@ -5303,6 +5423,10 @@ html = (TEMPLATE
         .replace("__IMG_REFCHAIN__", IMG_REFCHAIN)
         .replace("__IMG_COMPRESS__", IMG_COMPRESS)
         .replace("__IMG_TRANSFER__", IMG_TRANSFER)
+        .replace("__IMG_COV_INITIAL__", IMG_COV_INITIAL)
+        .replace("__IMG_COV_CURVE__", IMG_COV_CURVE)
+        .replace("__IMG_COV_CAM__", IMG_COV_CAM)
+        .replace("__IMG_COV_CUT__", IMG_COV_CUT)
         .replace("__MANIFEST_JSON__", MANIFEST_JSON)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))

@@ -37,7 +37,7 @@ def main():
     text = html.read_text(encoding="utf-8")
     for anchor in ("id=\"summary\"", "id=\"round11\"", "id=\"panorama\"",
                    "id=\"ldp\"", "id=\"controls\"", "id=\"status\"",
-                   "id=\"injective\"", "id=\"paper\"", "id=\"eli5\""):
+                   "id=\"injective\"", "id=\"paper\"", "id=\"eli5\"", "id=\"coverage\""):
         assert anchor in text, f"missing {anchor}"
     print("site ok")
     print("PASS")
