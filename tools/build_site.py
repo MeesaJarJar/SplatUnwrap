@@ -1,4 +1,4 @@
-"""Build a self-contained single-page site for the Novel / Isochroma project."""
+﻿"""Build a self-contained single-page site for the Novel / Isochroma project."""
 from pathlib import Path
 import base64
 import io
@@ -44,17 +44,17 @@ C2 = ROOT / "out/case002"
 C2_METHODS = [
     ("hidetree", "HideTree", "Winner",
      "One branched seam, peeled into a disk. The cut that folds an animal flattens a cabinet: "
-     "1 island, lowest ΔE, 0.0009% overlap."),
+     "1 island, lowest Î”E, 0.0009% overlap."),
     ("conformal", "Conformal", "Clean",
      "Feature-cluster charts + ABF. Best PSNR of the batch; hairline seams on the top panel."),
     ("partkit", "PartKit", "Clean",
-     "Spatial k-means parts + ABF. Eight charts, ΔE 0.0061, one seam across the shelf."),
+     "Spatial k-means parts + ABF. Eight charts, Î”E 0.0061, one seam across the shelf."),
     ("rigidnet", "RigidNet", "Exact",
      "Rigidly unfolded patches: zero flips and exact edge lengths, but 7,888 charts and a 7.5 MB atlas."),
     ("seamhider", "SeamHider", "Good",
      "Colour-gradient seams + ABF. Nearly hides the cuts, 0.0016% UV overlap."),
     ("panels", "Panels", "Readable",
-     "Normal-cluster panels named TOP / FRONT / +X, ABF per panel. Most readable, largest ΔE."),
+     "Normal-cluster panels named TOP / FRONT / +X, ABF per panel. Most readable, largest Î”E."),
     ("fiveview", "FiveView", "Killed",
      "Six orthographic view projections. Overlaps at silhouettes: 8% UV overlap, 69k flips."),
 ]
@@ -70,8 +70,8 @@ for _m, _label, _verdict, _desc in C2_METHODS:
           <figcaption><span class="tag {_tone}">{_verdict}</span><strong>{_label}</strong>
             <span class="desc">{_desc}</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · {_rep['charts']} charts</span></div>
-            <img class="zoom" src="{_a}" data-cap="{_label} UV atlas · {_rep['charts']} charts"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· {_rep['charts']} charts</span></div>
+            <img class="zoom" src="{_a}" data-cap="{_label} UV atlas Â· {_rep['charts']} charts"
                  alt="{_label} UV atlas" tabindex="0">
           </div>
         </figure>""")
@@ -205,7 +205,7 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Splat Unwrap — MeesaJarJar's UV Lab</title>
+<title>Splat Unwrap â€” MeesaJarJar's UV Lab</title>
 <meta name="description" content="Splat Unwrap: MeesaJarJar's measured UV lab. 18 validated GLBs, atlas vs vertex colour, compressed atlases, error decomposition, and the full paper.">
 <style>
 :root{
@@ -667,7 +667,7 @@ footer a:hover{color:var(--gold)}
 
 <aside class="side-nav" id="side-nav" aria-label="Sections">
   <div class="side-title">Sections</div>
-  <button class="side-close" id="side-close" aria-label="Close sections">×</button>
+  <button class="side-close" id="side-close" aria-label="Close sections">Ã—</button>
   <a href="#asset"><span class="n">01</span><span>Asset</span></a>
   <a href="#graveyard"><span class="n">02</span><span>Prior art</span></a>
   <a href="#isochroma"><span class="n">03</span><span>Method</span></a>
@@ -708,28 +708,28 @@ footer a:hover{color:var(--gold)}
   <!-- HERO -->
   <div class="wrap hero">
     <div>
-      <div class="eyebrow">MeesaJarJar · Splat Unwrap · Case 001</div>
+      <div class="eyebrow">MeesaJarJar Â· Splat Unwrap Â· Case 001</div>
       <h1>Unwrap the <em>appearance</em>,<br>not the mesh.</h1>
       <p class="lede">A 5.75-million-triangle GLB with <b>no UVs and no texture</b>. Its entire
         look is one unlit per-vertex color field. Isochroma turns that field into a
-        <b>512² atlas of 97 KB</b>, at a mean OKLab error of 0.0051.</p>
+        <b>512Â² atlas of 97 KB</b>, at a mean OKLab error of 0.0051.</p>
       <p style="margin:16px 0 0;font-size:.82rem;color:var(--muted)">
         <a href="https://github.com/MeesaJarJar/SplatUnwrap" style="color:var(--gold2)">GitHub</a>
-        · <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">Live site</a>
-        · <a href="#paper" style="color:var(--gold2)">Paper</a>
+        Â· <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">Live site</a>
+        Â· <a href="#paper" style="color:var(--gold2)">Paper</a>
       </p>
     </div>
     <figure class="hero-figure">
       <img src="__IMG_STRIPS__" alt="The Royal Hippogriff rendered with the Isochroma 512 atlas">
-      <div class="hero-badge"><i></i> Isochroma · 512² · 97 KB</div>
+      <div class="hero-badge"><i></i> Isochroma Â· 512Â² Â· 97 KB</div>
     </figure>
   </div>
 
   <div class="wrap stats">
-    <div class="stat"><div class="v">5.75M</div><div class="k">triangles · no UVs</div></div>
+    <div class="stat"><div class="v">5.75M</div><div class="k">triangles Â· no UVs</div></div>
     <div class="stat"><div class="v">99.42%</div><div class="k">color variance on one axis</div></div>
     <div class="stat"><div class="v">97 KB</div><div class="k">single diffuse atlas</div></div>
-    <div class="stat"><div class="v">0.0051</div><div class="k">mean OKLab ΔE</div></div>
+    <div class="stat"><div class="v">0.0051</div><div class="k">mean OKLab Î”E</div></div>
   </div>
 
   <!-- ASSET -->
@@ -739,7 +739,7 @@ footer a:hover{color:var(--gold)}
         <div class="sec-num">01 / THE ASSET</div>
         <div>
           <h2>The file is not a textured model.</h2>
-          <p class="sub">The brief said “UV mapped diffuse texture”. The GLB has no
+          <p class="sub">The brief said â€œUV mapped diffuse textureâ€. The GLB has no
             <code class="mono">TEXCOORD_0</code>, no images, no textures. Appearance is a
             <code class="mono">COLOR_0</code> attribute on 2.87M vertices, rendered unlit.</p>
         </div>
@@ -748,11 +748,11 @@ footer a:hover{color:var(--gold)}
       <div class="split">
         <div class="body">
           <p>A traditional pipeline would unwrap 5.75M triangles and bake the vertex colors into
-            one image. At 4K that is roughly <b>2.9 texels per triangle</b> — and the UV map itself
+            one image. At 4K that is roughly <b>2.9 texels per triangle</b> â€” and the UV map itself
             (two floats per vertex) is about <b>23 MB</b>, larger than a 2K diffuse texture.</p>
           <p>The color field is extremely dark and extremely compressible:
-            <b>75% of vertices have luma below 0.02</b>, while a small set of accents — the beak,
-            talons, eyes and feather highlights — carries almost all of the chroma.</p>
+            <b>75% of vertices have luma below 0.02</b>, while a small set of accents â€” the beak,
+            talons, eyes and feather highlights â€” carries almost all of the chroma.</p>
           <p>That is not a texture problem. It is an <b>encoding problem</b>.</p>
           <div class="luma-wrap">
             <div class="luma"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -772,9 +772,9 @@ footer a:hover{color:var(--gold)}
             <tr><td>textures / images</td><td class="num">none</td></tr>
             <tr><td>appearance</td><td class="num">COLOR_0, float32</td></tr>
             <tr><td>material</td><td class="num">KHR_materials_unlit</td></tr>
-            <tr><td>topology</td><td class="num">1 component · ~156 genus</td></tr>
+            <tr><td>topology</td><td class="num">1 component Â· ~156 genus</td></tr>
             <tr><td>mean RGB</td><td class="num">0.040 / 0.027 / 0.018</td></tr>
-            <tr><td>UV map cost (2 floats)</td><td class="num">≈ 23 MB</td></tr>
+            <tr><td>UV map cost (2 floats)</td><td class="num">â‰ˆ 23 MB</td></tr>
           </table>
           </div>
           <div class="callout" style="margin-top:18px">
@@ -794,7 +794,7 @@ footer a:hover{color:var(--gold)}
         <div>
           <h2>Four ideas died before implementation.</h2>
           <p class="sub">The lab rule is novelty. Each mechanism was scanned against the literature
-            before any code was written. All four were already published or shipped — so they were
+            before any code was written. All four were already published or shipped â€” so they were
             killed, not shipped with a new name.</p>
         </div>
       </div>
@@ -803,10 +803,10 @@ footer a:hover{color:var(--gold)}
         <article class="kill">
           <div class="top"><span class="badge red">Killed</span><span class="mono" style="font-size:.58rem;color:var(--dim)">IDEA 01</span></div>
           <h3>Fisher Atlas</h3>
-          <p>Flatten the texture’s structure tensor (<span class="mono">JᵀJ</span>) instead of the
+          <p>Flatten the textureâ€™s structure tensor (<span class="mono">Jáµ€J</span>) instead of the
             geometric metric, so texel density follows image information.</p>
-          <div class="killer">Sander, Gortler, Snyder, Hoppe · <em>Signal-Specialized
-            Parametrization</em> · EGSR 2002 — still shipping in Microsoft UVAtlas.</div>
+          <div class="killer">Sander, Gortler, Snyder, Hoppe Â· <em>Signal-Specialized
+            Parametrization</em> Â· EGSR 2002 â€” still shipping in Microsoft UVAtlas.</div>
         </article>
 
         <article class="kill">
@@ -814,7 +814,7 @@ footer a:hover{color:var(--gold)}
           <h3>Griffith Atlas</h3>
           <p>Treat seam placement as quasi-static brittle fracture: cracks nucleate where the
             energy-release rate beats a material toughness.</p>
-          <div class="killer">Weill-Duflos et al. · GMP 2023 — the Ambrosio–Tortorelli functional
+          <div class="killer">Weill-Duflos et al. Â· GMP 2023 â€” the Ambrosioâ€“Tortorelli functional
             <em>is</em> Griffith fracture, applied to UV cuts, with spatially varying toughness.</div>
         </article>
 
@@ -823,8 +823,8 @@ footer a:hover{color:var(--gold)}
           <h3>Kohonen Atlas</h3>
           <p>UV = the 2D self-organizing-map coordinate of the vertex color; the atlas is the SOM
             codebook.</p>
-          <div class="killer"><span class="mono">trimesh.visual.color.color_to_uv</span> (shipped) ·
-            NeuQuant 1994 · Chang et al. 2006 · palette texturing.</div>
+          <div class="killer"><span class="mono">trimesh.visual.color.color_to_uv</span> (shipped) Â·
+            NeuQuant 1994 Â· Chang et al. 2006 Â· palette texturing.</div>
         </article>
 
         <article class="kill">
@@ -832,13 +832,13 @@ footer a:hover{color:var(--gold)}
           <h3>Self-Portrait Atlas</h3>
           <p>Unwrap by rendering the mesh from selected viewpoints and packing the projections as
             charts.</p>
-          <div class="killer">Waechter et al. · ECCV 2014 · Décoret et al., Billboard Clouds,
-            SIGGRAPH 2003 · Blender Smart UV Project.</div>
+          <div class="killer">Waechter et al. Â· ECCV 2014 Â· DÃ©coret et al., Billboard Clouds,
+            SIGGRAPH 2003 Â· Blender Smart UV Project.</div>
         </article>
       </div>
 
       <div class="grave-note">The obvious mechanisms are gone. What remains is asset-specific encoding.<br>
-        Four mechanisms killed · one method shipped · one method designed.</div>
+        Four mechanisms killed Â· one method shipped Â· one method designed.</div>
     </div>
   </section>
 
@@ -857,15 +857,15 @@ footer a:hover{color:var(--gold)}
       <div class="split">
         <div class="body">
           <p>In OKLab, <b>99.42% of the colour variance lies on one axis</b>. The first shipped
-            version used only that 1D curve. It passed the mean ΔE and <b>failed the eye</b>: the
+            version used only that 1D curve. It passed the mean Î”E and <b>failed the eye</b>: the
             gray horse body and the gold eagle head share lightness, so the curve averaged them
             into brown.</p>
-          <p>The shipped version replaces the body curve with a <b>192×192 2D principal-colour
-            map</b>. A vertex’s UV is its first two principal components in OKLab; each texel
+          <p>The shipped version replaces the body curve with a <b>192Ã—192 2D principal-colour
+            map</b>. A vertexâ€™s UV is its first two principal components in OKLab; each texel
             stores the mean colour of the vertices that land there. The map reconstructs the body
-            at mean ΔE <b>0.0028</b> (p95 0.0083) instead of 0.0079.</p>
-          <p>Accents — the gold beak, yellow talons, eyes, feather highlights — fall outside the
-            map’s support. They become full-resolution ARAP charts with Tutte boundaries. When a
+            at mean Î”E <b>0.0028</b> (p95 0.0083) instead of 0.0079.</p>
+          <p>Accents â€” the gold beak, yellow talons, eyes, feather highlights â€” fall outside the
+            mapâ€™s support. They become full-resolution ARAP charts with Tutte boundaries. When a
             chart has holes or handles, no disk flattening exists; that chart gets a
             <b>local 1D curve</b> instead. The atlas is one 2D body map, 21 local ramps, three
             charts.</p>
@@ -879,14 +879,14 @@ footer a:hover{color:var(--gold)}
         </div>
 
         <div class="atlas-demo">
-          <div class="demo-top"><span>WHAT THE ATLAS CONTAINS</span><span>512 × 512</span></div>
-          <div class="demo-label">2D body colour map · 192 × 192</div>
+          <div class="demo-top"><span>WHAT THE ATLAS CONTAINS</span><span>512 Ã— 512</span></div>
+          <div class="demo-label">2D body colour map Â· 192 Ã— 192</div>
           <div class="map2d"></div>
-          <div class="demo-label">Local accent curves × 21</div>
+          <div class="demo-label">Local accent curves Ã— 21</div>
           <div class="local-ramps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="demo-label">2D charts × 3</div>
+          <div class="demo-label">2D charts Ã— 3</div>
           <div class="circles"><i></i><i></i><i></i></div>
-          <div class="demo-foot">97 KB · 1.18% of faces use charts<br>
+          <div class="demo-foot">97 KB Â· 1.18% of faces use charts<br>
             the body is a 2D colour lookup</div>
         </div>
       </div>
@@ -894,8 +894,8 @@ footer a:hover{color:var(--gold)}
       <div class="steps">
         <div class="step"><div class="n">STEP 01</div><h4>OKLab</h4>
           <p>Convert the linear vertex colors to a perceptually uniform space.</p></div>
-        <div class="step"><div class="n">STEP 02</div><h4>PCA-2 → map</h4>
-          <p>Project the body colours to two axes; bin them into a 192² colour map.</p></div>
+        <div class="step"><div class="n">STEP 02</div><h4>PCA-2 â†’ map</h4>
+          <p>Project the body colours to two axes; bin them into a 192Â² colour map.</p></div>
         <div class="step"><div class="n">STEP 03</div><h4>Residual charts</h4>
           <p>Tutte + ARAP for genuine 2D; local 1D curves when topology refuses.</p></div>
         <div class="step"><div class="n">STEP 04</div><h4>Pack + bake</h4>
@@ -904,8 +904,8 @@ footer a:hover{color:var(--gold)}
 
       <pre class="code"><button class="copy">copy</button><span class="c"># the whole parameterization, in three lines</span>
 (u,v)  = (PC1(c_v), PC2(c_v))       <span class="c"># body: 2D principal colour coordinates</span>
-texel(u,v) = mean colour             <span class="c"># 192 × 192 body map</span>
-residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP chart or local curve</span></pre>
+texel(u,v) = mean colour             <span class="c"># 192 Ã— 192 body map</span>
+residual = â€– c_v âˆ’ map(u,v) â€–       <span class="c"># &gt; Ï„ â†’ ARAP chart or local curve</span></pre>
     </div>
   </section>
 
@@ -918,7 +918,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
           <h2>The eye is the metric.</h2>
           <p class="sub">The 1D body curve passes the mean and fails the eye: the gray body reads
             brown. The 2D body map restores the hue; local curves keep the gold accents. Same
-            camera, same 512² atlas.</p>
+            camera, same 512Â² atlas.</p>
         </div>
       </div>
 
@@ -926,7 +926,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <figure class="render">
           <img class="zoom" src="__IMG_ORIG__" alt="Original vertex-colored hippogriff">
           <figcaption><span class="tag">Ground truth</span><strong>Original vertex color</strong>
-            <span class="desc">5.75M triangles · 2.87M color samples · no UVs</span></figcaption>
+            <span class="desc">5.75M triangles Â· 2.87M color samples Â· no UVs</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_SHIP__" alt="1D body only, with the gray body reading brown">
@@ -936,34 +936,34 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_STRIPS__" alt="Isochroma with the 2D body map and local curves">
-          <figcaption><span class="tag">Shipped · 512²</span><strong>2D map + local curves</strong>
-            <span class="desc">One 192² body map, 21 local ramps, three charts. 97 KB.</span></figcaption>
+          <figcaption><span class="tag">Shipped Â· 512Â²</span><strong>2D map + local curves</strong>
+            <span class="desc">One 192Â² body map, 21 local ramps, three charts. 97 KB.</span></figcaption>
         </figure>
       </div>
 
       <div class="metrics">
-        <div class="metric"><div class="v">0.0051</div><div class="k">mean ΔE OKLab</div></div>
-        <div class="metric"><div class="v">0.0127</div><div class="k">ΔE p95</div></div>
-        <div class="metric"><div class="v">47.1 dB</div><div class="k">PSNR · linear RGB</div></div>
-        <div class="metric"><div class="v">97 KB</div><div class="k">atlas PNG · 512²</div></div>
+        <div class="metric"><div class="v">0.0051</div><div class="k">mean Î”E OKLab</div></div>
+        <div class="metric"><div class="v">0.0127</div><div class="k">Î”E p95</div></div>
+        <div class="metric"><div class="v">47.1 dB</div><div class="k">PSNR Â· linear RGB</div></div>
+        <div class="metric"><div class="v">97 KB</div><div class="k">atlas PNG Â· 512Â²</div></div>
       </div>
 
       <div class="split" style="gap:34px">
         <div class="table-scroll">
         <table class="data">
           <tr><th>metric</th><th>value</th></tr>
-          <tr><td>ΔE mean</td><td class="num">0.00506</td></tr>
-          <tr><td>ΔE p50 / p95 / p99</td><td class="num">0.0035 / 0.0127 / 0.0317</td></tr>
+          <tr><td>Î”E mean</td><td class="num">0.00506</td></tr>
+          <tr><td>Î”E p50 / p95 / p99</td><td class="num">0.0035 / 0.0127 / 0.0317</td></tr>
           <tr><td>PSNR (linear RGB)</td><td class="num">47.08 dB</td></tr>
-          <tr><td>atlas</td><td class="num">512² · 97 KB</td></tr>
+          <tr><td>atlas</td><td class="num">512Â² Â· 97 KB</td></tr>
           <tr><td>chart coverage</td><td class="num">1.18% of faces</td></tr>
-          <tr><td>charts</td><td class="num">1 × body map · 3 × 2D · 21 × local 1D</td></tr>
+          <tr><td>charts</td><td class="num">1 Ã— body map Â· 3 Ã— 2D Â· 21 Ã— local 1D</td></tr>
           <tr><td>GLB</td><td class="num">126.7 MB (geometry unchanged)</td></tr>
         </table>
         </div>
         <div>
           <div class="callout"><strong>The 1D curve passed the mean and failed the eye.</strong>
-            It scored ΔE 0.0095 — respectable — while turning the gray body brown and the gold beak
+            It scored Î”E 0.0095 â€” respectable â€” while turning the gray body brown and the gold beak
             dull. The 2D body map halves the error and restores the hue. This is why the lab
             requires a render, not just a number.</div>
           <div class="callout" style="margin-top:12px"><strong>Honest novelty:</strong> 2D palette
@@ -974,7 +974,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         </div>
       </div>
 
-      <a class="paint-cta" href="#paint"><span>Paint this atlas yourself</span><b>↓</b></a>
+      <a class="paint-cta" href="#paint"><span>Paint this atlas yourself</span><b>â†“</b></a>
     </div>
   </section>
 
@@ -985,12 +985,12 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <div class="sec-num">05 / PAINT</div>
         <div>
           <h2>Paint the atlas. Watch it land on the model.</h2>
-          <p class="sub">The 512² canvas is the real texture, not a mock-up. Paint the 2D body
+          <p class="sub">The 512Â² canvas is the real texture, not a mock-up. Paint the 2D body
             colour map, the local ramps and the accent charts; the 3D hippogriff on the right
             updates live. Select with the marquee, lasso or wand, then grade hue, saturation,
-            lightness or levels. Toggle UV coverage to tint the texels the mesh actually uses —
+            lightness or levels. Toggle UV coverage to tint the texels the mesh actually uses â€”
             the black is unused space. The 3D view is a 220k-triangle preview of the
-            5.75M-triangle asset; the texture it samples is the real 512² atlas.</p>
+            5.75M-triangle asset; the texture it samples is the real 512Â² atlas.</p>
         </div>
       </div>
 
@@ -1013,7 +1013,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3-1 9-9-2-2-9 9-1 3z"/><path d="M15 5l4 4"/></svg>
             </button>
             <span class="tool-sep"></span>
-            <button class="tool" data-tool="rect" title="Rectangular selection (Shift add · Alt subtract)" aria-label="Rectangular selection">
+            <button class="tool" data-tool="rect" title="Rectangular selection (Shift add Â· Alt subtract)" aria-label="Rectangular selection">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2"/></svg>
             </button>
             <button class="tool" data-tool="lasso" title="Lasso selection" aria-label="Lasso selection">
@@ -1022,7 +1022,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
             <button class="tool" data-tool="wand" title="Magic wand (select similar colour)" aria-label="Magic wand">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l9-9"/><path d="M14 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>
             </button>
-            <button class="tool" data-tool="bodymap" title="Select the 2D body map (192²)" aria-label="Select body map">
+            <button class="tool" data-tool="bodymap" title="Select the 2D body map (192Â²)" aria-label="Select body map">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg>
             </button>
             <span class="size"><span id="sizeLabel">SIZE</span> <input id="size" type="range" min="1" max="40" value="8" aria-label="Brush size"><b id="sizeVal">8</b></span>
@@ -1061,13 +1061,13 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
             <button class="btn" id="reset">Reset</button>
             <button class="btn" id="download">Download PNG</button>
             <label class="check"><input id="uvcoverage" type="checkbox"> UV coverage</label>
-            <span class="paint-status" id="paintStatus">512 × 512</span>
+            <span class="paint-status" id="paintStatus">512 Ã— 512</span>
           </div>
 
           <div class="adjust" id="adjustPanel">
             <div class="adjust-head"><span>Adjust selection</span><span id="selInfo">no selection</span></div>
             <div class="sliders">
-              <label>Hue<span class="row"><input id="adjHue" type="range" min="-180" max="180" value="0"><b id="adjHueV">0°</b></span></label>
+              <label>Hue<span class="row"><input id="adjHue" type="range" min="-180" max="180" value="0"><b id="adjHueV">0Â°</b></span></label>
               <label>Saturation<span class="row"><input id="adjSat" type="range" min="-100" max="100" value="0"><b id="adjSatV">0</b></span></label>
               <label>Lightness<span class="row"><input id="adjLight" type="range" min="-50" max="50" value="0"><b id="adjLightV">0</b></span></label>
               <label>Contrast<span class="row"><input id="adjCon" type="range" min="-50" max="50" value="0"><b id="adjConV">0</b></span></label>
@@ -1092,22 +1092,22 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <div class="view-panel">
           <canvas id="glCanvas"></canvas>
           <div class="view-hud"><i></i> Live texture</div>
-          <div class="view-hint">drag to orbit · wheel to zoom</div>
+          <div class="view-hint">drag to orbit Â· wheel to zoom</div>
           <div class="view-fallback" id="glFallback">WebGL is not available in this browser.</div>
         </div>
       </div>
 
       <div class="atlas-copy-row">
         <div class="atlas-copy">
-          <span class="tag">The atlas · actual pixels</span>
+          <span class="tag">The atlas Â· actual pixels</span>
           <h3>A map of colours, plus curves.</h3>
-          <p>Top-left: a 192×192 2D principal-colour map of the body — UV is colour, not
+          <p>Top-left: a 192Ã—192 2D principal-colour map of the body â€” UV is colour, not
             position. Around it: 21 local accent ramps and three circular 2D charts (Tutte
-            boundary). The black is unused space — the encoding does not need it.</p>
+            boundary). The black is unused space â€” the encoding does not need it.</p>
         </div>
         <div class="mini">
           <div><b>97 KB</b>PNG</div>
-          <div><b>512²</b>texels</div>
+          <div><b>512Â²</b>texels</div>
           <div><b>0.08%</b>of asset bytes</div>
         </div>
       </div>
@@ -1122,19 +1122,19 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <div>
           <h2>The controls are broken.</h2>
           <p class="sub">A fair traditional control would be a modern unwrapper at matched texel
-            budgets. Blender’s automatic packers fail catastrophically on this mesh, so the
-            rate–distortion claim is deliberately marked as unproven.</p>
+            budgets. Blenderâ€™s automatic packers fail catastrophically on this mesh, so the
+            rateâ€“distortion claim is deliberately marked as unproven.</p>
         </div>
       </div>
 
-      <div class="status"><i></i> Blocked · awaiting xatlas</div>
+      <div class="status"><i></i> Blocked Â· awaiting xatlas</div>
 
       <div class="table-scroll">
       <table class="data baseline-table wide">
-        <tr><th>control</th><th>charts / islands</th><th>UV area used</th><th>ΔE @512²</th><th>ΔE @4K</th></tr>
+        <tr><th>control</th><th>charts / islands</th><th>UV area used</th><th>Î”E @512Â²</th><th>Î”E @4K</th></tr>
         <tr><td>Blender Smart UV Project</td><td>41,869</td><td class="bad">0.67%</td><td class="bad">0.124</td><td class="bad">0.060</td></tr>
-        <tr><td>Angle-based unwrap + 60° auto-seams</td><td>many</td><td class="bad">tiny</td><td class="bad">0.135</td><td class="bad">0.150</td></tr>
-        <tr><td style="color:var(--gold2)">Isochroma 512²</td><td>1 map + 24 charts</td><td class="ok">56.0%</td><td class="ok">0.0051</td><td class="ok">—</td></tr>
+        <tr><td>Angle-based unwrap + 60Â° auto-seams</td><td>many</td><td class="bad">tiny</td><td class="bad">0.135</td><td class="bad">0.150</td></tr>
+        <tr><td style="color:var(--gold2)">Isochroma 512Â²</td><td>1 map + 24 charts</td><td class="ok">56.0%</td><td class="ok">0.0051</td><td class="ok">â€”</td></tr>
       </table>
       </div>
 
@@ -1142,7 +1142,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <strong>41,869 islands and 0.67% atlas utilization is a packing failure, not an unwrap.</strong>
         Increasing texture resolution barely helps because the islands never get enough texels.
         These numbers are shown for transparency, not as a win. A credible control needs xatlas
-        (or PartUV) — a state change that is waiting for approval.
+        (or PartUV) â€” a state change that is waiting for approval.
       </div>
     </div>
   </section>
@@ -1155,7 +1155,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <div>
           <h2>Budget Atlas</h2>
           <p class="sub">The texture is 0.08% of the asset. The geometry is the problem. Method 02
-            asks what mesh + UV + texture fits a perceptual byte budget — and produces a
+            asks what mesh + UV + texture fits a perceptual byte budget â€” and produces a
             conventional, non-overlapping atlas.</p>
         </div>
       </div>
@@ -1163,7 +1163,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
       <div class="budget">
         <div>
           <div class="big-compare">
-            <div><div class="v">126.7 MB</div><div class="k">geometry · 5.75M tris</div></div>
+            <div><div class="v">126.7 MB</div><div class="k">geometry Â· 5.75M tris</div></div>
             <div class="vs">vs</div>
             <div><div class="v">97 KB</div><div class="k">diffuse atlas</div></div>
           </div>
@@ -1173,7 +1173,7 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
               optimization of the asset has to be allowed to remove triangles.</p>
             <p>The method searches face count <span class="mono">F</span>, atlas size
               <span class="mono">W</span>, and UV layout jointly. The output is a traditional
-              spatial unwrap — the opposite end of the representation spectrum from Isochroma.</p>
+              spatial unwrap â€” the opposite end of the representation spectrum from Isochroma.</p>
           </div>
           <div class="decisions">
             <div class="decision">
@@ -1193,23 +1193,23 @@ residual = ‖ c_v − map(u,v) ‖       <span class="c"># &gt; τ → ARAP cha
         <div>
           <pre class="code"><button class="copy">copy</button><span class="c"># objective</span>
 minimize   B_geom(F) + B_uv(F) + B_tex(W)
-subject to ΔE(render, original) ≤ τ
+subject to Î”E(render, original) â‰¤ Ï„
 over       F  <span class="c"># face count</span>
            W  <span class="c"># atlas resolution</span>
            UV <span class="c"># layout / seams / packing</span>
 
 <span class="c"># search</span>
-5.75M → 1M → 250k → 100k → 50k → 25k faces
-512  → 1K → 2K → 4K atlas
-measure ΔE + bytes, keep the Pareto frontier</pre>
+5.75M â†’ 1M â†’ 250k â†’ 100k â†’ 50k â†’ 25k faces
+512  â†’ 1K â†’ 2K â†’ 4K atlas
+measure Î”E + bytes, keep the Pareto frontier</pre>
           <div class="callout" style="margin-top:14px">
             <strong>Why it is new:</strong> appearance-preserving simplification and UV
-            optimization exist separately. A joint geometry / UV / texture rate–distortion search
+            optimization exist separately. A joint geometry / UV / texture rateâ€“distortion search
             for a diffuse atlas does not, as far as the scan found.
           </div>
           <div class="callout cyan" style="margin-top:12px">
-            <strong>Prediction:</strong> at ΔE ≈ 0.01, a 50k-triangle mesh with a 1K atlas lands
-            around 2–5 MB — a 25–60× asset reduction with no visible difference at normal viewing
+            <strong>Prediction:</strong> at Î”E â‰ˆ 0.01, a 50k-triangle mesh with a 1K atlas lands
+            around 2â€“5 MB â€” a 25â€“60Ã— asset reduction with no visible difference at normal viewing
             distance.
           </div>
         </div>
@@ -1225,73 +1225,73 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
         <div>
           <h2>One seam, hidden seams,<br>and exact isometry.</h2>
           <p class="sub">Three unwrap experiments on the same 300k retopo. Two fail loudly. One
-            beats every previous atlas on ΔE and PSNR — and pays for it in islands.</p>
+            beats every previous atlas on Î”E and PSNR â€” and pays for it in islands.</p>
         </div>
       </div>
 
       <p class="lede" style="max-width:72ch;margin:0 0 26px">The hypothesis: slit the animal down
-        the spine, open it like a hide, and let it relax flat. Topologically that is sound — a
-        sphere cut along one arc <em>is</em> a disk. Geometrically it is not: the 4π of Gaussian
+        the spine, open it like a hide, and let it relax flat. Topologically that is sound â€” a
+        sphere cut along one arc <em>is</em> a disk. Geometrically it is not: the 4Ï€ of Gaussian
         curvature has to go somewhere. Each test moves it to a different place.</p>
 
       <div class="renders">
         <figure class="render">
           <img class="zoom" src="__IMG_HIDE__" alt="HideTree single-seam unwrap with speckled, folded texture">
-          <figcaption><span class="tag bad">Killed</span><strong>HideTree · 1 island</strong>
-            <span class="desc">Spine + four legs + two wing roots. The split is a valid disk — one
-              boundary loop, 1,658 vertices — but ABF then folds 58,923 faces. ΔE 0.107.</span></figcaption>
+          <figcaption><span class="tag bad">Killed</span><strong>HideTree Â· 1 island</strong>
+            <span class="desc">Spine + four legs + two wing roots. The split is a valid disk â€” one
+              boundary loop, 1,658 vertices â€” but ABF then folds 58,923 faces. Î”E 0.107.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 1 island</span></div>
-            <img class="zoom" src="__IMG_HIDE_ATLAS__" data-cap="HideTree UV atlas · one island, 58,923 flipped faces"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 1 island</span></div>
+            <img class="zoom" src="__IMG_HIDE_ATLAS__" data-cap="HideTree UV atlas Â· one island, 58,923 flipped faces"
                  alt="HideTree UV atlas: a single large island with folded overlap" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_SEAM__" alt="SeamHider appearance-aware seams with a smeared wing">
-          <figcaption><span class="tag bad">Killed</span><strong>SeamHider · 8 islands</strong>
+          <figcaption><span class="tag bad">Killed</span><strong>SeamHider Â· 8 islands</strong>
             <span class="desc">Chart growth penalised by colour gradient, so seams follow colour
-              edges. The charts go lopsided and texel density collapses. ΔE 0.081.</span></figcaption>
+              edges. The charts go lopsided and texel density collapses. Î”E 0.081.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 8 islands</span></div>
-            <img class="zoom" src="__IMG_SEAM_ATLAS__" data-cap="SeamHider UV atlas · 8 islands, cuts bent onto colour edges"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 8 islands</span></div>
+            <img class="zoom" src="__IMG_SEAM_ATLAS__" data-cap="SeamHider UV atlas Â· 8 islands, cuts bent onto colour edges"
                  alt="SeamHider UV atlas: eight uneven chart rectangles" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_RIGID__" alt="RigidNet clean, detailed rigidly unfolded atlas">
-          <figcaption><span class="tag">Winner</span><strong>RigidNet · 9,715 islands</strong>
+          <figcaption><span class="tag">Winner</span><strong>RigidNet Â· 9,715 islands</strong>
             <span class="desc">Near-planar patches unfolded edge by edge. Every UV edge keeps its
-              3D length. Zero flips, ΔE 0.0063, PSNR 40.1 dB.</span></figcaption>
+              3D length. Zero flips, Î”E 0.0063, PSNR 40.1 dB.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 9,715 islands</span></div>
-            <img class="zoom" src="__IMG_RIGID_ATLAS__" data-cap="RigidNet UV atlas · 9,715 rigidly unfolded patches"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 9,715 islands</span></div>
+            <img class="zoom" src="__IMG_RIGID_ATLAS__" data-cap="RigidNet UV atlas Â· 9,715 rigidly unfolded patches"
                  alt="RigidNet UV atlas: thousands of small chart rectangles" tabindex="0">
           </div>
         </figure>
       </div>
 
       <div class="metrics">
-        <div class="metric"><div class="v">0.0063</div><div class="k">mean ΔE OKLab</div></div>
-        <div class="metric"><div class="v">40.1 dB</div><div class="k">PSNR · linear RGB</div></div>
+        <div class="metric"><div class="v">0.0063</div><div class="k">mean Î”E OKLab</div></div>
+        <div class="metric"><div class="v">40.1 dB</div><div class="k">PSNR Â· linear RGB</div></div>
         <div class="metric"><div class="v">100%</div><div class="k">faces at the median area density</div></div>
         <div class="metric"><div class="v">0</div><div class="k">flipped UV faces</div></div>
       </div>
 
       <div class="table-scroll">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>islands</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
-          <th>±5% area</th><th>UV overlap</th><th>atlas</th><th>GLB</th></tr>
-        <tr><td style="color:var(--gold2)">RigidNet · winner</td><td class="num">9,715</td>
+        <tr><th>method</th><th>islands</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
+          <th>Â±5% area</th><th>UV overlap</th><th>atlas</th><th>GLB</th></tr>
+        <tr><td style="color:var(--gold2)">RigidNet Â· winner</td><td class="num">9,715</td>
           <td class="num ok">0.0063</td><td class="num ok">40.1 dB</td><td class="num ok">0</td>
           <td class="num ok">100%</td><td class="num">1.1%</td><td class="num">7.1 MB</td>
           <td class="num">17.3 MB</td></tr>
-        <tr><td>PartKit K=8 · shipped</td><td class="num">8</td><td class="num">0.0385</td>
+        <tr><td>PartKit K=8 Â· shipped</td><td class="num">8</td><td class="num">0.0385</td>
           <td class="num">27.4 dB</td><td class="num">3,512</td><td class="num">0.9%</td>
           <td class="num ok">0.8%</td><td class="num">2.6 MB</td><td class="num">9.3 MB</td></tr>
         <tr><td>SeamHider</td><td class="num">8</td><td class="num bad">0.0815</td>
           <td class="num bad">25.0 dB</td><td class="num bad">5,423</td><td class="num bad">1.0%</td>
           <td class="num bad">5.5%</td><td class="num">2.4 MB</td><td class="num">9.1 MB</td></tr>
-        <tr><td>HideTree · one seam</td><td class="num">1</td><td class="num bad">0.1070</td>
+        <tr><td>HideTree Â· one seam</td><td class="num">1</td><td class="num bad">0.1070</td>
           <td class="num bad">24.2 dB</td><td class="num bad">58,923</td><td class="num bad">0.2%</td>
           <td class="num bad">5.7%</td><td class="num">3.4 MB</td><td class="num">10.1 MB</td></tr>
       </table>
@@ -1300,15 +1300,15 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
       <div class="atlas-figure">
         <img class="zoom" src="__IMG_RIGID_ATLAS_CROP__" alt="1:1 crop of the RigidNet atlas showing thousands of small chart rectangles">
         <div class="atlas-copy">
-          <div class="tag">The price · 1:1 crop</div>
-          <h3>9,715 charts · 7.1 MB of atlas.</h3>
+          <div class="tag">The price Â· 1:1 crop</div>
+          <h3>9,715 charts Â· 7.1 MB of atlas.</h3>
           <p>Rigid unfolding is exact because every patch is small enough to be flat. That is also
             why the island count explodes: the average patch is 31 faces. At 4K each chart still
-            gets enough texels, but the atlas is 2.7× the shipped PartKit atlas and the GLB is
-            1.9× larger.</p>
+            gets enough texels, but the atlas is 2.7Ã— the shipped PartKit atlas and the GLB is
+            1.9Ã— larger.</p>
           <div class="mini">
-            <div><b>31</b>faces / patch · avg</div>
-            <div><b>7.1 MB</b>4096² PNG</div>
+            <div><b>31</b>faces / patch Â· avg</div>
+            <div><b>7.1 MB</b>4096Â² PNG</div>
             <div><b>17.3 MB</b>GLB</div>
           </div>
         </div>
@@ -1316,15 +1316,15 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
 
       <div class="callout warn" style="margin-top:22px">
         <strong>The one-seam idea is half right.</strong> A branched seam really does turn the
-        hippogriff into a single disk — measured, not assumed. But with one boundary the flattening
+        hippogriff into a single disk â€” measured, not assumed. But with one boundary the flattening
         has nowhere to put the curvature, so ABF folds a fifth of the mesh. Exact isometry is the
-        only method here that beats the shipped PartKit on both ΔE and the eye; it does so by
+        only method here that beats the shipped PartKit on both Î”E and the eye; it does so by
         refusing to compromise on length and paying 9,715 seams instead.
       </div>
 
-      <p class="grave-note">ΔE and PSNR are sampled from the baked atlas at face centroids.
-        “±5% area” is the fraction of faces whose UV/3D area ratio is within ±5% of the mesh median;
-        a rigid unfold is exactly 100%. “UV overlap” is measured by additive rasterisation at 2048²,
+      <p class="grave-note">Î”E and PSNR are sampled from the baked atlas at face centroids.
+        â€œÂ±5% areaâ€ is the fraction of faces whose UV/3D area ratio is within Â±5% of the mesh median;
+        a rigid unfold is exactly 100%. â€œUV overlapâ€ is measured by additive rasterisation at 2048Â²,
         not inferred from flipped faces. Code: <span class="mono">novel/core.py</span>.</p>
     </div>
   </section>
@@ -1336,7 +1336,7 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
         <div class="sec-num">09 / READABLE ATLAS</div>
         <div>
           <h2>A UV map a human can read.</h2>
-          <p class="sub">Sixteen named charts — head, neck, torso, wings, legs, tail — laid out in
+          <p class="sub">Sixteen named charts â€” head, neck, torso, wings, legs, tail â€” laid out in
             rows. The layout is the method: you can point at an island and say what it is.</p>
         </div>
       </div>
@@ -1344,16 +1344,16 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
       <div class="atlas-figure wide">
         <img class="zoom" src="__IMG_READABLE_ATLAS__" alt="Labelled UV atlas with sixteen named body-part charts">
         <div class="atlas-copy">
-          <div class="tag">Winner · 16 charts</div>
+          <div class="tag">Winner Â· 16 charts</div>
           <h3>Anatomy is the packing algorithm.</h3>
           <p>Seeds are placed at the nose, along the spine, under each foot and at each wingtip,
             then grown geodesically so every chart is one body part. Each part is unwrapped with
             ABF; any chart whose UVs self-overlap is split and re-unwrapped until the atlas is
-            clean. Labels are drawn on a preview copy — the shipped atlas is the same layout
+            clean. Labels are drawn on a preview copy â€” the shipped atlas is the same layout
             without text.</p>
           <div class="mini">
             <div><b>16</b>named charts</div>
-            <div><b>0.0268</b>mean ΔE</div>
+            <div><b>0.0268</b>mean Î”E</div>
             <div><b>0.01%</b>UV overlap</div>
           </div>
         </div>
@@ -1362,19 +1362,19 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
       <div class="renders" style="margin-top:26px">
         <figure class="render">
           <img class="zoom" src="__IMG_READABLE__" alt="Readable-atlas render: clean hippogriff with detailed feathers">
-          <figcaption><span class="tag">Shipped layout</span><strong>Readable · 16 charts</strong>
+          <figcaption><span class="tag">Shipped layout</span><strong>Readable Â· 16 charts</strong>
             <span class="desc">Character-sheet atlas: torso left and right, chest, rump, head,
-              neck, tail, both wings and four legs. ΔE 0.0268, PSNR 29.2 dB.</span></figcaption>
+              neck, tail, both wings and four legs. Î”E 0.0268, PSNR 29.2 dB.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_PATTERN_ATLAS__" alt="Pattern atlas: tidy rectangular charts with folded contents">
-          <figcaption><span class="tag bad">Killed</span><strong>Pattern · 12 charts</strong>
+          <figcaption><span class="tag bad">Killed</span><strong>Pattern Â· 12 charts</strong>
             <span class="desc">Cylindrical unroll gives the tidiest rectangles of the batch, but
               non-tube parts fold: 31% UV overlap and 76,676 flipped faces.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_PAPER_ATLAS__" alt="Paper-doll atlas: left and right halves projected from the side">
-          <figcaption><span class="tag bad">Killed</span><strong>Paper-doll · 17 charts</strong>
+          <figcaption><span class="tag bad">Killed</span><strong>Paper-doll Â· 17 charts</strong>
             <span class="desc">Cut at the sagittal plane and projected from the side. Compact
               rectangles, but silhouettes fold: 42% overlap and 90,914 flipped faces.</span></figcaption>
         </figure>
@@ -1382,15 +1382,15 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>charts</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
+        <tr><th>method</th><th>charts</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
           <th>UV overlap</th><th>atlas</th><th>readable?</th></tr>
-        <tr><td style="color:var(--gold2)">Readable · ABF + repair</td><td class="num">16</td>
+        <tr><td style="color:var(--gold2)">Readable Â· ABF + repair</td><td class="num">16</td>
           <td class="num ok">0.0268</td><td class="num ok">29.2 dB</td><td class="num">4,253</td>
           <td class="num ok">0.01%</td><td class="num">2.2 MB</td><td class="num ok">named rows</td></tr>
-        <tr><td>PartKit K=8 · shipped</td><td class="num">8</td><td class="num">0.0385</td>
+        <tr><td>PartKit K=8 Â· shipped</td><td class="num">8</td><td class="num">0.0385</td>
           <td class="num">27.4 dB</td><td class="num">3,512</td><td class="num">0.77%</td>
           <td class="num">2.6 MB</td><td class="num bad">unnamed</td></tr>
-        <tr><td>RigidNet · quality ceiling</td><td class="num">9,715</td><td class="num ok">0.0063</td>
+        <tr><td>RigidNet Â· quality ceiling</td><td class="num">9,715</td><td class="num ok">0.0063</td>
           <td class="num ok">40.1 dB</td><td class="num ok">0</td><td class="num">1.1%</td>
           <td class="num">7.1 MB</td><td class="num bad">unreadable</td></tr>
       </table>
@@ -1398,15 +1398,15 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
 
       <div class="callout" style="margin-top:22px">
         <strong>Readable wins on everything except raw image error.</strong> Sixteen named charts
-        beat the shipped PartKit on ΔE (0.0268 vs 0.0385), PSNR (29.2 vs 27.4 dB) and UV overlap
-        (0.01% vs 0.77%) — with twice the charts. RigidNet still wins on measured quality, but it
+        beat the shipped PartKit on Î”E (0.0268 vs 0.0385), PSNR (29.2 vs 27.4 dB) and UV overlap
+        (0.01% vs 0.77%) â€” with twice the charts. RigidNet still wins on measured quality, but it
         is a 9,715-piece puzzle; this is the atlas you can hand to an artist.
       </div>
 
-      <p class="grave-note">Also tested and killed: a “rug” packer that places each chart at its
+      <p class="grave-note">Also tested and killed: a â€œrugâ€ packer that places each chart at its
         body position (reads as a diagonal scatter, not an animal) and a per-part cylindrical
         unroll (compact rectangles, folded contents). Shipped file:
-        <span class="mono">out/novel/readable.glb</span> · code:
+        <span class="mono">out/novel/readable.glb</span> Â· code:
         <span class="mono">novel/anatomy.py</span>.</p>
     </div>
   </section>
@@ -1429,9 +1429,9 @@ measure ΔE + bytes, keep the Pareto frontier</pre>
         <div class="atlas-copy">
           <div class="tag">Input</div>
           <h3>5.9M triangles, no UVs.</h3>
-          <p>Voxel remesh at <span class="mono">0.0028</span> → 300k-triangle retopo → vertex
+          <p>Voxel remesh at <span class="mono">0.0028</span> â†’ 300k-triangle retopo â†’ vertex
             colour transferred from the source. No per-asset tuning: the same seven unwrappers
-            and the same 4096² bake.</p>
+            and the same 4096Â² bake.</p>
           <div class="mini">
             <div><b>5.9M</b>source tris</div>
             <div><b>300k</b>retopo</div>
@@ -1446,7 +1446,7 @@ __C2_CARDS__
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>charts</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
+        <tr><th>method</th><th>charts</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
           <th>UV overlap</th><th>atlas</th><th>GLB</th></tr>
 __C2_TABLE__
       </table>
@@ -1454,14 +1454,14 @@ __C2_TABLE__
 
       <div class="callout" style="margin-top:22px">
         <strong>HideTree wins on a hard surface.</strong> A cabinet is close to developable, so a
-        single branched seam opens it almost flat: 1 island, ΔE 0.0059, PSNR 39.3 dB and 0.0009%
+        single branched seam opens it almost flat: 1 island, Î”E 0.0059, PSNR 39.3 dB and 0.0009%
         UV overlap. The same method on the hippogriff folded 20% of the mesh. The geometry, not
         the algorithm, decides.
       </div>
 
-      <p class="grave-note">All runs share the retopo, the 4096² bake and the atlas repair from
-        Case 001. ΔE/PSNR sampled at face centroids; UV overlap by additive rasterisation at
-        2048². Files: <span class="mono">out/case002/</span> · code:
+      <p class="grave-note">All runs share the retopo, the 4096Â² bake and the atlas repair from
+        Case 001. Î”E/PSNR sampled at face centroids; UV overlap by additive rasterisation at
+        2048Â². Files: <span class="mono">out/case002/</span> Â· code:
         <span class="mono">novel/case002.py</span>.</p>
 
       <h3 style="margin:40px 0 6px;font-size:1.35rem;font-weight:500">Order test: cut first,
@@ -1473,33 +1473,33 @@ __C2_TABLE__
       <div class="renders">
         <figure class="render">
           <img class="zoom" src="__IMG_ORDER_WHOLE__" alt="Whole-object 150k retopo render">
-          <figcaption><span class="tag">Reference</span><strong>Whole → split · 150k</strong>
+          <figcaption><span class="tag">Reference</span><strong>Whole â†’ split Â· 150k</strong>
             <span class="desc">One watertight retopo, then eight PartKit charts. Boundary 0,
-              ΔE 0.0067, 6.6 MB.</span></figcaption>
+              Î”E 0.0067, 6.6 MB.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 8 charts</span></div>
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 8 charts</span></div>
             <img class="zoom" src="__IMG_ORDER_WHOLE_ATLAS__" data-cap="Whole-object retopo, eight charts"
                  alt="Whole-object retopo UV atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_ORDER_PARTS__" alt="Per-part 150k retopo render">
-          <figcaption><span class="tag gold">Prototype</span><strong>Split → retopo each · 150k</strong>
-            <span class="desc">Eight parts decimated separately. ΔE 0.0063 — slightly better —
+          <figcaption><span class="tag gold">Prototype</span><strong>Split â†’ retopo each Â· 150k</strong>
+            <span class="desc">Eight parts decimated separately. Î”E 0.0063 â€” slightly better â€”
               but 25.6 units of open boundary and 7.2 MB.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 8 charts</span></div>
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 8 charts</span></div>
             <img class="zoom" src="__IMG_ORDER_PARTS_ATLAS__" data-cap="Per-part retopo, eight charts"
                  alt="Per-part retopo UV atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_ORDER_BOX__" alt="Box-unwrapped per-part cabinet with speckled mouldings">
-          <figcaption><span class="tag dim">Box unwrap</span><strong>Split → retopo → box · 150k</strong>
+          <figcaption><span class="tag dim">Box unwrap</span><strong>Split â†’ retopo â†’ box Â· 150k</strong>
             <span class="desc">Dominant-axis projection per part, six sides. Zero flips, but
-              depth overlaps speckle the carved mouldings. ΔE 0.0169.</span></figcaption>
+              depth overlaps speckle the carved mouldings. Î”E 0.0169.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 48 charts</span></div>
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 48 charts</span></div>
             <img class="zoom" src="__IMG_ORDER_BOX_ATLAS__" data-cap="Box unwrap, 48 side charts"
                  alt="Box unwrap UV atlas" tabindex="0">
           </div>
@@ -1508,28 +1508,28 @@ __C2_TABLE__
 
       <div class="table-scroll" style="margin-top:20px">
       <table class="data baseline-table wide">
-        <tr><th>order</th><th>charts</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
+        <tr><th>order</th><th>charts</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
           <th>UV overlap</th><th>open boundary</th><th>atlas</th><th>GLB</th></tr>
-        <tr><td>whole → split</td><td class="num">8</td><td class="num">0.0067</td>
+        <tr><td>whole â†’ split</td><td class="num">8</td><td class="num">0.0067</td>
           <td class="num">39.2 dB</td><td class="num">429</td><td class="num">0.06%</td>
           <td class="num ok">0</td><td class="num">3.2 MB</td><td class="num">6.6 MB</td></tr>
-        <tr><td>split → retopo each · ABF</td><td class="num">8</td><td class="num ok">0.0063</td>
+        <tr><td>split â†’ retopo each Â· ABF</td><td class="num">8</td><td class="num ok">0.0063</td>
           <td class="num">39.1 dB</td><td class="num">430</td><td class="num ok">0.04%</td>
           <td class="num bad">25.6</td><td class="num">3.7 MB</td><td class="num">7.2 MB</td></tr>
-        <tr><td>split → retopo each · box</td><td class="num">48</td><td class="num bad">0.0169</td>
+        <tr><td>split â†’ retopo each Â· box</td><td class="num">48</td><td class="num bad">0.0169</td>
           <td class="num bad">28.2 dB</td><td class="num ok">0</td><td class="num bad">4.30%</td>
           <td class="num bad">25.6</td><td class="num">3.6 MB</td><td class="num">7.5 MB</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:18px">
-        <strong>It works, with a topology bill — and box unwrap loses to ABF here.</strong>
-        Cutting first and retopoing each part is about 6% better on ΔE at the same triangle
-        budget, and the seams still meet within 0.00013 at p95 — no visible cracks. But the merged
+        <strong>It works, with a topology bill â€” and box unwrap loses to ABF here.</strong>
+        Cutting first and retopoing each part is about 6% better on Î”E at the same triangle
+        budget, and the seams still meet within 0.00013 at p95 â€” no visible cracks. But the merged
         mesh is no longer watertight (25.6 units of open boundary), and the files are ~10% larger.
         Box unwrap is the robust fallback: zero flips and 48 tidy side charts, but projecting
         different depths onto the same side overlaps the carved mouldings (4.3% UV overlap) and
-        more than doubles ΔE. Voxel-remeshing each part is not an option either: it closes the cut
+        more than doubles Î”E. Voxel-remeshing each part is not an option either: it closes the cut
         rim, removes the seam, and ABF shatters into 73,356 islands.
       </div>
     </div>
@@ -1550,16 +1550,16 @@ __C2_TABLE__
       <div class="table-scroll">
       <table class="data baseline-table wide">
         <tr><th>stage</th><th>tool</th><th>what it gives you</th><th>note</th></tr>
-        <tr><td>mesh from splats</td><td>MILo</td><td>differentiable mesh, ~10× fewer vertices</td>
-          <td>SIGGRAPH Asia 2025 · code</td></tr>
+        <tr><td>mesh from splats</td><td>MILo</td><td>differentiable mesh, ~10Ã— fewer vertices</td>
+          <td>SIGGRAPH Asia 2025 Â· code</td></tr>
         <tr><td></td><td>Gaussian Wrapping</td><td>watertight, textured, thin structures</td>
-          <td>ECCV 2026 · code + meshes</td></tr>
+          <td>ECCV 2026 Â· code + meshes</td></tr>
         <tr><td></td><td>MeshSplatting</td><td>connected opaque mesh, vertex RGB</td>
-          <td>CVPR 2026 · +0.69 dB over MILo</td></tr>
-        <tr><td></td><td>SuGaR</td><td>UV-textured OBJ</td><td>older · nvdiffrast bake</td></tr>
-        <tr><td></td><td>splat2mesh</td><td>xatlas UV + multi-view bake → USD</td>
+          <td>CVPR 2026 Â· +0.69 dB over MILo</td></tr>
+        <tr><td></td><td>SuGaR</td><td>UV-textured OBJ</td><td>older Â· nvdiffrast bake</td></tr>
+        <tr><td></td><td>splat2mesh</td><td>xatlas UV + multi-view bake â†’ USD</td>
           <td>Apache-2.0</td></tr>
-        <tr><td>AI retopo</td><td>QuadGPT · QuadLink · PolyFlow</td>
+        <tr><td>AI retopo</td><td>QuadGPT Â· QuadLink Â· PolyFlow</td>
           <td>quad / quad-dominant topology from cloud or mesh</td>
           <td>none takes splats directly</td></tr>
         <tr><td>host</td><td>Blender 5.3</td><td>imports PLY / SPZ splats</td>
@@ -1570,7 +1570,7 @@ __C2_TABLE__
       <p class="lede" style="max-width:74ch;margin:26px 0 4px">The gap: none of these lands at 10k
         with a UV atlas. MILo and MeshSplatting output dense vertex-colour meshes; Gaussian
         Wrapping outputs a watertight mesh that still has to be decimated, cut and baked. That
-        last stage is what we can measure — and it is where the budget is won or lost.</p>
+        last stage is what we can measure â€” and it is where the budget is won or lost.</p>
 
       <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">The floor: 10k</h3>
       <p class="sub" style="max-width:70ch;margin-bottom:20px">Same 9,998-triangle retopo, three
@@ -1579,34 +1579,34 @@ __C2_TABLE__
       <div class="renders">
         <figure class="render">
           <img class="zoom" src="__IMG_K10_1K__" alt="10k cabinet with a 1K atlas">
-          <figcaption><span class="tag dim">1K</span><strong>10k · 1024²</strong>
-            <span class="desc">ΔE 0.0092 · PSNR 36.6 dB · 0.5 MB GLB. Soft, but shippable for a
+          <figcaption><span class="tag dim">1K</span><strong>10k Â· 1024Â²</strong>
+            <span class="desc">Î”E 0.0092 Â· PSNR 36.6 dB Â· 0.5 MB GLB. Soft, but shippable for a
               background prop.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>1024² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_K10_1K_ATLAS__" data-cap="10k HideTree · 1024² atlas"
+            <div class="uvtag"><span>UV atlas</span><span>1024Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_K10_1K_ATLAS__" data-cap="10k HideTree Â· 1024Â² atlas"
                  alt="1K atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_K10_2K__" alt="10k cabinet with a 2K atlas">
-          <figcaption><span class="tag gold">Knee</span><strong>10k · 2048²</strong>
-            <span class="desc">ΔE 0.0058 · PSNR 38.5 dB · 1.1 MB GLB. The best quality per
+          <figcaption><span class="tag gold">Knee</span><strong>10k Â· 2048Â²</strong>
+            <span class="desc">Î”E 0.0058 Â· PSNR 38.5 dB Â· 1.1 MB GLB. The best quality per
               byte.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>2048² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_K10_2K_ATLAS__" data-cap="10k HideTree · 2048² atlas"
+            <div class="uvtag"><span>UV atlas</span><span>2048Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_K10_2K_ATLAS__" data-cap="10k HideTree Â· 2048Â² atlas"
                  alt="2K atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_K10_4K__" alt="10k cabinet with a 4K atlas">
-          <figcaption><span class="tag dim">4K</span><strong>10k · 4096²</strong>
-            <span class="desc">ΔE 0.0038 · PSNR 40.0 dB · 2.7 MB GLB. Diminishing returns on a
+          <figcaption><span class="tag dim">4K</span><strong>10k Â· 4096Â²</strong>
+            <span class="desc">Î”E 0.0038 Â· PSNR 40.0 dB Â· 2.7 MB GLB. Diminishing returns on a
               10k mesh.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_K10_4K_ATLAS__" data-cap="10k HideTree · 4096² atlas"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_K10_4K_ATLAS__" data-cap="10k HideTree Â· 4096Â² atlas"
                  alt="4K atlas" tabindex="0">
           </div>
         </figure>
@@ -1614,33 +1614,33 @@ __C2_TABLE__
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>unwrap</th><th>atlas</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
+        <tr><th>unwrap</th><th>atlas</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
           <th>atlas KB</th><th>GLB</th></tr>
-        <tr><td>HideTree</td><td class="num">4096²</td><td class="num ok">0.0038</td>
+        <tr><td>HideTree</td><td class="num">4096Â²</td><td class="num ok">0.0038</td>
           <td class="num">40.0 dB</td><td class="num">152</td><td class="num">2,422</td>
           <td class="num">2.7 MB</td></tr>
-        <tr><td>Panels</td><td class="num">2048²</td><td class="num ok">0.0053</td>
+        <tr><td>Panels</td><td class="num">2048Â²</td><td class="num ok">0.0053</td>
           <td class="num ok">41.3 dB</td><td class="num">100</td><td class="num">1,002</td>
           <td class="num">1.3 MB</td></tr>
-        <tr><td>HideTree</td><td class="num">2048²</td><td class="num ok">0.0058</td>
+        <tr><td>HideTree</td><td class="num">2048Â²</td><td class="num ok">0.0058</td>
           <td class="num">38.5 dB</td><td class="num">152</td><td class="num">860</td>
           <td class="num ok">1.1 MB</td></tr>
-        <tr><td>PartKit K=8</td><td class="num">2048²</td><td class="num">0.0062</td>
+        <tr><td>PartKit K=8</td><td class="num">2048Â²</td><td class="num">0.0062</td>
           <td class="num ok">43.0 dB</td><td class="num">146</td><td class="num">970</td>
           <td class="num">1.2 MB</td></tr>
-        <tr><td>HideTree</td><td class="num">1024²</td><td class="num">0.0092</td>
+        <tr><td>HideTree</td><td class="num">1024Â²</td><td class="num">0.0092</td>
           <td class="num">36.6 dB</td><td class="num">152</td><td class="num">304</td>
           <td class="num ok">0.5 MB</td></tr>
-        <tr><td>Conformal</td><td class="num">2048²</td><td class="num bad">0.0098</td>
+        <tr><td>Conformal</td><td class="num">2048Â²</td><td class="num bad">0.0098</td>
           <td class="num">38.0 dB</td><td class="num">95</td><td class="num">1,008</td>
           <td class="num">1.3 MB</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:20px">
-        <strong>2K is the knee at 10k.</strong> At 10k triangles, 2048² gives ΔE 0.0058 and a
-        1.1 MB GLB. 4096² buys 0.002 ΔE for +1.6 MB; 1024² halves the file but visibly softens
-        the carved trim. 10k is viable — the mesh, not the splat extractor, sets the floor.
+        <strong>2K is the knee at 10k.</strong> At 10k triangles, 2048Â² gives Î”E 0.0058 and a
+        1.1 MB GLB. 4096Â² buys 0.002 Î”E for +1.6 MB; 1024Â² halves the file but visibly softens
+        the carved trim. 10k is viable â€” the mesh, not the splat extractor, sets the floor.
       </div>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The target: 150k</h3>
@@ -1651,23 +1651,23 @@ __C2_TABLE__
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_K10_2K__" alt="10k cabinet at 2K">
-          <figcaption><span class="tag dim">10k · 2K</span><strong>1.1 MB · ΔE 0.0058</strong>
+          <figcaption><span class="tag dim">10k Â· 2K</span><strong>1.1 MB Â· Î”E 0.0058</strong>
             <span class="desc">Soft silhouette and smoothed carving, but the colour and the
               overall read survive. 1 chart.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>2048² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_K10_2K_ATLAS__" data-cap="10k HideTree · 2048² atlas"
+            <div class="uvtag"><span>UV atlas</span><span>2048Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_K10_2K_ATLAS__" data-cap="10k HideTree Â· 2048Â² atlas"
                  alt="10k 2K atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_K150__" alt="150k cabinet at 4K">
-          <figcaption><span class="tag gold">150k · 4K</span><strong>6.9 MB · ΔE 0.0056</strong>
+          <figcaption><span class="tag gold">150k Â· 4K</span><strong>6.9 MB Â· Î”E 0.0056</strong>
             <span class="desc">Carved trim and door frame return. Almost the same colour error
-              as 10k/2K, 6× the file. 1 chart.</span></figcaption>
+              as 10k/2K, 6Ã— the file. 1 chart.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_K150_ATLAS__" data-cap="150k HideTree · 4096² atlas"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_K150_ATLAS__" data-cap="150k HideTree Â· 4096Â² atlas"
                  alt="150k 4K atlas" tabindex="0">
           </div>
         </figure>
@@ -1675,7 +1675,7 @@ __C2_TABLE__
 
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
-        <tr><th>unwrap</th><th>charts</th><th>ΔE</th><th>PSNR</th><th>flipped faces</th>
+        <tr><th>unwrap</th><th>charts</th><th>Î”E</th><th>PSNR</th><th>flipped faces</th>
           <th>UV overlap</th><th>atlas</th><th>GLB</th></tr>
         <tr><td>RigidNet</td><td class="num">4,650</td><td class="num ok">0.0054</td>
           <td class="num">37.6 dB</td><td class="num ok">0</td><td class="num">0.71%</td>
@@ -1702,9 +1702,9 @@ __C2_TABLE__
       </div>
 
       <div class="callout cyan" style="margin-top:20px">
-        <strong>150k works for six of seven.</strong> RigidNet wins ΔE at 0.0054 but costs
+        <strong>150k works for six of seven.</strong> RigidNet wins Î”E at 0.0054 but costs
         11.7 MB and 4,650 charts; HideTree is within 0.0002 for 6.9 MB and one island. FiveView
-        still fails. Colour barely moves versus 10k/2K — 0.0058 at 1.1 MB — so the 150k budget is
+        still fails. Colour barely moves versus 10k/2K â€” 0.0058 at 1.1 MB â€” so the 150k budget is
         for silhouette and carved detail, not texture fidelity.
       </div>
 
@@ -1716,23 +1716,23 @@ __C2_TABLE__
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_CURV_CAB__" alt="Cabinet curvature-split unwrap">
-          <figcaption><span class="tag gold">Winner · cabinet</span><strong>Curvature · 12 charts</strong>
-            <span class="desc">ΔE 0.0053 · PSNR 40.4 dB · 181 flips · 0.06% overlap. The cleanest
+          <figcaption><span class="tag gold">Winner Â· cabinet</span><strong>Curvature Â· 12 charts</strong>
+            <span class="desc">Î”E 0.0053 Â· PSNR 40.4 dB Â· 181 flips Â· 0.06% overlap. The cleanest
               cabinet at 150k, and the fewest flips of any ABF method.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 12 charts</span></div>
-            <img class="zoom" src="__IMG_CURV_CAB_ATLAS__" data-cap="Cabinet curvature split · 12 charts"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 12 charts</span></div>
+            <img class="zoom" src="__IMG_CURV_CAB_ATLAS__" data-cap="Cabinet curvature split Â· 12 charts"
                  alt="Cabinet curvature atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_CURV_HIPPO__" alt="Hippogriff curvature split with speckled back">
-          <figcaption><span class="tag bad">Fails the eye</span><strong>Curvature · hippogriff</strong>
-            <span class="desc">ΔE 0.0298 — best of the 150k organic runs — but 6.96% UV overlap
+          <figcaption><span class="tag bad">Fails the eye</span><strong>Curvature Â· hippogriff</strong>
+            <span class="desc">Î”E 0.0298 â€” best of the 150k organic runs â€” but 6.96% UV overlap
               speckles the back and wing. The metric and the render disagree.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 12 charts</span></div>
-            <img class="zoom" src="__IMG_CURV_HIPPO_ATLAS__" data-cap="Hippogriff curvature split · 12 charts"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 12 charts</span></div>
+            <img class="zoom" src="__IMG_CURV_HIPPO_ATLAS__" data-cap="Hippogriff curvature split Â· 12 charts"
                  alt="Hippogriff curvature atlas" tabindex="0">
           </div>
         </figure>
@@ -1740,7 +1740,7 @@ __C2_TABLE__
 
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
-        <tr><th>asset</th><th>unwrap</th><th>charts</th><th>ΔE</th><th>PSNR</th>
+        <tr><th>asset</th><th>unwrap</th><th>charts</th><th>Î”E</th><th>PSNR</th>
           <th>flips</th><th>UV overlap</th><th>GLB</th></tr>
         <tr><td>cabinet</td><td style="color:var(--gold2)">Curvature</td><td class="num">12</td>
           <td class="num ok">0.0053</td><td class="num">40.4 dB</td><td class="num ok">181</td>
@@ -1765,7 +1765,7 @@ __C2_TABLE__
 
       <div class="callout" style="margin-top:18px">
         <strong>Curvature is the hard-surface winner, not the universal one.</strong> On the
-        cabinet it beats every previous method: ΔE 0.0053, 12 charts, 181 flips, 0.06% overlap.
+        cabinet it beats every previous method: Î”E 0.0053, 12 charts, 181 flips, 0.06% overlap.
         On the hippogriff it wins the table (0.0298) but 6.96% overlap turns the back into
         speckles. Same method, opposite verdicts: curvature for boxes, Readable/PartKit for
         organics.
@@ -1774,28 +1774,28 @@ __C2_TABLE__
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">Round 4: sweep / rings</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">The ring diagram, implemented
         literally: a curve skeleton, a frame per branch, and (arc length, angle) as UV. Ten
-        branches — head, neck, torso, tail, four legs, two wings.</p>
+        branches â€” head, neck, torso, tail, four legs, two wings.</p>
 
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_SWEEP__" alt="Hippogriff ring-sweep unwrap with a smeared wing">
-          <figcaption><span class="tag bad">Fails</span><strong>Sweep · 10 branches</strong>
-            <span class="desc">ΔE 0.0542 · PSNR 26.3 dB · 55,901 flips · 17.3% UV overlap.
-              The wing sits above the torso at the same angle, so (s, θ) is not injective.</span></figcaption>
+          <figcaption><span class="tag bad">Fails</span><strong>Sweep Â· 10 branches</strong>
+            <span class="desc">Î”E 0.0542 Â· PSNR 26.3 dB Â· 55,901 flips Â· 17.3% UV overlap.
+              The wing sits above the torso at the same angle, so (s, Î¸) is not injective.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 10 branches</span></div>
-            <img class="zoom" src="__IMG_SWEEP_ATLAS__" data-cap="Sweep unwrap · 10 branches"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 10 branches</span></div>
+            <img class="zoom" src="__IMG_SWEEP_ATLAS__" data-cap="Sweep unwrap Â· 10 branches"
                  alt="Sweep UV atlas" tabindex="0">
           </div>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_STRIPE__" alt="Stripe unwrap with heavy speckle">
-          <figcaption><span class="tag bad">Fails</span><strong>Stripe · geodesic u + harmonic v</strong>
+          <figcaption><span class="tag bad">Fails</span><strong>Stripe Â· geodesic u + harmonic v</strong>
             <span class="desc">Surface-conforming loops from geodesic distance, angular coordinate
-              from a Laplace solve on the cut disk. ΔE 0.103 · 73,903 flips · 71.4% overlap.</span></figcaption>
+              from a Laplace solve on the cut disk. Î”E 0.103 Â· 73,903 flips Â· 71.4% overlap.</span></figcaption>
           <div class="uvstrip">
-            <div class="uvtag"><span>UV atlas</span><span>4096² · 1 chart</span></div>
-            <img class="zoom" src="__IMG_STRIPE_ATLAS__" data-cap="Stripe unwrap · cut disk"
+            <div class="uvtag"><span>UV atlas</span><span>4096Â² Â· 1 chart</span></div>
+            <img class="zoom" src="__IMG_STRIPE_ATLAS__" data-cap="Stripe unwrap Â· cut disk"
                  alt="Stripe UV atlas" tabindex="0">
           </div>
         </figure>
@@ -1805,17 +1805,17 @@ __C2_TABLE__
         <strong>Surface loops are not a UV map.</strong> Geodesic <span class="mono">u</span>
         produces the loops, but the angular coordinate is the problem: axial <span class="mono">v</span>
         gives 54.8% overlap, a medial-axis <span class="mono">v</span> gives 17.3%, and a harmonic
-        <span class="mono">v</span> on the cut disk gives 71.4% — 73,903 flips. A stripe field is
+        <span class="mono">v</span> on the cut disk gives 71.4% â€” 73,903 flips. A stripe field is
         a direction field, not a parameterization. Turning it into UV means cutting at every
         singularity (QuadWild / Instant Meshes territory), which is a different toolchain.
       </div>
 
       <pre class="code" style="margin-top:22px"><span class="c"># the pipeline that lands at either budget</span>
-splats  →  MILo / Gaussian Wrapping / MeshSplatting
-        →  decimate to 150k (4K atlas) or 10k (2K atlas)
-        →  unwrap                     <span class="c"># HideTree for boxy, Readable for organic</span>
-        →  bake 4096² / 2048²         <span class="c"># from the dense mesh or the splats</span>
-        →  GLB                        <span class="c"># 6.9 MB @150k · 1.1 MB @10k</span></pre>
+splats  â†’  MILo / Gaussian Wrapping / MeshSplatting
+        â†’  decimate to 150k (4K atlas) or 10k (2K atlas)
+        â†’  unwrap                     <span class="c"># HideTree for boxy, Readable for organic</span>
+        â†’  bake 4096Â² / 2048Â²         <span class="c"># from the dense mesh or the splats</span>
+        â†’  GLB                        <span class="c"># 6.9 MB @150k Â· 1.1 MB @10k</span></pre>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The 10k hippogriff</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">The hybrid at 10k / 2K: 88 charts,
@@ -1826,12 +1826,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figure class="render">
           <img class="zoom" src="__IMG_H10__" alt="10k hippogriff hybrid render">
           <figcaption><span class="tag gold">10k</span><strong>Hybrid 64 @ 2K</strong>
-            <span class="desc">ΔE 0.01353 · 33.48 dB · 88 charts · 152 islands · 1.3 MB. The
+            <span class="desc">Î”E 0.01353 Â· 33.48 dB Â· 88 charts Â· 152 islands Â· 1.3 MB. The
               10k conformal is 0.01559 / 31.64 dB / 0.9 MB.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_H10_ATLAS__" alt="10k hippogriff hybrid UV atlas">
-          <figcaption><span class="tag">UV map</span><strong>2048² atlas</strong>
+          <figcaption><span class="tag">UV map</span><strong>2048Â² atlas</strong>
             <span class="desc">88 charts, 25.7% UV coverage, 0.19% overlap. At 10k the chart
               perimeter is 11.8% of the edge length; that is the budget's cost, not a method
               failure.</span></figcaption>
@@ -1844,7 +1844,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <p class="grave-note">Caveat: no splat file was available in this workspace, so the
         splat-to-mesh stage is surveyed, not executed. The 10k half is measured on the dense
         cabinet mesh as a stand-in for what MILo or Gaussian Wrapping would hand over. Files:
-        <span class="mono">out/case002/k10_hidetree_{1024,2048,4096}.glb</span> · code:
+        <span class="mono">out/case002/k10_hidetree_{1024,2048,4096}.glb</span> Â· code:
         <span class="mono">novel/budget10k.py</span>.</p>
     </div>
   </section>
@@ -1864,13 +1864,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_REPAIR__" alt="Repaired conformal hippogriff, clean wing and back">
-          <figcaption><span class="tag gold">Winner</span><strong>Conformal + RepairAny · 150k</strong>
-            <span class="desc">ΔE 0.0170 · PSNR 31.0 dB · 14 charts · 5.8 MB. Raw conformal was
+          <figcaption><span class="tag gold">Winner</span><strong>Conformal + RepairAny Â· 150k</strong>
+            <span class="desc">Î”E 0.0170 Â· PSNR 31.0 dB Â· 14 charts Â· 5.8 MB. Raw conformal was
               0.0482; repair pays most where the raw charts overlap.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_REPAIR_ATLAS__" alt="Repaired conformal hippogriff UV atlas">
-          <figcaption><span class="tag">Atlas</span><strong>14 charts · 4096²</strong>
+          <figcaption><span class="tag">Atlas</span><strong>14 charts Â· 4096Â²</strong>
             <span class="desc">Two charts split, then split again; every remaining chart is below
               0.4% self-overlap.</span></figcaption>
         </figure>
@@ -1880,42 +1880,42 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>idea</th><th>test</th><th>before</th><th>after</th><th>verdict</th></tr>
         <tr><td>RepairAny</td><td>hippo conformal 150k/4K</td>
-          <td class="num">ΔE 0.0482</td><td class="num ok">ΔE 0.0170</td><td class="ok">win</td></tr>
+          <td class="num">Î”E 0.0482</td><td class="num ok">Î”E 0.0170</td><td class="ok">win</td></tr>
         <tr><td>RepairAny</td><td>hippo curvature 150k/4K</td>
-          <td class="num">ΔE 0.0298 · 6.96% overlap</td>
-          <td class="num ok">ΔE 0.0181 · 0.0064%</td><td class="ok">win</td></tr>
+          <td class="num">Î”E 0.0298 Â· 6.96% overlap</td>
+          <td class="num ok">Î”E 0.0181 Â· 0.0064%</td><td class="ok">win</td></tr>
         <tr><td>RepairAny</td><td>hippo partkit 150k/4K</td>
-          <td class="num">ΔE 0.0328</td><td class="num ok">ΔE 0.0187</td><td class="ok">win</td></tr>
+          <td class="num">Î”E 0.0328</td><td class="num ok">Î”E 0.0187</td><td class="ok">win</td></tr>
         <tr><td>RepairAny</td><td>cabinet partkit 150k/4K</td>
-          <td class="num">ΔE 0.00676</td><td class="num">ΔE 0.00666</td><td class="bad">neutral</td></tr>
+          <td class="num">Î”E 0.00676</td><td class="num">Î”E 0.00666</td><td class="bad">neutral</td></tr>
         <tr><td>RepairAny</td><td>cabinet conformal 150k/4K</td>
-          <td class="num">ΔE 0.00925</td><td class="num">ΔE 0.00945</td><td class="bad">neutral</td></tr>
-        <tr><td>SplatBake</td><td>cabinet 10k/2K</td><td class="num">ΔE 0.0058</td>
-          <td class="num bad">ΔE 0.0288</td><td class="bad">fail</td></tr>
-        <tr><td>PerceptualAlloc</td><td>cabinet 150k/4K</td><td class="num">ΔE 0.00532</td>
-          <td class="num">ΔE 0.00538</td><td class="bad">wash</td></tr>
-        <tr><td>PerceptualAlloc</td><td>hippo 150k/4K</td><td class="num">ΔE 0.02976</td>
-          <td class="num">ΔE 0.02910</td><td class="bad">wash</td></tr>
-        <tr><td>ConeCut</td><td>cabinet 150k/4K</td><td class="num">ΔE 0.00532</td>
-          <td class="num bad">ΔE 0.0523 · 4.25% overlap</td><td class="bad">fail</td></tr>
+          <td class="num">Î”E 0.00925</td><td class="num">Î”E 0.00945</td><td class="bad">neutral</td></tr>
+        <tr><td>SplatBake</td><td>cabinet 10k/2K</td><td class="num">Î”E 0.0058</td>
+          <td class="num bad">Î”E 0.0288</td><td class="bad">fail</td></tr>
+        <tr><td>PerceptualAlloc</td><td>cabinet 150k/4K</td><td class="num">Î”E 0.00532</td>
+          <td class="num">Î”E 0.00538</td><td class="bad">wash</td></tr>
+        <tr><td>PerceptualAlloc</td><td>hippo 150k/4K</td><td class="num">Î”E 0.02976</td>
+          <td class="num">Î”E 0.02910</td><td class="bad">wash</td></tr>
+        <tr><td>ConeCut</td><td>cabinet 150k/4K</td><td class="num">Î”E 0.00532</td>
+          <td class="num bad">Î”E 0.0523 Â· 4.25% overlap</td><td class="bad">fail</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:20px">
         <strong>RepairAny is a default for organic, neutral for hard-surface.</strong> On the
-        hippogriff every ABF method improved: conformal 0.0482 → <strong>0.0170</strong>,
-        curvature 0.0298 → 0.0181, PartKit 0.0328 → 0.0187. On the cabinet it is a wash
-        (PartKit 0.00676 → 0.00666, conformal 0.00925 → 0.00945), so curvature raw remains the
+        hippogriff every ABF method improved: conformal 0.0482 â†’ <strong>0.0170</strong>,
+        curvature 0.0298 â†’ 0.0181, PartKit 0.0328 â†’ 0.0187. On the cabinet it is a wash
+        (PartKit 0.00676 â†’ 0.00666, conformal 0.00925 â†’ 0.00945), so curvature raw remains the
         cabinet best at 0.0053. The honest default is guarded: run raw, run repair, keep the
-        lower ΔE.
+        lower Î”E.
       </div>
 
       <div class="callout warn" style="margin-top:14px">
         <strong>The other three failed for specific reasons.</strong> SplatBake queries the
         nearest source vertex per texel, which crosses thin panels and picks the wrong side
-        (0.0288 vs the proxy bake's 0.0058) — a normal-aware closest-surface query is needed, and
+        (0.0288 vs the proxy bake's 0.0058) â€” a normal-aware closest-surface query is needed, and
         the 300k proxy is already better for smooth colour. PerceptualAlloc weights texels by
-        colour variance, but ΔE is area-weighted, so moving texels onto detailed charts does not
+        colour variance, but Î”E is area-weighted, so moving texels onto detailed charts does not
         pay (0.00538 vs 0.00532). ConeCut cuts a geodesic MST through curvature peaks and ABFs
         the disk; without the flat-cone metric it simply folds (0.0523, 4.25% overlap).
       </div>
@@ -1939,7 +1939,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div class="sec-num">13 / ROUND 6</div>
         <div>
           <h2>Two ideas.<br>Two iterations each.</h2>
-          <p class="sub">The first versions failed. The second versions are competitive — one
+          <p class="sub">The first versions failed. The second versions are competitive â€” one
             beats uniform allocation, one lands the highest PSNR on the cabinet.</p>
         </div>
       </div>
@@ -1947,13 +1947,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_PAINTBALL__" alt="Paintball v3 cabinet render, clean carved trim">
-          <figcaption><span class="tag gold">Paintball v3</span><strong>Visibility seeds + repair · 150k</strong>
-            <span class="desc">ΔE 0.00676 · PSNR 41.7 dB · 25 charts · 0.008% overlap · 7.1 MB.
-              Best PSNR on the cabinet; curvature still wins on ΔE (0.0053).</span></figcaption>
+          <figcaption><span class="tag gold">Paintball v3</span><strong>Visibility seeds + repair Â· 150k</strong>
+            <span class="desc">Î”E 0.00676 Â· PSNR 41.7 dB Â· 25 charts Â· 0.008% overlap Â· 7.1 MB.
+              Best PSNR on the cabinet; curvature still wins on Î”E (0.0053).</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_PAINTBALL_ATLAS__" alt="Paintball v3 atlas with 25 charts">
-          <figcaption><span class="tag">Atlas</span><strong>25 charts · 4096²</strong>
+          <figcaption><span class="tag">Atlas</span><strong>25 charts Â· 4096Â²</strong>
             <span class="desc">Camera-seeded regions, then ABF with overlap splitting. The
               fragmentation of v1 is gone.</span></figcaption>
         </figure>
@@ -1962,32 +1962,32 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
         <tr><th>idea</th><th>iteration</th><th>test</th><th>result</th><th>verdict</th></tr>
-        <tr><td>Auction</td><td>v1 · per-chart bids</td><td>cabinet 150k/2K</td>
-          <td class="num">ΔE 0.00929 vs uniform 0.00832</td><td class="bad">fail</td></tr>
-        <tr><td>Auction</td><td>v2 · global descent</td><td>cabinet 150k/2K</td>
-          <td class="num ok">ΔE 0.00771 vs uniform 0.00832</td><td class="ok">win</td></tr>
-        <tr><td>Paintball</td><td>v1 · per-face argmax</td><td>cabinet 150k/4K</td>
-          <td class="num">ΔE 0.1077 · 1,920 charts · 30% coverage</td><td class="bad">fail</td></tr>
-        <tr><td>Paintball</td><td>v2 · region growing</td><td>cabinet 150k/4K</td>
-          <td class="num">ΔE 0.0248 · 24 charts · 4.0% overlap</td><td class="bad">improved</td></tr>
-        <tr><td>Paintball</td><td>v3 · grow + repair</td><td>cabinet 150k/4K</td>
-          <td class="num ok">ΔE 0.00676 · PSNR 41.7 · 25 charts · 0.008%</td><td class="ok">win</td></tr>
+        <tr><td>Auction</td><td>v1 Â· per-chart bids</td><td>cabinet 150k/2K</td>
+          <td class="num">Î”E 0.00929 vs uniform 0.00832</td><td class="bad">fail</td></tr>
+        <tr><td>Auction</td><td>v2 Â· global descent</td><td>cabinet 150k/2K</td>
+          <td class="num ok">Î”E 0.00771 vs uniform 0.00832</td><td class="ok">win</td></tr>
+        <tr><td>Paintball</td><td>v1 Â· per-face argmax</td><td>cabinet 150k/4K</td>
+          <td class="num">Î”E 0.1077 Â· 1,920 charts Â· 30% coverage</td><td class="bad">fail</td></tr>
+        <tr><td>Paintball</td><td>v2 Â· region growing</td><td>cabinet 150k/4K</td>
+          <td class="num">Î”E 0.0248 Â· 24 charts Â· 4.0% overlap</td><td class="bad">improved</td></tr>
+        <tr><td>Paintball</td><td>v3 Â· grow + repair</td><td>cabinet 150k/4K</td>
+          <td class="num ok">Î”E 0.00676 Â· PSNR 41.7 Â· 25 charts Â· 0.008%</td><td class="ok">win</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:20px">
         <strong>Auction v2: stop bidding locally, measure the whole atlas.</strong> Coordinate
         descent over chart weights, re-packing and re-baking every candidate, beat uniform by
-        <strong>7.3%</strong> at 2K (0.00832 → 0.00771). Coarse steps found the split, a fine
-        pass shaved the rest. It is slower — ~50 bakes — but it optimizes the actual objective.
+        <strong>7.3%</strong> at 2K (0.00832 â†’ 0.00771). Coarse steps found the split, a fine
+        pass shaved the rest. It is slower â€” ~50 bakes â€” but it optimizes the actual objective.
       </div>
 
       <div class="callout" style="margin-top:14px">
         <strong>Paintball v3: grow the regions, then repair them.</strong> v1's per-face argmax
         fragmented into 1,920 slivers; v2 grew 24 visibility-weighted regions but still overlapped
-        4%. v3 keeps the camera-seeded regions and runs the ABF overlap repair: <strong>0.1077 →
+        4%. v3 keeps the camera-seeded regions and runs the ABF overlap repair: <strong>0.1077 â†’
         0.00676</strong>, PSNR <strong>41.7 dB</strong>, 0.008% overlap. It is the best PSNR on the
-        cabinet, though curvature's 0.0053 still wins on ΔE.
+        cabinet, though curvature's 0.0053 still wins on Î”E.
       </div>
 
       <p class="grave-note">Files: <span class="mono">out/case002/cabinet_paintball3_150_4096.glb</span>,
@@ -2013,13 +2013,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_PB4__" alt="Paintball v4 cabinet render">
-          <figcaption><span class="tag gold">Best PSNR</span><strong>Paintball v4 · 24 cameras</strong>
-            <span class="desc">Visibility growth + curvature penalty + ABF repair. ΔE 0.00653 ·
-              PSNR 42.3 dB · 25 charts · 0.007% overlap · 7.1 MB.</span></figcaption>
+          <figcaption><span class="tag gold">Best PSNR</span><strong>Paintball v4 Â· 24 cameras</strong>
+            <span class="desc">Visibility growth + curvature penalty + ABF repair. Î”E 0.00653 Â·
+              PSNR 42.3 dB Â· 25 charts Â· 0.007% overlap Â· 7.1 MB.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_PB4_ATLAS__" alt="Paintball v4 atlas">
-          <figcaption><span class="tag">Atlas</span><strong>25 charts · 4096²</strong>
+          <figcaption><span class="tag">Atlas</span><strong>25 charts Â· 4096Â²</strong>
             <span class="desc">The curvature term pushes boundaries off the carved ridges; the
               24-camera shell gives each chart a head-on view.</span></figcaption>
         </figure>
@@ -2028,28 +2028,28 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
         <tr><th>experiment</th><th>result</th><th>verdict</th></tr>
-        <tr><td>Paintball v4 · 24 cams + curvature</td>
-          <td class="num ok">ΔE 0.00653 · PSNR 42.3 dB · 25 charts</td><td class="ok">new best PSNR</td></tr>
-        <tr><td>Paintball · 12 cams</td><td class="num">ΔE 0.01417 · PSNR 34.6 dB · 12 charts</td>
+        <tr><td>Paintball v4 Â· 24 cams + curvature</td>
+          <td class="num ok">Î”E 0.00653 Â· PSNR 42.3 dB Â· 25 charts</td><td class="ok">new best PSNR</td></tr>
+        <tr><td>Paintball Â· 12 cams</td><td class="num">Î”E 0.01417 Â· PSNR 34.6 dB Â· 12 charts</td>
           <td class="bad">under-fit</td></tr>
-        <tr><td>Paintball · hippogriff 24 cams</td>
-          <td class="num">ΔE 0.02573 · PSNR 30.8 dB · 26 charts</td>
+        <tr><td>Paintball Â· hippogriff 24 cams</td>
+          <td class="num">Î”E 0.02573 Â· PSNR 30.8 dB Â· 26 charts</td>
           <td class="bad">behind conformal+repair 0.0170</td></tr>
-        <tr><td>Auction v2 · hippogriff 2K</td>
-          <td class="num ok">ΔE 0.01977 vs uniform 0.02045</td><td class="ok">+3.3%</td></tr>
+        <tr><td>Auction v2 Â· hippogriff 2K</td>
+          <td class="num ok">Î”E 0.01977 vs uniform 0.02045</td><td class="ok">+3.3%</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:20px">
         <strong>24 cameras is the knee; 12 under-fits.</strong> The 12-camera shell collapses to
-        wide, oblique charts (ΔE 0.0142). At 24, a curvature penalty in the growth cost keeps
-        seams off the carved ridges and lifts PSNR from 41.7 to <strong>42.3 dB</strong> — the
-        highest on the cabinet, though curvature still wins ΔE at 0.0053.
+        wide, oblique charts (Î”E 0.0142). At 24, a curvature penalty in the growth cost keeps
+        seams off the carved ridges and lifts PSNR from 41.7 to <strong>42.3 dB</strong> â€” the
+        highest on the cabinet, though curvature still wins Î”E at 0.0053.
       </div>
 
       <div class="callout" style="margin-top:14px">
         <strong>On the hippogriff, paintball is good but not the winner.</strong> 26 camera-seeded
-        charts give ΔE 0.0257 / 30.8 dB, behind conformal + RepairAny at 0.0170. The camera hybrid
+        charts give Î”E 0.0257 / 30.8 dB, behind conformal + RepairAny at 0.0170. The camera hybrid
         favours surfaces where a head-on view exists for most faces; the organic torso still needs
         the ABF/repair route. Auction transfers too: +3.3% at 2K, and still a low-texel-budget
         tool only.
@@ -2077,14 +2077,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="renders two">
         <figure class="render">
           <img class="zoom" src="__IMG_PF_CAB__" alt="Cabinet portfolio render">
-          <figcaption><span class="tag gold">Cabinet · 0.00421</span><strong>10 paintball + 12 curvature</strong>
-            <span class="desc">ΔE 0.00421 · PSNR 44.18 dB · 22 charts · 7.1 MB. Beats both
+          <figcaption><span class="tag gold">Cabinet Â· 0.00421</span><strong>10 paintball + 12 curvature</strong>
+            <span class="desc">Î”E 0.00421 Â· PSNR 44.18 dB Â· 22 charts Â· 7.1 MB. Beats both
               parents (paintball 0.00653, curvature 0.00532) and the render is clean.</span></figcaption>
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_PF_HIPPO__" alt="Hippogriff portfolio render with speckles">
-          <figcaption><span class="tag bad">Hippogriff · metrics win</span><strong>14 paintball + 14 conformal</strong>
-            <span class="desc">ΔE 0.01308 · PSNR 33.1 dB · best numbers, but the wing root and
+          <figcaption><span class="tag bad">Hippogriff Â· metrics win</span><strong>14 paintball + 14 conformal</strong>
+            <span class="desc">Î”E 0.01308 Â· PSNR 33.1 dB Â· best numbers, but the wing root and
               leg show speckles. Conformal+repair stays the clean organic.</span></figcaption>
         </figure>
       </div>
@@ -2092,18 +2092,18 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
         <tr><th>asset</th><th>paintball</th><th>backfill</th><th>portfolio</th><th>verdict</th></tr>
-        <tr><td>cabinet</td><td class="num">0.00653 · 42.3 dB</td>
-          <td class="num">curvature 0.00532 · 40.4 dB</td>
-          <td class="num ok">0.00421 · 44.18 dB</td><td class="ok">best, clean</td></tr>
-        <tr><td>hippogriff</td><td class="num">0.0571 · this run</td>
-          <td class="num">conformal+repair 0.0170 · 31.0 dB</td>
-          <td class="num">0.01308 · 33.1 dB</td><td class="bad">best numbers, speckles</td></tr>
+        <tr><td>cabinet</td><td class="num">0.00653 Â· 42.3 dB</td>
+          <td class="num">curvature 0.00532 Â· 40.4 dB</td>
+          <td class="num ok">0.00421 Â· 44.18 dB</td><td class="ok">best, clean</td></tr>
+        <tr><td>hippogriff</td><td class="num">0.0571 Â· this run</td>
+          <td class="num">conformal+repair 0.0170 Â· 31.0 dB</td>
+          <td class="num">0.01308 Â· 33.1 dB</td><td class="bad">best numbers, speckles</td></tr>
       </table>
       </div>
 
       <div class="callout" style="margin-top:20px">
         <strong>Cabinet: the portfolio is the new overall winner.</strong> 10 paintball charts
-        survived the per-chart comparison, 12 curvature charts filled the rest. ΔE 0.00421 and
+        survived the per-chart comparison, 12 curvature charts filled the rest. Î”E 0.00421 and
         44.18 dB beat every single method, and the render is clean. This is the best asset the lab
         has produced at 150k.
       </div>
@@ -2117,7 +2117,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout warn" style="margin-top:14px">
         <strong>The clean-up iterations failed, for a precise reason.</strong> Re-unwrapping the
-        backfill subsets changed nothing (0.01310, still 8,991 islands) — the subsets are
+        backfill subsets changed nothing (0.01310, still 8,991 islands) â€” the subsets are
         disconnected components, not stale UVs, and ABF unwraps each component separately. A
         common-partition retry (same chart, choose projection vs ABF) was worse: projection
         scores 0.0382 vs ABF 0.0170 on the hippogriff, and 0.0672 vs 0.0053 on the cabinet, so
@@ -2150,7 +2150,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Fire → Assign → Grow → Bake.</strong>
+          <strong style="color:var(--text);font-weight:500">Fire â†’ Assign â†’ Grow â†’ Bake.</strong>
           24 cameras on a shell paint the surface; each face belongs to the camera that sees it
           best; regions grow with a curvature penalty; each region is a zero-stretch camera image.
         </figcaption>
@@ -2159,41 +2159,41 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="metrics" style="margin-top:22px">
         <div class="metric"><div class="v">24</div><div class="k">cameras on a Fibonacci shell</div></div>
         <div class="metric"><div class="v">27</div><div class="k">charts after repair</div></div>
-        <div class="metric"><div class="v">45.91 dB</div><div class="k">PSNR · cabinet 00009</div></div>
+        <div class="metric"><div class="v">45.91 dB</div><div class="k">PSNR Â· cabinet 00009</div></div>
         <div class="metric"><div class="v">0.005%</div><div class="k">UV overlap</div></div>
       </div>
 
       <div class="decisions">
         <div class="decision">
-          <span class="badge gold">01 · Fire</span>
+          <span class="badge gold">01 Â· Fire</span>
           <h4>Cameras, not charts</h4>
           <p>Ray-cast from 24 fixed viewpoints. The first surface hit records the camera, the pixel
-            and the depth. That is the “paintball”: a ray that sticks where it lands.</p>
+            and the depth. That is the â€œpaintballâ€: a ray that sticks where it lands.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">02 · Assign</span>
+          <span class="badge gold">02 Â· Assign</span>
           <h4>Visibility decides ownership</h4>
           <p>An ID-buffer pass tells which camera actually sees each face. Faces go to the most
             head-on, unoccluded camera, so charts are never textured from the back side.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">03 · Grow</span>
+          <span class="badge gold">03 Â· Grow</span>
           <h4>Regions, then a repair</h4>
           <p>Regions grow on the surface with a curvature penalty, keeping seams off carved ridges.
             Any region that still self-overlaps is split and re-unwrapped with ABF.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">04 · Bake</span>
+          <span class="badge gold">04 Â· Bake</span>
           <h4>One atlas, zero stretch</h4>
           <p>Each region is an image plane, so there is no stretch inside a chart. All 27 are
-            packed into one 4096² atlas and baked in one pass.</p>
+            packed into one 4096Â² atlas and baked in one pass.</p>
         </div>
       </div>
 
       <div class="callout" style="margin-top:18px">
         <strong>Why it wins on hard surfaces.</strong> A camera image is an exact projection:
         distances inside a chart are preserved better than any flattening. The cost is seams at
-        visibility boundaries — which is why the curvature-weighted growth and the ABF repair
+        visibility boundaries â€” which is why the curvature-weighted growth and the ABF repair
         matter. On the hippogriff, where the torso has no single head-on view, the same method
         falls behind conformal + RepairAny.
       </div>
@@ -2209,7 +2209,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Fire → Assign → One region → Fragment.</strong>
+          <strong style="color:var(--text);font-weight:500">Fire â†’ Assign â†’ One region â†’ Fragment.</strong>
           The torso is split across many cameras; a single camera chart cannot cover it; mixing the
           two partitions leaves 8,991 disconnected UV islands and the speckles seen in Case 002.
         </figcaption>
@@ -2244,34 +2244,34 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">Same camera, same 150k / 4K budget.</strong>
-          Left: the portfolio, ΔE 0.0131 with 8,991 islands. Centre: DustOff absorb, ΔE 0.0176 with
-          14 islands. Right: conformal + repair, ΔE 0.0170 with 14 islands. The clean versions are
+          Left: the portfolio, Î”E 0.0131 with 8,991 islands. Centre: DustOff absorb, Î”E 0.0176 with
+          14 islands. Right: conformal + repair, Î”E 0.0170 with 14 islands. The clean versions are
           the same picture.
         </figcaption>
       </figure>
 
       <div class="metrics" style="margin-top:22px">
-        <div class="metric"><div class="v">8,991 → 14</div><div class="k">UV islands after absorption</div></div>
-        <div class="metric"><div class="v">7.79% → 1.20%</div><div class="k">seam length</div></div>
-        <div class="metric"><div class="v">0.0131 → 0.0176</div><div class="k">ΔE, the price of clean</div></div>
+        <div class="metric"><div class="v">8,991 â†’ 14</div><div class="k">UV islands after absorption</div></div>
+        <div class="metric"><div class="v">7.79% â†’ 1.20%</div><div class="k">seam length</div></div>
+        <div class="metric"><div class="v">0.0131 â†’ 0.0176</div><div class="k">Î”E, the price of clean</div></div>
         <div class="metric"><div class="v">7</div><div class="k">dust clusters, all connected</div></div>
       </div>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>islands</th><th>seam length</th><th>ΔE</th><th>PSNR</th><th>GLB</th><th>verdict</th></tr>
+        <tr><th>method</th><th>islands</th><th>seam length</th><th>Î”E</th><th>PSNR</th><th>GLB</th><th>verdict</th></tr>
         <tr><td style="color:var(--gold2)">Portfolio</td><td class="num">8,991</td>
           <td class="num">7.79%</td><td class="num ok">0.0131</td><td class="num ok">33.1 dB</td>
-          <td class="num">6.7 MB</td><td>lowest ΔE, fragmented</td></tr>
+          <td class="num">6.7 MB</td><td>lowest Î”E, fragmented</td></tr>
         <tr><td>DustOff absorb</td><td class="num ok">14</td><td class="num ok">1.20%</td>
           <td class="num">0.0176</td><td class="num">30.8 dB</td><td class="num">5.9 MB</td>
           <td>clean, no better than conformal</td></tr>
         <tr><td>Conformal + repair</td><td class="num ok">14</td><td class="num ok">1.19%</td>
           <td class="num">0.0170</td><td class="num">31.0 dB</td><td class="num">5.8 MB</td>
           <td>clean winner</td></tr>
-        <tr><td>DustOff stitch (attempt)</td><td class="num">21</td><td class="num">—</td>
-          <td class="num bad">invalid</td><td class="num">—</td><td class="num">—</td>
-          <td>6–43% overlap per cluster</td></tr>
+        <tr><td>DustOff stitch (attempt)</td><td class="num">21</td><td class="num">â€”</td>
+          <td class="num bad">invalid</td><td class="num">â€”</td><td class="num">â€”</td>
+          <td>6â€“43% overlap per cluster</td></tr>
       </table>
       </div>
 
@@ -2282,7 +2282,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The clean atlas.</strong>
-          Absorbing the dust removes the 8,177 orphan islands and leaves 14 UV islands — but the
+          Absorbing the dust removes the 8,177 orphan islands and leaves 14 UV islands â€” but the
           colour is conformal's, not paintball's.
         </figcaption>
       </figure>
@@ -2290,16 +2290,16 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="callout warn" style="margin-top:20px">
         <strong>Stitching recreates the overlap that repair removed.</strong> The dust fragments are
         the non-overlapping pieces of paintball charts that self-overlapped. Rigidly aligning them
-        back along their shared edges gives 6–43% UV overlap per cluster — the original chart, and
+        back along their shared edges gives 6â€“43% UV overlap per cluster â€” the original chart, and
         the reason it was split. Absorbing them instead re-solves their parameterisation and lands
-        on conformal, to within 0.0006 ΔE.
+        on conformal, to within 0.0006 Î”E.
       </div>
 
       <div class="callout" style="margin-top:14px">
         <strong>The 0.0131 is a fragmentation-constrained optimum.</strong> The islands are not
         debris around the result; they are the mechanism that produces it. There is no clean version
         of this atlas at 0.0131 with the current methods. The next target is a paintball that is
-        overlap-free by construction — grow charts in UV space under an occupancy constraint, so
+        overlap-free by construction â€” grow charts in UV space under an occupancy constraint, so
         repair never has to split them.
       </div>
 
@@ -2335,15 +2335,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         </figure>
         <figure class="render">
           <img class="zoom" src="__IMG_C3_PB__" alt="Paintball v4 unwrap of the second splat mesh">
-          <figcaption><span class="tag gold">Winner</span><strong>Paintball v4 · 27 charts</strong>
-            <span class="desc">ΔE 0.00324 · PSNR 45.91 dB · 0.005% overlap · 7.5 MB. The best
+          <figcaption><span class="tag gold">Winner</span><strong>Paintball v4 Â· 27 charts</strong>
+            <span class="desc">Î”E 0.00324 Â· PSNR 45.91 dB Â· 0.005% overlap Â· 7.5 MB. The best
               number in the lab, and the render is clean.</span></figcaption>
         </figure>
       </div>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>charts</th><th>ΔE</th><th>PSNR</th><th>UV overlap</th><th>GLB</th></tr>
+        <tr><th>method</th><th>charts</th><th>Î”E</th><th>PSNR</th><th>UV overlap</th><th>GLB</th></tr>
         <tr><td style="color:var(--gold2)">Paintball v4</td><td class="num">27</td>
           <td class="num ok">0.00324</td><td class="num ok">45.91 dB</td>
           <td class="num ok">0.005%</td><td class="num">7.5 MB</td></tr>
@@ -2363,14 +2363,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The 27-chart UV map.</strong>
-          Camera regions on the hard surface pack into a 4096² atlas with 0.005% overlap. The
+          Camera regions on the hard surface pack into a 4096Â² atlas with 0.005% overlap. The
           layout is clean because the cabinet's panels are camera-shaped.
         </figcaption>
       </figure>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The eye agrees</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">Eight views, each asset against its
-        own reconstruction source. The perceptual ranking matches the ΔE ranking, including the
+        own reconstruction source. The perceptual ranking matches the Î”E ranking, including the
         winner flip between the two cabinet reconstructions.</p>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
@@ -2397,7 +2397,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll" style="margin-top:20px">
       <table class="data baseline-table wide">
-        <tr><th>asset</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>ΔE ↓</th><th>PSNR ↑</th></tr>
+        <tr><th>asset</th><th>SSIM â†‘</th><th>LPIPS â†“</th><th>Î”E â†“</th><th>PSNR â†‘</th></tr>
         <tr><td style="color:var(--gold2)">00009 paintball</td><td class="num ok">0.9879</td>
           <td class="num ok">0.0150</td><td class="num">0.00324</td><td class="num">45.91 dB</td></tr>
         <tr><td>00009 curvature</td><td class="num">0.9859</td><td class="num">0.0207</td>
@@ -2412,7 +2412,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="callout" style="margin-top:18px">
         <strong>The eye confirms the winner flip.</strong> 00009 paintball wins both SSIM and LPIPS,
         so the 45.91 dB asset is also the perceptual winner. The 00008 portfolio is fourth on LPIPS
-        despite 44.18 dB — another case where the aggregate ΔE hides the boundary work.
+        despite 44.18 dB â€” another case where the aggregate Î”E hides the boundary work.
       </div>
 
       <div class="callout" style="margin-top:20px">
@@ -2420,7 +2420,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         portfolio won (0.00421) and pure paintball was 0.00653. On mesh 00009 paintball wins
         outright (0.00324, 45.91 dB) and the portfolio is worse (0.00353) because the curvature
         backfill is now the weak method. Same object, different splat extraction, different
-        ranking — the method choice is asset-specific, not universal.
+        ranking â€” the method choice is asset-specific, not universal.
       </div>
 
       <p class="grave-note">Files: <span class="mono">out/case003/c3_paintball_150_4096.glb</span>,
@@ -2450,7 +2450,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Raw → injective → pack → result.</strong>
+          <strong style="color:var(--text);font-weight:500">Raw â†’ injective â†’ pack â†’ result.</strong>
           The 64 camera regions are connected but their projections fold. Visible faces are kept
           as camera charts, overlap-free by construction; the occluded remainder uses the 14-island
           conformal parameterisation.
@@ -2458,15 +2458,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </figure>
 
       <div class="metrics" style="margin-top:22px">
-        <div class="metric"><div class="v">334</div><div class="k">charts · 1,668 islands</div></div>
-        <div class="metric"><div class="v">0.01037</div><div class="k">ΔE · 35.56 dB</div></div>
+        <div class="metric"><div class="v">334</div><div class="k">charts Â· 1,668 islands</div></div>
+        <div class="metric"><div class="v">0.01037</div><div class="k">Î”E Â· 35.56 dB</div></div>
         <div class="metric"><div class="v">0.038%</div><div class="k">UV overlap</div></div>
         <div class="metric"><div class="v">5.24%</div><div class="k">seam length</div></div>
       </div>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>charts</th><th>UV islands</th><th>seam</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><th>method</th><th>charts</th><th>UV islands</th><th>seam</th><th>Î”E</th><th>PSNR</th><th>GLB</th></tr>
         <tr><td>Portfolio</td><td class="num">28</td><td class="num">8,991</td>
           <td class="num">7.79%</td><td class="num">0.01310</td><td class="num">33.1 dB</td>
           <td class="num">6.7 MB</td></tr>
@@ -2487,12 +2487,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The UV map behind the 334 charts.</strong>
           Every visible chart is a camera image; the 14 large conformal charts hold the occluded
-          remainder. The atlas is 4096² and 44% covered.
+          remainder. The atlas is 4096Â² and 44% covered.
         </figcaption>
       </figure>
 
       <div class="callout" style="margin-top:20px">
-        <strong>It dominates the portfolio on all three.</strong> ΔE 0.01037 versus 0.01310,
+        <strong>It dominates the portfolio on all three.</strong> Î”E 0.01037 versus 0.01310,
         seam 5.24% versus 7.79%, islands 1,668 versus 8,991. The cost is chart count: 334 against
         the portfolio's 28 and conformal's 14. Conformal still owns the low-seam corner.
       </div>
@@ -2517,7 +2517,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
         border-radius:16px;overflow:hidden">
-        <img class="zoom" src="__IMG_PARETO__" alt="ΔE versus seam length for the camera sweep"
+        <img class="zoom" src="__IMG_PARETO__" alt="Î”E versus seam length for the camera sweep"
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
@@ -2533,15 +2533,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Five atlases, 16 → 64 cameras.</strong>
+          <strong style="color:var(--text);font-weight:500">Five atlases, 16 â†’ 64 cameras.</strong>
           The chart count barely moves; the packing and the visible coverage do. The 64-camera
-          atlas is the densest and the darkest — more of the surface is covered by camera charts.
+          atlas is the densest and the darkest â€” more of the surface is covered by camera charts.
         </figcaption>
       </figure>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>cameras</th><th>charts</th><th>UV islands</th><th>seam</th><th>ΔE</th><th>PSNR</th></tr>
+        <tr><th>cameras</th><th>charts</th><th>UV islands</th><th>seam</th><th>Î”E</th><th>PSNR</th></tr>
         <tr><td>16</td><td class="num">308</td><td class="num">1,564</td><td class="num ok">4.84%</td><td class="num">0.01402</td><td class="num">31.6 dB</td></tr>
         <tr><td>24</td><td class="num">343</td><td class="num">1,710</td><td class="num">5.05%</td><td class="num">0.01411</td><td class="num">31.8 dB</td></tr>
         <tr><td>32</td><td class="num">328</td><td class="num">1,746</td><td class="num">5.20%</td><td class="num">0.01289</td><td class="num">33.0 dB</td></tr>
@@ -2570,7 +2570,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div class="sec-num">21 / EYE TEST</div>
         <div>
           <h2>Eight views,<br>two metrics.</h2>
-          <p class="sub">Centroid ΔE has disagreed with the eye before. This is the first multi-view
+          <p class="sub">Centroid Î”E has disagreed with the eye before. This is the first multi-view
             check: eight turntable views, SSIM and LPIPS against the source render.</p>
         </div>
       </div>
@@ -2605,14 +2605,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The same UV map, before and after the fill.</strong>
-          The fill smears chart colours into the black gutters; the dark smears are why ΔE rises to
+          The fill smears chart colours into the black gutters; the dark smears are why Î”E rises to
           0.01674 and LPIPS to 0.0162. The unfilled atlas is the better texture.
         </figcaption>
       </figure>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>ΔE ↓</th><th>PSNR ↑</th></tr>
+        <tr><th>method</th><th>SSIM â†‘</th><th>LPIPS â†“</th><th>Î”E â†“</th><th>PSNR â†‘</th></tr>
         <tr><td>Portfolio</td><td class="num">0.9729</td><td class="num">0.0303</td><td class="num">0.01310</td><td class="num">33.1 dB</td></tr>
         <tr><td>Conformal + repair</td><td class="num">0.9680</td><td class="num">0.0350</td><td class="num">0.01700</td><td class="num">31.0 dB</td></tr>
         <tr><td style="color:var(--gold2)">Hybrid 64</td><td class="num ok">0.9799</td><td class="num ok">0.0154</td><td class="num ok">0.01037</td><td class="num ok">35.6 dB</td></tr>
@@ -2621,10 +2621,10 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:20px">
-        <strong>The hybrid is the first asset that wins on every axis we measure.</strong> ΔE,
+        <strong>The hybrid is the first asset that wins on every axis we measure.</strong> Î”E,
         PSNR, SSIM, LPIPS, chart count and overlap all favour it over the portfolio; conformal keeps
         the seam and file-size corners. The gutter fill is rejected: a brightness threshold treats
-        the dark fur as background, lifting ΔE to 0.01674. The next version needs the chart coverage
+        the dark fur as background, lifting Î”E to 0.01674. The next version needs the chart coverage
         mask, not a black threshold.
       </div>
 
@@ -2652,7 +2652,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Field → branches → named parts → atlas.</strong>
+          <strong style="color:var(--text);font-weight:500">Field â†’ branches â†’ named parts â†’ atlas.</strong>
           The height profile shows the four legs merging into the body. The geodesic Voronoi gives
           tail, nose, four legs, two wings and torso; ABF alone overlapped the torso, the repair
           pass fixes it.
@@ -2667,13 +2667,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The Reeb UV map.</strong>
           Fifteen charts, eighteen islands, 1.11% seam. The large charts are the torso, wings and
-          legs — the anatomy is visible in the layout, not just in the labels.
+          legs â€” the anatomy is visible in the layout, not just in the labels.
         </figcaption>
       </figure>
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>charts</th><th>UV islands</th><th>seam</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><th>method</th><th>charts</th><th>UV islands</th><th>seam</th><th>Î”E</th><th>PSNR</th><th>GLB</th></tr>
         <tr><td>Conformal + repair</td><td class="num">14</td><td class="num">14</td>
           <td class="num">1.19%</td><td class="num ok">0.01700</td><td class="num">31.0 dB</td><td class="num">5.8 MB</td></tr>
         <tr><td>Reeb anatomy</td><td class="num">15</td><td class="num">18</td>
@@ -2683,8 +2683,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:20px">
         <strong>The cleanest organic atlas, with names.</strong> 1.11% seam and 18 islands, slightly
-        better than conformal on seam and slightly worse on ΔE. It is the first atlas whose charts
-        are anatomical parts rather than camera accidents — and the first one you can label.
+        better than conformal on seam and slightly worse on Î”E. It is the first atlas whose charts
+        are anatomical parts rather than camera accidents â€” and the first one you can label.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/reeb.py</span>; asset:
@@ -2700,14 +2700,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div>
           <h2>The holes,<br>measured.</h2>
           <p class="sub">The audit list, worked through. The biggest finding is the baseline:
-            xatlas beats the lab's colour on both assets — and the cabinet result is a near-tie
-            with 73× the charts.</p>
+            xatlas beats the lab's colour on both assets â€” and the cabinet result is a near-tie
+            with 73Ã— the charts.</p>
         </div>
       </div>
 
       <h3 style="margin:10px 0 6px;font-size:1.35rem;font-weight:500">1. The baseline we never ran</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">xatlas on the same 150k meshes,
-        same 4096² bake, same metrics. This is the comparison the lab was missing.</p>
+        same 4096Â² bake, same metrics. This is the comparison the lab was missing.</p>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
         border-radius:16px;overflow:hidden">
@@ -2723,7 +2723,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
-        <tr><th>asset</th><th>method</th><th>charts</th><th>seam</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><th>asset</th><th>method</th><th>charts</th><th>seam</th><th>Î”E</th><th>PSNR</th><th>GLB</th></tr>
         <tr><td>hippogriff</td><td style="color:var(--gold2)">xatlas</td><td class="num">2,382</td>
           <td class="num">10.30%</td><td class="num ok">0.00307</td><td class="num ok">48.38 dB</td>
           <td class="num">8.6 MB</td></tr>
@@ -2731,7 +2731,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td class="num">5.24%</td><td class="num">0.00963</td><td class="num">35.71 dB</td>
           <td class="num">8.7 MB</td></tr>
         <tr><td>cabinet</td><td style="color:var(--gold2)">xatlas</td><td class="num">1,986</td>
-          <td class="num">—</td><td class="num ok">0.00266</td><td class="num ok">46.17 dB</td>
+          <td class="num">â€”</td><td class="num ok">0.00266</td><td class="num ok">46.17 dB</td>
           <td class="num">8.4 MB</td></tr>
         <tr><td>cabinet</td><td>paintball v4</td><td class="num ok">27</td>
           <td class="num ok">0.39%</td><td class="num">0.00324</td><td class="num">45.91 dB</td>
@@ -2740,9 +2740,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout warn" style="margin-top:18px">
-        <strong>The standard baseline wins colour.</strong> xatlas is 3× better on the hippogriff
+        <strong>The standard baseline wins colour.</strong> xatlas is 3Ã— better on the hippogriff
         (0.00307 vs 0.00963) and slightly better on the cabinet (0.00266 vs 0.00324), with 0.0002%
-        overlap and zero flips. On the cabinet that is a 0.0006 ΔE gain for 1,986 charts instead of
+        overlap and zero flips. On the cabinet that is a 0.0006 Î”E gain for 1,986 charts instead of
         27. The lab's custom methods are not colour-competitive; their value is structure, seam
         budget and readability.
       </div>
@@ -2759,7 +2759,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">Centroid vs near-edge.</strong>
-          xatlas stays lowest at the edges too. Its edge/centroid ratio is the highest (3.4×)
+          xatlas stays lowest at the edges too. Its edge/centroid ratio is the highest (3.4Ã—)
           because the centroid is so low; conformal and Reeb have smaller ratios but higher
           absolute error.
         </figcaption>
@@ -2767,7 +2767,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll" style="margin-top:20px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>centroid ΔE</th><th>near-edge ΔE</th><th>edge p95</th></tr>
+        <tr><th>method</th><th>centroid Î”E</th><th>near-edge Î”E</th><th>edge p95</th></tr>
         <tr><td style="color:var(--gold2)">xatlas</td><td class="num ok">0.00307</td>
           <td class="num ok">0.01044</td><td class="num ok">0.03726</td></tr>
         <tr><td>hybrid + MaxRects</td><td class="num">0.00963</td><td class="num">0.01561</td>
@@ -2783,7 +2783,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">3. The camera curve</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">8 to 128 cameras, 150k / 4K.
-        ΔE bottoms out near 96, then rises at 128; the chart count is flat. 64 is the practical
+        Î”E bottoms out near 96, then rises at 128; the chart count is flat. 64 is the practical
         knee, 96 is a marginal gain.</p>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
@@ -2793,7 +2793,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">More cameras do not buy structure.</strong>
-          8 cameras: 314 charts / ΔE 0.01394. 64: 334 / 0.01037. 96: 316 / 0.01019. 128: 359 /
+          8 cameras: 314 charts / Î”E 0.01394. 64: 334 / 0.01037. 96: 316 / 0.01019. 128: 359 /
           0.01122. The visible coverage saturates; extra cameras only add fragments.
         </figcaption>
       </figure>
@@ -2801,11 +2801,11 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">4. Reeb backfill</h3>
       <p class="sub" style="max-width:72ch;margin-bottom:20px">The 5.24% seam lives in the
         conformal backfill. Replacing it with the Reeb anatomy charts moves the seam but loses
-        colour — a trade, not a win.</p>
+        colour â€” a trade, not a win.</p>
 
       <div class="table-scroll">
       <table class="data baseline-table wide">
-        <tr><th>backfill</th><th>charts</th><th>UV islands</th><th>seam</th><th>ΔE</th><th>PSNR</th></tr>
+        <tr><th>backfill</th><th>charts</th><th>UV islands</th><th>seam</th><th>Î”E</th><th>PSNR</th></tr>
         <tr><td>conformal + repair</td><td class="num">335</td><td class="num">1,675</td>
           <td class="num">5.24%</td><td class="num ok">0.01037</td><td class="num ok">35.56 dB</td></tr>
         <tr><td>Reeb anatomy</td><td class="num">335</td><td class="num">1,675</td>
@@ -2814,12 +2814,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:18px">
-        <strong>0.27 points of seam for 0.0025 ΔE.</strong> The Reeb backfill is a valid trade for
+        <strong>0.27 points of seam for 0.0025 Î”E.</strong> The Reeb backfill is a valid trade for
         a cleaner atlas, not a free improvement. The conformal backfill remains the colour choice.
       </div>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">5. Deformation</h3>
-      <p class="sub" style="max-width:72ch;margin-bottom:20px">A 45° twist, not a rig. This is a
+      <p class="sub" style="max-width:72ch;margin-bottom:20px">A 45Â° twist, not a rig. This is a
         smoke test for seam tearing, not an animation result.</p>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
@@ -2828,7 +2828,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">Rest and 45° twist.</strong>
+          <strong style="color:var(--text);font-weight:500">Rest and 45Â° twist.</strong>
           No visible tearing at this angle for either asset. The 334-chart hybrid survives a
           simple deform; a skinned character with blendshapes is still untested.
         </figcaption>
@@ -2842,7 +2842,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>atlas</th><th>size</th><th>PSNR</th><th>SSIM</th><th>note</th></tr>
         <tr><td>PNG</td><td class="num">5.15 MB</td><td class="num">99.0</td><td class="num">1.0000</td><td>reference</td></tr>
-        <tr><td style="color:var(--gold2)">JPEG q90</td><td class="num ok">1.35 MB</td><td class="num">45.93</td><td class="num">0.9839</td><td>GLB 8.7 → 4.9 MB</td></tr>
+        <tr><td style="color:var(--gold2)">JPEG q90</td><td class="num ok">1.35 MB</td><td class="num">45.93</td><td class="num">0.9839</td><td>GLB 8.7 â†’ 4.9 MB</td></tr>
         <tr><td>JPEG q80</td><td class="num">0.91 MB</td><td class="num">43.96</td><td class="num">0.9778</td><td>smaller, softer</td></tr>
         <tr><td>WebP q90</td><td class="num">0.65 MB</td><td class="num">45.89</td><td class="num">0.9825</td><td>needs EXT_texture_webp</td></tr>
       </table>
@@ -2850,7 +2850,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:18px">
         <strong>JPEG is the production win.</strong> The 8.7 MB PNG colour asset becomes 4.9 MB
-        with SSIM 0.9798 → 0.9795 and LPIPS 0.0151 → 0.0152. ΔE rises 0.00963 → 0.01202, another
+        with SSIM 0.9798 â†’ 0.9795 and LPIPS 0.0151 â†’ 0.0152. Î”E rises 0.00963 â†’ 0.01202, another
         case where the aggregate colour metric moves more than the eye. All eight `dist/` GLBs pass
         the Khronos validator with 0 errors / 0 warnings.
       </div>
@@ -2860,7 +2860,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         `Makefile`, and `tests/smoke.py`; the validator report is `out/case006/validation.json`.</p>
 
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">7. Human study</h3>
-      <p class="sub" style="max-width:72ch;margin-bottom:20px">A blinded A–D protocol, ready to
+      <p class="sub" style="max-width:72ch;margin-bottom:20px">A blinded Aâ€“D protocol, ready to
         run. No human ratings are claimed.</p>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
@@ -2888,7 +2888,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <strong>The leaderboard changed.</strong> xatlas is the max-colour winner on both assets;
         the hybrid + MaxRects is the balanced colour asset; cabinet paintball remains the
         production compromise (27 charts, 0.39% seam); conformal is the cleanest; Reeb is the most
-        readable; JPEG is the compact download. The project's claim is no longer "best unwrapper" —
+        readable; JPEG is the compact download. The project's claim is no longer "best unwrapper" â€”
         it is "the measured colour / structure / readability trade-off, plus the baselines."
       </div>
 
@@ -2921,27 +2921,27 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The shape decides everything.</strong>
-          Sphere and closed box: under 3% overlap, ΔE ≈ 0.001. Hippogriff and cabinet from one
-          centre: 96–97% overlap. Multi-centre helps, but only to 20%.
+          Sphere and closed box: under 3% overlap, Î”E â‰ˆ 0.001. Hippogriff and cabinet from one
+          centre: 96â€“97% overlap. Multi-centre helps, but only to 20%.
         </figcaption>
       </figure>
 
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
-        <tr><th>variation</th><th>charts</th><th>UV overlap</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
-        <tr><td style="color:var(--gold2)">sphere · single</td><td class="num">1</td>
+        <tr><th>variation</th><th>charts</th><th>UV overlap</th><th>Î”E</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><td style="color:var(--gold2)">sphere Â· single</td><td class="num">1</td>
           <td class="num ok">0.16%</td><td class="num ok">0.00115</td><td class="num ok">46.35 dB</td>
           <td class="num">1.5 MB</td></tr>
-        <tr><td style="color:var(--gold2)">closed box · single</td><td class="num">1</td>
+        <tr><td style="color:var(--gold2)">closed box Â· single</td><td class="num">1</td>
           <td class="num">3.04%</td><td class="num ok">0.000925</td><td class="num ok">55.15 dB</td>
           <td class="num">0.2 MB</td></tr>
-        <tr><td>hippogriff · single</td><td class="num">1</td><td class="num bad">96.57%</td>
+        <tr><td>hippogriff Â· single</td><td class="num">1</td><td class="num bad">96.57%</td>
           <td class="num bad">0.07150</td><td class="num">24.11 dB</td><td class="num">6.1 MB</td></tr>
-        <tr><td>cabinet · single</td><td class="num">1</td><td class="num bad">97.48%</td>
+        <tr><td>cabinet Â· single</td><td class="num">1</td><td class="num bad">97.48%</td>
           <td class="num bad">0.19477</td><td class="num">13.66 dB</td><td class="num">7.4 MB</td></tr>
-        <tr><td>hippogriff · multi 8</td><td class="num">16</td><td class="num">20.51%</td>
+        <tr><td>hippogriff Â· multi 8</td><td class="num">16</td><td class="num">20.51%</td>
           <td class="num">0.03752</td><td class="num">27.19 dB</td><td class="num">7.8 MB</td></tr>
-        <tr><td>hippogriff · parts 8</td><td class="num ok">9</td><td class="num bad">41.86%</td>
+        <tr><td>hippogriff Â· parts 8</td><td class="num ok">9</td><td class="num bad">41.86%</td>
           <td class="num">0.05496</td><td class="num">25.53 dB</td><td class="num">5.6 MB</td></tr>
       </table>
       </div>
@@ -2955,7 +2955,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div class="metric"><div class="v">100%</div><div class="k">sphere / closed box first-hit</div></div>
         <div class="metric"><div class="v">25.7%</div><div class="k">hippogriff first-hit</div></div>
         <div class="metric"><div class="v">30.7%</div><div class="k">cabinet first-hit</div></div>
-        <div class="metric"><div class="v">1.3–28%</div><div class="k">Reeb parts first-hit</div></div>
+        <div class="metric"><div class="v">1.3â€“28%</div><div class="k">Reeb parts first-hit</div></div>
       </div>
 
       <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
@@ -2984,27 +2984,27 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="decisions" style="margin-top:28px">
         <div class="decision">
-          <span class="badge gold">01 · Star-shaped</span>
+          <span class="badge gold">01 Â· Star-shaped</span>
           <h4>One chart is real</h4>
           <p>A sphere or closed box gets 1 chart, 1 wrap seam, 2 poles and under 3% overlap.
-            ΔE ≈ 0.001. This is the cleanest possible structural result — better than xatlas's
+            Î”E â‰ˆ 0.001. This is the cleanest possible structural result â€” better than xatlas's
             2,382 charts, if the shape allows it.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">02 · Limbed</span>
+          <span class="badge gold">02 Â· Limbed</span>
           <h4>One centre folds</h4>
           <p>The hippogriff is first-hit from only 25.7% of the centroid. A single panorama
             overwrites the other 74%; 96.6% UV overlap. The cabinet is 30.7% / 97.5% because of
             the open door and interior.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">03 · Poles</span>
+          <span class="badge gold">03 Â· Poles</span>
           <h4>Equirectangular has two singularities</h4>
           <p>The top and bottom of the panorama collapse to points; the box's top face shows the
             artifact. A cube map (6 gnomonic faces) removes the poles at the cost of six charts.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">04 · Fix</span>
+          <span class="badge gold">04 Â· Fix</span>
           <h4>Convex parts or many centres</h4>
           <p>The multi-centre prototype reaches 16 charts but 20.5% overlap; the part-level version
             is 9 charts / 41.9%. A true convex decomposition plus per-part panorama, or many more
@@ -3014,7 +3014,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:20px">
         <strong>Verdict: a structural specialist, not a replacement.</strong> The inside-out
-        panorama is the best possible unwrap for a star-shaped prop — one chart, one island, no
+        panorama is the best possible unwrap for a star-shaped prop â€” one chart, one island, no
         visibility selection. It is not a colour win on the hippogriff or cabinet, and the
         multi-centre version is not yet competitive with xatlas or the hybrid. The next honest test
         is a convex-decomposition + panorama run, not more single-centre variants.
@@ -3035,7 +3035,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div>
           <h2>Every hit,<br>not just the first.</h2>
           <p class="sub">The inside-out panorama kept only the nearest surface. The layered depth
-            panorama keeps every crossing along each ray. Each depth rank is a radial graph — so
+            panorama keeps every crossing along each ray. Each depth rank is a radial graph â€” so
             each layer is injective even when the whole surface is not star-shaped.</p>
         </div>
       </div>
@@ -3049,7 +3049,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <strong style="color:var(--text);font-weight:500">One ray, several crossings.</strong>
           Each face gets a ray to its centroid; the number of crossings in front is its depth rank.
           The map shows the six ranks after smoothing and connected cleanup. They are not concentric
-          shells — they interleave at thin parts, which is exactly where the residual seams live.
+          shells â€” they interleave at thin parts, which is exactly where the residual seams live.
         </figcaption>
       </figure>
 
@@ -3067,24 +3067,24 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
-        <tr><th>variation</th><th>charts</th><th>islands</th><th>seam</th><th>overlap</th><th>ΔE</th><th>PSNR</th><th>GLB</th></tr>
-        <tr><td style="color:var(--gold2)">sphere · eq</td><td class="num">1</td><td class="num">—</td>
-          <td class="num">—</td><td class="num ok">0.16%</td><td class="num ok">0.00115</td>
+        <tr><th>variation</th><th>charts</th><th>islands</th><th>seam</th><th>overlap</th><th>Î”E</th><th>PSNR</th><th>GLB</th></tr>
+        <tr><td style="color:var(--gold2)">sphere Â· eq</td><td class="num">1</td><td class="num">â€”</td>
+          <td class="num">â€”</td><td class="num ok">0.16%</td><td class="num ok">0.00115</td>
           <td class="num ok">46.35 dB</td><td class="num">1.5 MB</td></tr>
-        <tr><td style="color:var(--gold2)">box · cube</td><td class="num">6</td><td class="num">—</td>
-          <td class="num">—</td><td class="num ok">0.00%</td><td class="num ok">0.000925</td>
+        <tr><td style="color:var(--gold2)">box Â· cube</td><td class="num">6</td><td class="num">â€”</td>
+          <td class="num">â€”</td><td class="num ok">0.00%</td><td class="num ok">0.000925</td>
           <td class="num ok">55.15 dB</td><td class="num ok">0.1 MB</td></tr>
-        <tr><td>hippogriff · LDP eq</td><td class="num ok">6</td><td class="num ok">187</td>
+        <tr><td>hippogriff Â· LDP eq</td><td class="num ok">6</td><td class="num ok">187</td>
           <td class="num">3.91%</td><td class="num">3.14%</td><td class="num ok">0.01620</td>
           <td class="num">31.46 dB</td><td class="num">6.0 MB</td></tr>
-        <tr><td>hippogriff · LDP cube</td><td class="num">36</td><td class="num">2,104</td>
+        <tr><td>hippogriff Â· LDP cube</td><td class="num">36</td><td class="num">2,104</td>
           <td class="num">8.61%</td><td class="num">2.99%</td><td class="num">0.01608</td>
           <td class="num">32.43 dB</td><td class="num">6.7 MB</td></tr>
-        <tr><td>cabinet · LDP eq</td><td class="num ok">6</td><td class="num ok">71</td>
+        <tr><td>cabinet Â· LDP eq</td><td class="num ok">6</td><td class="num ok">71</td>
           <td class="num ok">1.69%</td><td class="num ok">1.51%</td><td class="num">0.01341</td>
           <td class="num">28.31 dB</td><td class="num">5.8 MB</td></tr>
-        <tr><td>hippogriff · single</td><td class="num">1</td><td class="num">27</td>
-          <td class="num">—</td><td class="num bad">96.57%</td><td class="num bad">0.07150</td>
+        <tr><td>hippogriff Â· single</td><td class="num">1</td><td class="num">27</td>
+          <td class="num">â€”</td><td class="num bad">96.57%</td><td class="num bad">0.07150</td>
           <td class="num">24.11 dB</td><td class="num">6.1 MB</td></tr>
       </table>
       </div>
@@ -3095,7 +3095,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll">
       <table class="data baseline-table wide">
-        <tr><th>stage</th><th>UV islands</th><th>seam</th><th>ΔE</th></tr>
+        <tr><th>stage</th><th>UV islands</th><th>seam</th><th>Î”E</th></tr>
         <tr><td>raw depth ranks</td><td class="num bad">7,206</td><td class="num bad">13.77%</td><td class="num">0.01737</td></tr>
         <tr><td>+ 3 smoothing passes</td><td class="num">1,900</td><td class="num">7.83%</td><td class="num">0.01673</td></tr>
         <tr><td style="color:var(--gold2)">+ connected cleanup</td><td class="num ok">187</td><td class="num ok">3.91%</td><td class="num ok">0.01620</td></tr>
@@ -3128,28 +3128,28 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="decisions" style="margin-top:28px">
         <div class="decision">
-          <span class="badge gold">01 · Depth</span>
+          <span class="badge gold">01 Â· Depth</span>
           <h4>Every crossing becomes a layer</h4>
           <p>A single panorama loses 74% of the hippogriff. LDP keeps the first, second and third
             hits; each rank is a radial graph, so each chart is injective by construction.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">02 · Cleanup</span>
-          <h4>7,206 → 187 islands</h4>
+          <span class="badge gold">02 Â· Cleanup</span>
+          <h4>7,206 â†’ 187 islands</h4>
           <p>The raw ranks are noisy at thin parts. Three smoothing passes plus connected
-            component absorption cut the dust by 97%; seam 13.77 → 3.91%, ΔE 0.01737 → 0.01620.</p>
+            component absorption cut the dust by 97%; seam 13.77 â†’ 3.91%, Î”E 0.01737 â†’ 0.01620.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">03 · Cube</span>
+          <span class="badge gold">03 Â· Cube</span>
           <h4>The box is perfect</h4>
-          <p>Six cube faces, 0% overlap, ΔE 0.000925, 0.1 MB. The cube map removes the poles.
-            On the hippogriff the cube variant is 36 charts and 8.61% seam — the equirectangular
+          <p>Six cube faces, 0% overlap, Î”E 0.000925, 0.1 MB. The cube map removes the poles.
+            On the hippogriff the cube variant is 36 charts and 8.61% seam â€” the equirectangular
             six-rank version is better.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">04 · Verdict</span>
+          <span class="badge gold">04 Â· Verdict</span>
           <h4>A six-chart organic alternative</h4>
-          <p>LDP beats conformal on ΔE (0.01620 vs 0.0170) and chart count (6 vs 14), but loses
+          <p>LDP beats conformal on Î”E (0.01620 vs 0.0170) and chart count (6 vs 14), but loses
             on seam (3.91% vs 1.19%). xatlas still wins colour. The cracks live at the interleaved
             rank boundaries, not in the projection.</p>
         </div>
@@ -3157,8 +3157,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:20px">
         <strong>What it changes.</strong> This is the first inside-out method that is competitive
-        on an organic asset: six charts, 187 islands, ΔE 0.01620, 3.91% seam. It is not the colour
-        winner — xatlas is 0.00307 with 2,382 charts; conformal is 0.0170 with 14 charts and 1.19%
+        on an organic asset: six charts, 187 islands, Î”E 0.01620, 3.91% seam. It is not the colour
+        winner â€” xatlas is 0.00307 with 2,382 charts; conformal is 0.0170 with 14 charts and 1.19%
         seam. LDP sits between them: fewer charts than conformal, better colour, more seam. On the
         cabinet, LDP is 6 charts / 1.69% seam / 0.01341; paintball remains the colour winner at
         0.00324 / 0.39% with 27 charts.
@@ -3185,8 +3185,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <div>
           <h2>The atlas<br>is not the detail.</h2>
           <p class="sub">At 10k and 150k the colour is already in the retopo's vertices. The atlas
-            re-encodes it and adds bake error. Raw, the 8-bit vertex is 3–6× smaller; the 16-bit
-            barycentric control is the quality ceiling. Compressed, the atlas wins bytes again — but
+            re-encodes it and adds bake error. Raw, the 8-bit vertex is 3â€“6Ã— smaller; the 16-bit
+            barycentric control is the quality ceiling. Compressed, the atlas wins bytes again â€” but
             it still adds no detail.</p>
         </div>
       </div>
@@ -3207,22 +3207,22 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>asset</th><th>atlas</th><th>vertex</th><th>ratio</th><th>atlas SSIM / LPIPS</th><th>vertex SSIM / LPIPS</th></tr>
         <tr><td>hippogriff 150k</td><td class="num">8.71 MB</td><td class="num ok">3.00 MB</td>
-          <td class="num">2.9×</td><td class="num">0.9798 / 0.0151</td>
+          <td class="num">2.9Ã—</td><td class="num">0.9798 / 0.0151</td>
           <td class="num ok">0.9806 / 0.0135</td></tr>
         <tr><td>hippogriff 150k, 16-bit bary</td><td class="num">8.71 MB</td><td class="num ok">3.30 MB</td>
-          <td class="num">2.6×</td><td class="num">0.9798 / 0.0151</td>
+          <td class="num">2.6Ã—</td><td class="num">0.9798 / 0.0151</td>
           <td class="num ok">0.9919 / 0.0116</td></tr>
         <tr><td>hippogriff 10k</td><td class="num">1.25 MB</td><td class="num ok">0.20 MB</td>
-          <td class="num">6.3×</td><td class="num">0.9482 / 0.0559</td>
+          <td class="num">6.3Ã—</td><td class="num">0.9482 / 0.0559</td>
           <td class="num">0.9480 / 0.0590</td></tr>
         <tr><td>hippogriff 10k, 16-bit bary</td><td class="num">1.25 MB</td><td class="num ok">0.22 MB</td>
-          <td class="num">5.7×</td><td class="num">0.9482 / 0.0559</td>
+          <td class="num">5.7Ã—</td><td class="num">0.9482 / 0.0559</td>
           <td class="num ok">0.9539 / 0.0565</td></tr>
         <tr><td>cabinet 150k</td><td class="num">7.47 MB</td><td class="num ok">3.00 MB</td>
-          <td class="num">2.5×</td><td class="num">0.9879 / 0.0150</td>
+          <td class="num">2.5Ã—</td><td class="num">0.9879 / 0.0150</td>
           <td class="num ok">0.9875 / 0.0132</td></tr>
         <tr><td>cabinet 150k, wedge</td><td class="num">7.47 MB</td><td class="num bad">9.00 MB</td>
-          <td class="num bad">0.83×</td><td class="num">0.9879 / 0.0150</td>
+          <td class="num bad">0.83Ã—</td><td class="num">0.9879 / 0.0150</td>
           <td class="num bad">0.9835 / 0.0193</td></tr>
       </table>
       </div>
@@ -3232,7 +3232,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         The first vertex control used nearest-vertex colour and 8-bit <em>linear</em> COLOR_0. Both
         choices cost quality: surface-barycentric transfer removes the 0.014 transfer error, and
         16-bit encoding removes a 0.019 quantization error that PSNR barely sees. The corrected
-        control is 16-bit barycentric — 0.0091 direct ΔE at 150k, the best of any representation.
+        control is 16-bit barycentric â€” 0.0091 direct Î”E at 150k, the best of any representation.
       </p>
 
       <figure style="margin:0 0 16px;background:var(--panel);border:1px solid var(--line);
@@ -3249,7 +3249,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll">
       <table class="data baseline-table wide">
-        <tr><th>vertex control</th><th>MB</th><th>direct ΔE</th><th>PSNR</th><th>SSIM / LPIPS</th></tr>
+        <tr><th>vertex control</th><th>MB</th><th>direct Î”E</th><th>PSNR</th><th>SSIM / LPIPS</th></tr>
         <tr><td>150k, 8-bit, nearest vertex</td><td class="num">3.00</td>
           <td class="num">0.0328</td><td class="num">36.67</td><td class="num">0.9806 / 0.0135</td></tr>
         <tr><td>150k, 16-bit, nearest vertex</td><td class="num">3.30</td>
@@ -3266,9 +3266,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:14px">
-        <strong>Decimator check.</strong> Open3D QEM from the source at 10k improves direct ΔE
-        0.0261 → 0.0218 and PSNR 32.0 → 33.2, but worsens SSIM 0.9539 → 0.9271 and LPIPS
-        0.0565 → 0.0757; Chamfer is 0.00712 vs 0.00699. The voxel retopo stays the better perceptual
+        <strong>Decimator check.</strong> Open3D QEM from the source at 10k improves direct Î”E
+        0.0261 â†’ 0.0218 and PSNR 32.0 â†’ 33.2, but worsens SSIM 0.9539 â†’ 0.9271 and LPIPS
+        0.0565 â†’ 0.0757; Chamfer is 0.00712 vs 0.00699. The voxel retopo stays the better perceptual
         base. The decimator is a trade-off, not a free win.
       </div>
 
@@ -3278,7 +3278,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
              style="display:block;width:100%">
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
-          <strong style="color:var(--text);font-weight:500">The rate–quality front.</strong>
+          <strong style="color:var(--text);font-weight:500">The rateâ€“quality front.</strong>
           Squares are atlases, triangles packed atlases, circles 8-bit vertex colour, purple diamonds
           16-bit barycentric vertex colour. The packed atlas sits far left; the barycentric vertex
           is the quality ceiling at 3.3 MB.
@@ -3298,21 +3298,21 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </figure>
 
       <div class="callout warn" style="margin-top:20px">
-        <strong>Uncompressed, the atlas is a byte loss. Compressed, it is the byte winner — but never
+        <strong>Uncompressed, the atlas is a byte loss. Compressed, it is the byte winner â€” but never
         a detail win.</strong>
         The atlas buys painting/mips/per-face detail and a path to PBR; it does not add colour detail
         beyond the retopo's vertex colours. Raw, the 8.7 MB atlas loses to the 3.0 MB vertex GLB.
         With WebP90 + Draco at 2K it wins: 0.64 MB at the same SSIM/LPIPS. At 5.75M the regime is
-        different again: the UVs are 23 MB and the source colour is 8.6 MB, so the “97 KB atlas” is
-        not the asset either — the UV map is two-thirds of the colour it replaces.
+        different again: the UVs are 23 MB and the source colour is 8.6 MB, so the â€œ97 KB atlasâ€ is
+        not the asset either â€” the UV map is two-thirds of the colour it replaces.
       </div>
 
       <h3 style="margin:36px 0 6px;font-size:1.35rem;font-weight:500">The reference chain</h3>
       <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 16px">
-        The lab's ΔE is retopo-relative: baked atlas sampled at face centroids vs the retopo's own
+        The lab's Î”E is retopo-relative: baked atlas sampled at face centroids vs the retopo's own
         vertex colours. That is the right bake metric, but it is not source-relative. Measuring the
         exact closest point on the dense source surface and interpolating its colour gives the
-        missing term — and the missing term is the largest one.
+        missing term â€” and the missing term is the largest one.
       </p>
 
       <figure style="margin:0 0 20px;background:var(--panel);border:1px solid var(--line);
@@ -3322,8 +3322,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">The retopo, not the unwrap, sets the floor.</strong>
-          Transfer is source surface → retopo vertex colour; bake is retopo → atlas; direct is
-          source → atlas. The 150k transfer is 0.0140, above the best bake (0.0031). xatlas is
+          Transfer is source surface â†’ retopo vertex colour; bake is retopo â†’ atlas; direct is
+          source â†’ atlas. The 150k transfer is 0.0140, above the best bake (0.0031). xatlas is
           nearly all transfer error; the hybrid adds 0.0096 of bake.
         </figcaption>
       </figure>
@@ -3344,19 +3344,19 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:18px">
         <strong>What this changes.</strong> The atlas bake is small; the retopo colour transfer is
-        not. At 150k the transfer alone (0.0140) exceeds the hybrid's bake (0.0096), and xatlas —
-        the best atlas — is almost entirely transfer error. The first vertex control did not fix
-        that: 8-bit linear COLOR_0 added 0.019 of quantization, so its direct ΔE is 0.0328, worse
+        not. At 150k the transfer alone (0.0140) exceeds the hybrid's bake (0.0096), and xatlas â€”
+        the best atlas â€” is almost entirely transfer error. The first vertex control did not fix
+        that: 8-bit linear COLOR_0 added 0.019 of quantization, so its direct Î”E is 0.0328, worse
         than the atlas's 0.0194. The corrected control uses surface-barycentric transfer and 16-bit
         colour: 0.0091 direct at 3.3 MB, the best of any representation. The atlas is not adding
         detail beyond the colours it was baked from; it is adding bake error. The vertex control was
-        adding quantization error — both are fixable, and the 16-bit barycentric version is the
+        adding quantization error â€” both are fixable, and the 16-bit barycentric version is the
         quality ceiling.
       </div>
 
       <div class="callout" style="margin-top:14px">
         <strong>Rebake check.</strong> Re-baking the hybrid through the same UV layout with
-        barycentric colours improves direct ΔE 0.0226 → 0.0186 and SSIM 0.9798 → 0.9871, but LPIPS
+        barycentric colours improves direct Î”E 0.0226 â†’ 0.0186 and SSIM 0.9798 â†’ 0.9871, but LPIPS
         stays 0.0160 and the bake still adds ~0.0096. The atlas cannot reach the 16-bit vertex
         control's 0.0091 because the bake is a second lossy step. Even a 2K WebP + Draco rebake
         (0.65 MB) lands at 0.9873 / 0.0161, not at 0.9919 / 0.0116. That is the cleanest statement
@@ -3364,7 +3364,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:14px">
-        <strong>What the tables mean.</strong> The ΔE numbers elsewhere on this page are
+        <strong>What the tables mean.</strong> The Î”E numbers elsewhere on this page are
         retopo-relative bake error. The source-relative numbers here are the honest ones: transfer +
         bake + interaction. The SSIM/LPIPS numbers are source-relative renders. The vertex control
         removes the bake but not the transfer; no representation can beat the retopo it is built on.
@@ -3374,7 +3374,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch;margin:0 0 16px">
         The vertex-colour comparison was run on raw GLBs. With standard texture and geometry
         compression the atlas wins on bytes again. WebP90 (a standard glTF texture format) plus Draco
-        (standard mesh compression) at 2K is visually tied to the 4K PNG atlas and 13.6× smaller.
+        (standard mesh compression) at 2K is visually tied to the 4K PNG atlas and 13.6Ã— smaller.
       </p>
 
       <figure style="margin:0 0 20px;background:var(--panel);border:1px solid var(--line);
@@ -3393,7 +3393,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>variant</th><th>MB</th><th>SSIM</th><th>LPIPS</th><th>vs uncompressed</th><th>note</th></tr>
         <tr><td>hippo 150k, 4K PNG</td><td class="num">8.71</td><td class="num">0.9798</td>
-          <td class="num">0.0151</td><td class="num">—</td><td>original</td></tr>
+          <td class="num">0.0151</td><td class="num">â€”</td><td>original</td></tr>
         <tr><td>150k, 4K WebP90</td><td class="num">4.21</td><td class="num">0.9795</td>
           <td class="num">0.0152</td><td class="num">0.9994</td><td>texture only</td></tr>
         <tr><td>150k, 4K PNG + Draco</td><td class="num">5.52</td><td class="num">0.9797</td>
@@ -3408,12 +3408,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>150k, 512 WebP90 + Draco</td><td class="num">0.42</td><td class="num">0.9769</td>
           <td class="num">0.0201</td><td class="num">0.9940</td><td>visible softness</td></tr>
         <tr><td>hippo 10k, 2K PNG</td><td class="num">1.25</td><td class="num">0.9482</td>
-          <td class="num">0.0559</td><td class="num">—</td><td>original</td></tr>
+          <td class="num">0.0559</td><td class="num">â€”</td><td>original</td></tr>
         <tr><td class="ok">10k, 1K WebP90 + Draco</td><td class="num ok">0.10</td>
           <td class="num ok">0.9474</td><td class="num ok">0.0553</td><td class="num">0.9978</td>
           <td>packed point</td></tr>
         <tr><td>cabinet, 4K PNG</td><td class="num">7.47</td><td class="num">0.9879</td>
-          <td class="num">0.0150</td><td class="num">—</td><td>original</td></tr>
+          <td class="num">0.0150</td><td class="num">â€”</td><td>original</td></tr>
         <tr><td class="ok">cabinet, 2K WebP90 + Draco</td><td class="num ok">0.59</td>
           <td class="num ok">0.9868</td><td class="num ok">0.0161</td><td class="num">0.9979</td>
           <td>packed point</td></tr>
@@ -3432,7 +3432,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="callout" style="margin-top:14px">
         <strong>Caveats.</strong> Draco needs a decoder and WebP needs <span class="mono">EXT_texture_webp</span>;
         both are standard glTF extensions and Blender imports them, but they are not free in every
-        engine. WebP is CPU-decoded, not GPU-compressed, so GPU memory is 4–8× the file size; KTX2/BC7
+        engine. WebP is CPU-decoded, not GPU-compressed, so GPU memory is 4â€“8Ã— the file size; KTX2/BC7
         would fix that and was not tested (no <span class="mono">toktx</span>). Mip-aware bake and
         chart-mask dilation are still open; the 512 point shows the softness floor.
       </div>
@@ -3446,13 +3446,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Budget-matched bytes Pareto</td><td style="color:var(--gold2)">done</td>
           <td>raw 150k vertex wins; compressed atlas wins (0.64 vs 3.0 MB) at tied quality</td></tr>
         <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
-          <td>source→retopo 0.0140 (150k) / 0.0276 (10k); best bake 0.0031; direct 0.0148–0.0318</td></tr>
+          <td>sourceâ†’retopo 0.0140 (150k) / 0.0276 (10k); best bake 0.0031; direct 0.0148â€“0.0318</td></tr>
         <tr><td>SOTA seam baselines</td><td style="color:var(--muted)">open</td>
           <td>OptCuts/Autocuts/Seamster/UVAtlas/PartUV not run; xatlas is a packer, not seam SOTA</td></tr>
         <tr><td>Decimator + colour-transfer ablation</td><td style="color:var(--gold2)">done</td>
-          <td>bary transfer 0.0140→0; QEM improves ΔE but worsens SSIM/LPIPS; voxel retopo stays</td></tr>
+          <td>bary transfer 0.0140â†’0; QEM improves Î”E but worsens SSIM/LPIPS; voxel retopo stays</td></tr>
         <tr><td>Isochroma ablations</td><td style="color:var(--muted)">open</td>
-          <td>Body map fixed 192²; 2K run is 0.0091 vs 512² 0.0051; sweep not done</td></tr>
+          <td>Body map fixed 192Â²; 2K run is 0.0091 vs 512Â² 0.0051; sweep not done</td></tr>
         <tr><td>Method 02 50k/1K point</td><td style="color:var(--muted)">not measured</td>
           <td>Joint geometry/UV/texture search is still a design document</td></tr>
         <tr><td>Standard compression</td><td style="color:var(--gold2)">done</td>
@@ -3463,7 +3463,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>PBR / normals / de-lighting</td><td style="color:var(--muted)">open</td>
           <td>Diffuse is radiance, not albedo; no NORMAL/TANGENT in the GLBs</td></tr>
         <tr><td>Animation / human / engine</td><td style="color:var(--muted)">open</td>
-          <td>45° twist only; human protocol unrun; no Three.js/Unity/Unreal test</td></tr>
+          <td>45Â° twist only; human protocol unrun; no Three.js/Unity/Unreal test</td></tr>
         <tr><td>Held-out assets / error bars / timing</td><td style="color:var(--muted)">open</td>
           <td>Two assets, one seed, one decimator; no per-method timing table</td></tr>
         <tr><td>Data-driven build / run manifest</td><td style="color:var(--muted)">partial</td>
@@ -3498,7 +3498,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         The test asset is the open treasure chest splat: 240,399 high-opacity Gaussians. We collapse
         them to 12 mm surface voxels (32,676 representatives) and keep only voxels that touch
         outside-connected air, so Gaussians buried inside the wood are not counted as missing
-        surface. The baseline is the 15-view turntable below — the same kind of multi-view set that
+        surface. The baseline is the 15-view turntable below â€” the same kind of multi-view set that
         produced the holes in the generated chest.
       </p>
 
@@ -3572,16 +3572,16 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="table-scroll" style="margin-top:22px">
       <table class="data baseline-table wide">
         <tr><th>views</th><th>coverage of potentially visible surface</th><th>what changed</th></tr>
-        <tr><td>15</td><td class="num">57.7%</td><td>5 × 3 turntable baseline</td></tr>
+        <tr><td>15</td><td class="num">57.7%</td><td>5 Ã— 3 turntable baseline</td></tr>
         <tr><td>45</td><td class="num">83.0%</td><td>+30 greedy views; 90.4% of reachable</td></tr>
         <tr><td>68</td><td class="num ok">87.3%</td><td>+53 greedy views; 95.1% of reachable; target met</td></tr>
-        <tr><td class="ok">17 · ComfyUI node</td><td class="num ok">97.2%</td>
+        <tr><td class="ok">17 Â· ComfyUI node</td><td class="num ok">97.2%</td>
           <td>surface-normal + free-space cameras; 100% of visible voxels</td></tr>
-        <tr><td class="ok">6 · greedy · dist 1.0</td><td class="num ok">96.1%</td>
+        <tr><td class="ok">6 Â· greedy Â· dist 1.0</td><td class="num ok">96.1%</td>
           <td>no baseline; next-best-view</td></tr>
-        <tr><td class="ok">6 · smart ×10 · dist 1.0</td><td class="num ok">96.5%</td>
-          <td>best randomized group; range 94.5–96.5%</td></tr>
-        <tr><td>6 · uniform random · dist 0.7</td><td class="num bad">73–78%</td>
+        <tr><td class="ok">6 Â· smart Ã—10 Â· dist 1.0</td><td class="num ok">96.5%</td>
+          <td>best randomized group; range 94.5â€“96.5%</td></tr>
+        <tr><td>6 Â· uniform random Â· dist 0.7</td><td class="num bad">73â€“78%</td>
           <td>random placement alone is weak</td></tr>
         <tr><td>332 candidates</td><td class="num">91.9%</td><td>older orbit/ring candidate ceiling</td></tr>
         <tr><td>buried</td><td class="num bad">8.1%</td><td>old candidate set only; not a physical limit</td></tr>
@@ -3589,7 +3589,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:18px">
-        <strong>So: yes, this is verifiable — but “all Gaussians” is the wrong target.</strong>
+        <strong>So: yes, this is verifiable â€” but â€œall Gaussiansâ€ is the wrong target.</strong>
         The older orbit/ring candidate set misses about 8% and tops out at 91.9%. That was a
         candidate-set limit, not a physical one: the ComfyUI node adds surface-normal and
         free-space cameras and reaches <strong>100% of the potentially visible voxels</strong> on
@@ -3599,7 +3599,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="callout" style="margin-top:14px">
         <strong>How the planner works.</strong> Candidate cameras come from three sources: an
-        exterior orbit (24 azimuths × 6 elevations), surface-targeted rings around each uncovered
+        exterior orbit (24 azimuths Ã— 6 elevations), surface-targeted rings around each uncovered
         cluster, and free-space positions inside the chest aimed at the nearest uncovered voxel.
         Every candidate is rendered once through the ID buffer; a greedy set cover then picks the
         camera with the largest number of previously unseen voxels. The loop stops at 95% of the
@@ -3652,11 +3652,11 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">Ten groups, 6 cameras each, seed 0.</strong>
           Every group is a randomized greedy set: at each step it samples among the ten highest-gain
-          candidates, weighted by gain. Scores span <span class="mono">94.5–96.5%</span>; group 4 wins
+          candidates, weighted by gain. Scores span <span class="mono">94.5â€“96.5%</span>; group 4 wins
           and is the set rendered above (group 6 ties it at 96.5%; group 4 is scanned first). Greedy's
           <span class="mono">96.1%</span> sits inside this spread, so best-of-10 buys
           <span class="mono">+0.4 pt</span> here: smart is a stochastic refinement of greedy, not a
-          different regime. Uniform random placement only reaches <span class="mono">73–78%</span> —
+          different regime. Uniform random placement only reaches <span class="mono">73â€“78%</span> â€”
           random cameras duplicate viewpoints instead of closing gaps.
         </figcaption>
       </figure>
@@ -3672,7 +3672,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <span class="mono">smart_groups</span> trades time for quality.
 
         <table class="data baseline-table" style="margin-top:12px">
-          <tr><th>greedy, 6 views · min_camera_distance</th><th>0.7</th><th>1.0</th>
+          <tr><th>greedy, 6 views Â· min_camera_distance</th><th>0.7</th><th>1.0</th>
             <th>1.6</th><th>2.2</th></tr>
           <tr><td>coverage of visible surface</td><td class="num ok">96.4%</td>
             <td class="num ok">96.1%</td><td class="num">83.7%</td>
@@ -3687,7 +3687,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <h3 style="margin:34px 0 10px;font-size:1.05rem;letter-spacing:.01em;color:var(--text)">
         Beyond coverage: cut, backfill, replace</h3>
       <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 16px">
-        Coverage answers “what was never seen.” The harder question is what to do
+        Coverage answers â€œwhat was never seen.â€ The harder question is what to do
         about a <em>bad</em> part. The gaussian editor treats a splat as primitive
         surgery, not a mesh: paint the part, lift the mask into 3D, cut it with a
         collar, rebuild the hole with a gaussian skin graft, and attach a generated
@@ -3712,7 +3712,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
               <img class="zoom" src="__IMG_REGION_AFTER__" alt="Chest front with the generated replacement handle"
                    style="display:block;width:100%">
               <figcaption style="padding:10px 14px;font-size:.78rem;color:var(--muted)">
-                After: a Flux 2 handle, TripoSplat geometry, fitted into the cut.
+                After: a Flux 2 drop pull with a solid backplate; the wood stays.
               </figcaption>
             </figure>
           </td>
@@ -3727,14 +3727,14 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
               <img class="zoom" src="__IMG_REGION_PART__" alt="Generated isolated brass bail handle on white"
                    style="display:block;width:100%">
               <div style="font-size:.76rem;color:var(--muted);margin-top:8px;text-align:center">
-                Prompt → part image, 1024², 4 steps.
+                Prompt â†’ part image, 1024Â², 4 steps.
               </div>
             </td>
             <td style="vertical-align:middle;padding:0 18px 18px 0">
               <img class="zoom" src="__IMG_REGION_35__" alt="Fitted replacement handle at 35 degrees"
                    style="display:block;width:100%;border-radius:10px">
               <div style="font-size:.76rem;color:var(--muted);margin-top:8px">
-                35° view after fit: horizontal, seated on the panel, old loop gone.
+                35Â° view after fit: horizontal, seated on the panel, old loop gone.
               </div>
             </td>
           </tr>
@@ -3742,9 +3742,10 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
           color:var(--muted);line-height:1.6">
           <strong style="color:var(--text);font-weight:500">One graph, no manual part handling.</strong>
-          Flux 2 Klein 4B → BiRefNet → TripoSplat (64,800 gaussians) → silhouette fit →
-          save. The backplate in the prompt is what covers the plate-shaped hole.
-          End-to-end: <span class="mono">77.3 s</span> cold, <span class="mono">326,061</span>
+          Flux 2 Klein 4B â†’ BiRefNet â†’ TripoSplat (64,800 gaussians) â†’ silhouette fit â†’
+          save. <span class="mono">protrusion</span> peels the metal and leaves the wood;
+          the solid backplate covers the small hole (IoU <span class="mono">0.81</span>).
+          End-to-end: <span class="mono">77.3 s</span> cold, <span class="mono">325,169</span>
           final gaussians, fit in <span class="mono">0.4 s</span>.
         </figcaption>
       </figure>
@@ -3762,24 +3763,26 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <div class="table-scroll" style="margin-top:16px">
         <table class="data baseline-table wide">
           <tr><th>operation</th><th>measurement</th><th>result</th></tr>
-          <tr><td>region select</td><td>262k splats, 768²</td><td class="num ok">0.4–0.5 s</td></tr>
+          <tr><td>region select</td><td>262k splats, 768Â²</td><td class="num ok">0.4â€“0.5 s</td></tr>
           <tr><td>hole backfill</td><td>graft alpha coverage</td><td class="num ok">1.000</td></tr>
           <tr><td>region retexture</td><td>PSNR vs channel-rolled targets</td><td class="num ok">23.08 dB</td></tr>
-          <tr><td>texel split</td><td>4,050 → 29,908 children</td><td class="num ok">7.38× density</td></tr>
-          <tr><td>arbitrary-view bake</td><td>262k × 8 views, PSNR</td><td class="num ok">0.55 s · 26.09 dB</td></tr>
-          <tr><td>prompt replacement</td><td>Flux 2 + TripoSplat + fit</td><td class="num ok">77.3 s</td></tr>
+          <tr><td>texel split</td><td>4,050 â†’ 29,908 children</td><td class="num ok">7.38Ã— density</td></tr>
+          <tr><td>arbitrary-view bake</td><td>262k Ã— 8 views, PSNR</td><td class="num ok">0.55 s Â· 26.09 dB</td></tr>
+          <tr><td>prompt replacement</td><td>Flux 2 + TripoSplat + fit</td><td class="num ok">77.3 s Â· IoU 0.81</td></tr>
         </table>
       </div>
 
       <div class="callout" style="margin-top:16px">
-        <strong>Failures worth keeping.</strong> A prompt for “ornate brass handle”
-        alone produced a wall plate; “isolated, front view, wider than tall” fixed it.
-        A bare handle leaves the plate-shaped hole visible — ask for a backplate.
-        SD1.5 asked to remove a handle invents a new hasp instead of bare wood, so the
-        backfill plate should come from an image-edit model or a clean clone. Local
-        differentiable fitting reaches <span class="mono">46.5 dB</span> on the fit
-        view but only <span class="mono">35.8 dB</span> held out: it repairs the image,
-        not the per-splat parameters.
+        <strong>Failures worth keeping.</strong> The first demo looked smudged
+        because the cut removed the wood, not just the handle. <span class="mono">protrusion</span>
+        peels only the proud hardware and keeps the wood; a solid backplate then
+        covers the small hole. A prompt for â€œornate brass handleâ€ alone produced a
+        wall plate; â€œisolated, front view, solid backplateâ€ fixed it. SD1.5 asked to
+        remove a handle invents a new hasp instead of bare wood, so a generative
+        plate still beats the heuristic graft. Local differentiable fitting reaches
+        <span class="mono">46.5 dB</span> on the fit view but only
+        <span class="mono">35.8 dB</span> held out: it repairs the image, not the
+        per-splat parameters.
       </div>
 
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
@@ -3821,12 +3824,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
 
       <div class="table-scroll" style="margin-top:24px">
       <table class="data baseline-table wide">
-        <tr><th>goal</th><th>asset</th><th>ΔE</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
+        <tr><th>goal</th><th>asset</th><th>Î”E</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
         <tr><td>cabinet, 150k</td><td>00009 paintball</td><td class="num ok">0.00324</td>
           <td class="num ok">45.91 dB</td><td class="num">27</td><td class="num ok">0.39%</td>
           <td class="num">7.1 MB</td></tr>
         <tr><td>cabinet, 10k</td><td>HideTree 2K</td><td class="num">0.0058</td>
-          <td class="num">38.5 dB</td><td class="num">—</td><td class="num">—</td>
+          <td class="num">38.5 dB</td><td class="num">â€”</td><td class="num">â€”</td>
           <td class="num ok">1.1 MB</td></tr>
         <tr><td>hippogriff, 10k</td><td style="color:var(--gold2)">hybrid 64 @2K</td>
           <td class="num">0.01353</td><td class="num">33.48 dB</td><td class="num">88</td>
@@ -3841,7 +3844,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td class="num">35.66 dB</td><td class="num">334</td><td class="num">5.24%</td>
           <td class="num ok">4.9 MB</td></tr>
         <tr><td>hippogriff, bytes</td><td style="color:var(--gold2)">vertex 8-bit</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td><td class="num">0</td>
           <td class="num ok">3.0 MB</td></tr>
         <tr><td>hippogriff, clean</td><td>conformal + repair</td><td class="num">0.0170</td>
           <td class="num">31.0 dB</td><td class="num ok">14</td><td class="num ok">1.19%</td>
@@ -3852,8 +3855,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>hippogriff, readable</td><td>Reeb anatomy</td><td class="num">0.01795</td>
           <td class="num">30.8 dB</td><td class="num ok">15</td><td class="num ok">1.11%</td>
           <td class="num">6.4 MB</td></tr>
-        <tr><td>512², tiny</td><td>Isochroma</td><td class="num ok">0.0051</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">—</td>
+        <tr><td>512Â², tiny</td><td>Isochroma</td><td class="num ok">0.0051</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">â€”</td>
           <td class="num ok">97 KB</td></tr>
       </table>
       </div>
@@ -3925,8 +3928,8 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
             return;
           }
           const d = rows[0];
-          const de = d.de == null ? "—" : d.de.toFixed(5);
-          const ps = d.psnr == null ? "—" : d.psnr.toFixed(2) + " dB";
+          const de = d.de == null ? "â€”" : d.de.toFixed(5);
+          const ps = d.psnr == null ? "â€”" : d.psnr.toFixed(2) + " dB";
           out.innerHTML = `<div style="background:var(--panel);border:1px solid var(--line);
             border-radius:14px;padding:16px 18px">
             <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -3934,13 +3937,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
               <div><span style="color:var(--gold2);font-size:.72rem;letter-spacing:.08em;
                 text-transform:uppercase">${d.goal}</span>
                 <div style="font-size:1.05rem;margin-top:2px">${d.method}</div></div>
-              <div style="color:var(--muted);font-size:.82rem">${d.mb.toFixed(2)} MB · ΔE ${de} ·
-                ${ps} · ${d.charts ?? 0} charts · seam ${d.seam == null ? "—" : d.seam + "%"}</div>
+              <div style="color:var(--muted);font-size:.82rem">${d.mb.toFixed(2)} MB Â· Î”E ${de} Â·
+                ${ps} Â· ${d.charts ?? 0} charts Â· seam ${d.seam == null ? "â€”" : d.seam + "%"}</div>
             </div>
             <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin:10px 0 8px">
               ${d.note || ""}</p>
             <a href="dist/${d.file}" download style="color:var(--gold2);font-size:.82rem">
-              ${d.file} ↓</a>
+              ${d.file} â†“</a>
           </div>`;
         }
         for (const key of Object.keys(sel)) {
@@ -3963,42 +3966,42 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <h3 style="margin:38px 0 6px;font-size:1.35rem;font-weight:500">The six lessons</h3>
       <div class="decisions">
         <div class="decision">
-          <span class="badge gold">01 · Measure</span>
-          <h4>ΔE is blind to seams</h4>
+          <span class="badge gold">01 Â· Measure</span>
+          <h4>Î”E is blind to seams</h4>
           <p>The portfolio scored 0.0131 with 8,991 islands and 7.79% seam. The hybrid scores 0.0104
             with 1,668 islands, 5.24% seam, and wins SSIM 0.980 / LPIPS 0.015. The centroid metric
             never sampled the edges.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">02 · Structure</span>
+          <span class="badge gold">02 Â· Structure</span>
           <h4>Fragmentation can be the mechanism</h4>
           <p>DustOff proved the 0.0131 cannot be cleaned: absorbing lands on conformal, stitching
-            recreates the 6–43% overlap that repair removed. The islands were the price of the
+            recreates the 6â€“43% overlap that repair removed. The islands were the price of the
             colour, not debris around it.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">03 · Construct</span>
+          <span class="badge gold">03 Â· Construct</span>
           <h4>Visibility is the paintball guarantee</h4>
           <p>A visible face is a height field, so its camera projection is injective. Split the raw
             camera regions, keep the visible faces as charts, give the occluded remainder to
             conformal: no repair, no dust.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">04 · Choose</span>
+          <span class="badge gold">04 Â· Choose</span>
           <h4>No single winner</h4>
           <p>Hybrid for colour, conformal for seam/size, Reeb for names. The cabinet and hippogriff
             rank methods differently, and the cabinet's winner flips between two reconstructions of
             the same scene.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">05 · Baseline</span>
+          <span class="badge gold">05 Â· Baseline</span>
           <h4>xatlas wins colour</h4>
           <p>The standard baseline beats the lab's colour on both assets: 0.00307 vs 0.00963 on
             the hippogriff, 0.00266 vs 0.00324 on the cabinet. The lab's value is the structure /
-            clean / readable trade-off, not the lowest ΔE.</p>
+            clean / readable trade-off, not the lowest Î”E.</p>
         </div>
         <div class="decision">
-          <span class="badge gold">06 · Encode</span>
+          <span class="badge gold">06 Â· Encode</span>
           <h4>The atlas trades quality for bytes</h4>
           <p>Packed atlas 0.64 MB at SSIM 0.9799; 16-bit barycentric vertex 3.3 MB at 0.9919.
             The atlas wins bytes, the vertex16 wins quality. The 8-bit vertex was encoding-limited,
@@ -4023,27 +4026,27 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>move</th><th>status</th><th>result</th></tr>
         <tr><td>10k hybrid at 2K</td><td style="color:var(--gold2)">done</td>
-          <td>88 charts · ΔE 0.01353 · 33.48 dB · 1.3 MB</td></tr>
+          <td>88 charts Â· Î”E 0.01353 Â· 33.48 dB Â· 1.3 MB</td></tr>
         <tr><td>Cabinet eye test</td><td style="color:var(--gold2)">done</td>
           <td>paintball 0.9879 / 0.0150; 00008 portfolio 0.9847 / 0.0183</td></tr>
         <tr><td>Chart fusion</td><td style="color:#b5544a">negative</td>
-          <td>980 merges accepted, 688 charts, but chained transforms drift; ΔE 0.156 and pack collapse</td></tr>
+          <td>980 merges accepted, 688 charts, but chained transforms drift; Î”E 0.156 and pack collapse</td></tr>
         <tr><td>Seam tax at 64</td><td style="color:var(--muted)">no effect</td>
-          <td>5.24% → 5.29%; the seams live in the conformal backfill, not the camera boundaries</td></tr>
+          <td>5.24% â†’ 5.29%; the seams live in the conformal backfill, not the camera boundaries</td></tr>
         <tr><td>Atlas packing</td><td style="color:var(--gold2)">done</td>
-          <td>MaxRects: UV coverage 26.8 → 46.6%, ΔE 0.01037 → 0.00963, 8.7 MB</td></tr>
+          <td>MaxRects: UV coverage 26.8 â†’ 46.6%, Î”E 0.01037 â†’ 0.00963, 8.7 MB</td></tr>
         <tr><td>xatlas baseline</td><td style="color:var(--gold2)">done</td>
           <td>hippo 0.00307 / 48.38 dB, cabinet 0.00266 / 46.17 dB; 2,382 / 1,986 charts</td></tr>
         <tr><td>Boundary metric</td><td style="color:var(--gold2)">done</td>
           <td>xatlas lowest at edges too; hybrid 0.01596, conformal 0.02108 near-edge</td></tr>
         <tr><td>Camera curve</td><td style="color:var(--gold2)">done</td>
-          <td>8 → 128; ΔE bottoms at 96 (0.01019), 128 worse; chart count flat</td></tr>
+          <td>8 â†’ 128; Î”E bottoms at 96 (0.01019), 128 worse; chart count flat</td></tr>
         <tr><td>Reeb backfill</td><td style="color:#b5544a">negative</td>
-          <td>seam 5.24 → 4.97%, ΔE 0.01037 → 0.01282</td></tr>
+          <td>seam 5.24 â†’ 4.97%, Î”E 0.01037 â†’ 0.01282</td></tr>
         <tr><td>Inside-out panorama</td><td style="color:#b5544a">specialist</td>
           <td>1 chart on sphere/box; 96.6/97.5% overlap on hippo/cabinet; multi 8 20.5%</td></tr>
         <tr><td>Layered depth</td><td style="color:var(--gold2)">win</td>
-          <td>6 charts · 187 islands · 3.91% seam · ΔE 0.01620; box cube 6 charts / 0% overlap</td></tr>
+          <td>6 charts Â· 187 islands Â· 3.91% seam Â· Î”E 0.01620; box cube 6 charts / 0% overlap</td></tr>
         <tr><td>Vertex colour control</td><td style="color:var(--gold2)">done</td>
           <td>3.0 MB at 150k, 0.20 MB at 10k; atlas is a re-encoding; SSIM tied or better</td></tr>
         <tr><td>Bytes front</td><td style="color:var(--gold2)">done</td>
@@ -4051,9 +4054,9 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Compression</td><td style="color:var(--gold2)">done</td>
           <td>WebP90 + Draco: 0.64 MB 150k, 0.10 MB 10k, 0.59 MB cabinet; tied SSIM/LPIPS</td></tr>
         <tr><td>Deformation</td><td style="color:var(--gold2)">done</td>
-          <td>45° twist, no visible tearing at this angle; not a rig</td></tr>
+          <td>45Â° twist, no visible tearing at this angle; not a rig</td></tr>
         <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
-          <td>blinded A–D sheet + votes.csv; not run</td></tr>
+          <td>blinded Aâ€“D sheet + votes.csv; not run</td></tr>
         <tr><td>Splat front-end</td><td style="color:#b5544a">blocked</td>
           <td>no PLY/SPZ or CUDA; surveyed only</td></tr>
         <tr><td>Ship</td><td style="color:var(--gold2)">done</td>
@@ -4062,17 +4065,17 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout warn" style="margin-top:20px">
-        <strong>Stop list.</strong> No more portfolio tuning — fragmentation is the mechanism. No
-        more cameras beyond 96 — 128 is worse and the chart count is flat. No more cabinet method
-        search — paintball is 0.00324 / 45.91 dB with 27 charts; xatlas wins 0.0006 ΔE with 73×
+        <strong>Stop list.</strong> No more portfolio tuning â€” fragmentation is the mechanism. No
+        more cameras beyond 96 â€” 128 is worse and the chart count is flat. No more cabinet method
+        search â€” paintball is 0.00324 / 45.91 dB with 27 charts; xatlas wins 0.0006 Î”E with 73Ã—
         the charts. No splat front-end without a real splat file and CUDA.
       </div>
 
       <div class="callout" style="margin-top:14px">
         <strong>Bottom line.</strong> Atlas colour is solved by xatlas. Raw, the 8-bit vertex control
-        is 3–6× smaller but encoding-limited; the 16-bit barycentric control is the quality winner
-        (0.0091 direct, SSIM 0.9919) at 3.3 MB. Compressed, the atlas wins bytes — 0.64 MB vs 3.0 MB
-        at 150k — at SSIM 0.9799, so it trades quality for bytes, not detail for detail. The lab's
+        is 3â€“6Ã— smaller but encoding-limited; the 16-bit barycentric control is the quality winner
+        (0.0091 direct, SSIM 0.9919) at 3.3 MB. Compressed, the atlas wins bytes â€” 0.64 MB vs 3.0 MB
+        at 150k â€” at SSIM 0.9799, so it trades quality for bytes, not detail for detail. The lab's
         contribution is the measured trade-off: hybrid + MaxRects balanced, LDP six-chart, conformal
         clean, Reeb readable, paintball cabinet, JPEG compact, WebP + Draco packed, 10k game.
         Remaining: the review's SOTA seams, decimator, Isochroma ablations, Method 02, KTX2/BC7,
@@ -4112,13 +4115,13 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <h3 style="margin:34px 0 6px;font-size:1.35rem;font-weight:500">What ships</h3>
       <div class="table-scroll" style="margin-top:12px">
       <table class="data baseline-table wide">
-        <tr><th>goal</th><th>file</th><th>method</th><th>ΔE</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
+        <tr><th>goal</th><th>file</th><th>method</th><th>Î”E</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
         <tr><td>cabinet colour</td><td class="mono">cabinet_150k.glb</td><td>paintball</td>
           <td class="num ok">0.00324</td><td class="num ok">45.91 dB</td><td class="num">27</td>
           <td class="num ok">0.39%</td><td class="num">7.1 MB</td></tr>
         <tr><td>cabinet game</td><td class="mono">cabinet_10k.glb</td><td>HideTree 2K</td>
-          <td class="num">0.0058</td><td class="num">38.5 dB</td><td class="num">—</td>
-          <td class="num">—</td><td class="num ok">1.1 MB</td></tr>
+          <td class="num">0.0058</td><td class="num">38.5 dB</td><td class="num">â€”</td>
+          <td class="num">â€”</td><td class="num ok">1.1 MB</td></tr>
         <tr><td>hippo max colour</td><td class="mono">hippo_150k_maxcolour.glb</td><td>xatlas</td>
           <td class="num ok">0.00307</td><td class="num ok">48.38 dB</td><td class="num">2,382</td>
           <td class="num">10.30%</td><td class="num">8.6 MB</td></tr>
@@ -4141,31 +4144,31 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
           <td class="num">0.01353</td><td class="num">33.48 dB</td><td class="num">88</td>
           <td class="num">11.80%</td><td class="num ok">1.3 MB</td></tr>
         <tr><td>hippo vertex</td><td class="mono">hippo_150k_vertex.glb</td><td>COLOR_0 8-bit</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">3.0 MB</td></tr>
         <tr><td>hippo vertex16</td><td class="mono">hippo_150k_vertex16.glb</td><td>bary + 16-bit</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">3.3 MB</td></tr>
         <tr><td>hippo vertex 10k</td><td class="mono">hippo_10k_vertex.glb</td><td>COLOR_0 8-bit</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">0.20 MB</td></tr>
         <tr><td>hippo vertex16 10k</td><td class="mono">hippo_10k_vertex16.glb</td><td>bary + 16-bit</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">0.22 MB</td></tr>
         <tr><td>cabinet vertex</td><td class="mono">cabinet_150k_vertex.glb</td><td>COLOR_0</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">3.0 MB</td></tr>
         <tr><td>cabinet vertex 10k</td><td class="mono">cabinet_10k_vertex.glb</td><td>COLOR_0</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">0</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">0</td>
           <td class="num">0</td><td class="num ok">0.20 MB</td></tr>
         <tr><td>hippo packed</td><td class="mono">hippo_150k_packed.glb</td><td>WebP + Draco @2K</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">334</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">334</td>
           <td class="num">5.24%</td><td class="num ok">0.64 MB</td></tr>
         <tr><td>hippo packed 10k</td><td class="mono">hippo_10k_packed.glb</td><td>WebP + Draco @1K</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">88</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">88</td>
           <td class="num">11.80%</td><td class="num ok">0.10 MB</td></tr>
         <tr><td>cabinet packed</td><td class="mono">cabinet_150k_packed.glb</td><td>WebP + Draco @2K</td>
-          <td class="num">—</td><td class="num">—</td><td class="num">27</td>
+          <td class="num">â€”</td><td class="num">â€”</td><td class="num">27</td>
           <td class="num">0.39%</td><td class="num ok">0.59 MB</td></tr>
       </table>
       </div>
@@ -4175,7 +4178,7 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       <table class="data baseline-table wide">
         <tr><th>thread</th><th>status</th><th>outcome</th></tr>
         <tr><td>Isochroma + traditional methods</td><td style="color:var(--gold2)">done</td>
-          <td>512² colour study; HideTree/PartKit/SeamHider/FiveView/Readable/RigidNet compared</td></tr>
+          <td>512Â² colour study; HideTree/PartKit/SeamHider/FiveView/Readable/RigidNet compared</td></tr>
         <tr><td>Cabinet 00008 / 00009, 10k / 150k</td><td style="color:var(--gold2)">done</td>
           <td>00009 paintball 0.00324 / 45.91 dB; 10k HideTree 0.0058 / 1.1 MB</td></tr>
         <tr><td>Seam audit + DustOff</td><td style="color:#b5544a">done / negative</td>
@@ -4183,15 +4186,15 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Injective hybrid + MaxRects + JPEG</td><td style="color:var(--gold2)">shipped</td>
           <td>0.00963 / 35.71 / 334 charts; JPEG 4.9 MB at near-identical SSIM/LPIPS</td></tr>
         <tr><td>Eye tests + boundary + camera + deformation</td><td style="color:var(--gold2)">done</td>
-          <td>xatlas wins perception; 96 cameras is the knee; 45° twist survives</td></tr>
+          <td>xatlas wins perception; 96 cameras is the knee; 45Â° twist survives</td></tr>
         <tr><td>Reeb anatomy</td><td style="color:var(--gold2)">shipped</td>
-          <td>15 named charts, 1.11% seam, ΔE 0.01795</td></tr>
+          <td>15 named charts, 1.11% seam, Î”E 0.01795</td></tr>
         <tr><td>xatlas baseline</td><td style="color:var(--gold2)">done</td>
           <td>max colour 0.00307 / 48.38; 2,382 charts; the baseline the lab was missing</td></tr>
         <tr><td>Panorama (single / multi)</td><td style="color:#b5544a">specialist</td>
           <td>1 chart on sphere/box; 96.6/97.5% overlap on hippo/cabinet; multi 8 20.5%</td></tr>
         <tr><td>Layered depth panorama</td><td style="color:var(--gold2)">shipped</td>
-          <td>6 charts, 187 islands, 3.91% seam, ΔE 0.01620; box cube 6 charts / 0% overlap</td></tr>
+          <td>6 charts, 187 islands, 3.91% seam, Î”E 0.01620; box cube 6 charts / 0% overlap</td></tr>
         <tr><td>Vertex-colour control</td><td style="color:var(--gold2)">shipped</td>
           <td>8-bit NN 3.0 MB direct 0.0328; 16-bit bary 3.3 MB direct 0.0091 / SSIM 0.9919</td></tr>
         <tr><td>Transfer + encoding ablation</td><td style="color:var(--gold2)">done</td>
@@ -4201,12 +4204,12 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         <tr><td>Compression</td><td style="color:var(--gold2)">shipped</td>
           <td>WebP90 + Draco: 0.64 MB 150k, 0.10 MB 10k, 0.59 MB cabinet; 0 errors / 0 warnings</td></tr>
         <tr><td>Reference decomposition</td><td style="color:var(--gold2)">done</td>
-          <td>transfer 0.0140; best bake 0.0031; atlas direct 0.0148–0.0318; vertex16 0.0091</td></tr>
+          <td>transfer 0.0140; best bake 0.0031; atlas direct 0.0148â€“0.0318; vertex16 0.0091</td></tr>
         <tr><td>Sphere covering / ellipsoid / equal-area</td><td style="color:var(--muted)">closed</td>
           <td>Not built: LDP's depth ranks already cover the surface; cube map tested on the box;
             equal-area is a refinement, not a new capability</td></tr>
         <tr><td>Human study</td><td style="color:var(--muted)">protocol</td>
-          <td>Blinded A–D sheet + votes.csv; not run, no human ratings claimed</td></tr>
+          <td>Blinded Aâ€“D sheet + votes.csv; not run, no human ratings claimed</td></tr>
         <tr><td>Splat front-end</td><td style="color:#b5544a">blocked</td>
           <td>No PLY/SPZ or CUDA; MILo/SuGaR/Gaussian Wrapping surveyed, not measured</td></tr>
         <tr><td>PBR / LOD / engine import</td><td style="color:var(--muted)">open</td>
@@ -4215,10 +4218,10 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
       </div>
 
       <div class="callout" style="margin-top:20px">
-        <strong>The method search is closed — and the atlas premise is revised twice.</strong> Raw,
-        the 8-bit vertex control is 3–6× smaller than the atlas, but its linear encoding costs
-        quality. The 16-bit barycentric control is the fidelity winner (direct ΔE 0.0091, SSIM
-        0.9919) at 3.3 MB. Compressed, the atlas wins bytes again — 0.64 MB at SSIM 0.9799 — but not
+        <strong>The method search is closed â€” and the atlas premise is revised twice.</strong> Raw,
+        the 8-bit vertex control is 3â€“6Ã— smaller than the atlas, but its linear encoding costs
+        quality. The 16-bit barycentric control is the fidelity winner (direct Î”E 0.0091, SSIM
+        0.9919) at 3.3 MB. Compressed, the atlas wins bytes again â€” 0.64 MB at SSIM 0.9799 â€” but not
         quality. It buys compression, painting and mips, never detail. xatlas owns atlas colour;
         paintball owns the cabinet; hybrid + MaxRects is the balanced atlas; LDP the six-chart
         structural alternative; conformal the cleanest; Reeb the most readable; JPEG the compact;
@@ -4277,10 +4280,10 @@ npx @gltf-transform/cli draco tmp.glb out.glb</pre>
           <div class="file"><code>baselines/</code><span>Blender controls + RD eval</span></div>
           <div class="file"><code>out/isochroma/</code><span>atlas, GLB, renders</span></div>
           <div class="file"><code>novel/core.py</code><span>peel / seamless / rigid-net tests</span></div>
-          <div class="file"><code>out/novel/rigidnet.glb</code><span>winner · 9,715 islands</span></div>
-          <div class="file"><code>out/novel/readable.glb</code><span>human-readable · 16 named charts</span></div>
+          <div class="file"><code>out/novel/rigidnet.glb</code><span>winner Â· 9,715 islands</span></div>
+          <div class="file"><code>out/novel/readable.glb</code><span>human-readable Â· 16 named charts</span></div>
           <div class="file"><code>novel/anatomy.py</code><span>semantic charts + overlap repair</span></div>
-          <div class="file"><code>out/case002/</code><span>cabinet · 7 unwraps + atlases</span></div>
+          <div class="file"><code>out/case002/</code><span>cabinet Â· 7 unwraps + atlases</span></div>
           <div class="file"><code>novel/case002.py</code><span>runs every method on a new GLB</span></div>
           <div class="file"><code>out/site/preview_mesh.bin</code><span>220k-tri WebGL preview</span></div>
           <div class="file"><code>tools/build_preview_mesh.py</code><span>UV-island decimation</span></div>
@@ -4314,7 +4317,7 @@ python D:\repos\Novel\tools\build_preview_mesh.py
 python D:\repos\Novel\tools\build_site.py</pre>
           <div class="callout" style="margin-top:14px">
             <strong>Output:</strong> <span class="mono">out/isochroma/hippogriff_isochroma_512_map.glb</span>
-            — 5.75M triangles, one 512² diffuse atlas, 126.7 MB. The original 138 MB GLB is unchanged.
+            â€” 5.75M triangles, one 512Â² diffuse atlas, 126.7 MB. The original 138 MB GLB is unchanged.
           </div>
         </div>
       </div>
@@ -4336,12 +4339,12 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;
         padding:22px 24px;max-width:86ch">
         <div style="font-size:1.25rem;font-weight:600">MeesaJarJar</div>
-        <div style="color:var(--muted);font-size:.88rem;margin-top:2px">Independent researcher ·
+        <div style="color:var(--muted);font-size:.88rem;margin-top:2px">Independent researcher Â·
           Splat Unwrap</div>
         <div style="color:var(--muted);font-size:.82rem;margin-top:8px">
           <a href="https://github.com/MeesaJarJar/SplatUnwrap" style="color:var(--gold2)">github.com/MeesaJarJar/SplatUnwrap</a>
-          · <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">meesajarjar.github.io/SplatUnwrap</a>
-          · 28 November 2026
+          Â· <a href="https://meesajarjar.github.io/SplatUnwrap/" style="color:var(--gold2)">meesajarjar.github.io/SplatUnwrap</a>
+          Â· 28 November 2026
         </div>
       </div>
 
@@ -4357,11 +4360,11 @@ python D:\repos\Novel\tools\build_site.py</pre>
           Isochroma charts, traditional segmentation and flattening, conformal and Reeb atlases,
           paintball visibility charts, layered depth panoramas, xatlas, hybrid + MaxRects, JPEG,
           WebP + Draco, and 8/16-bit vertex-colour controls. Every result is reported with
-          retopo-relative and source-relative OKLab ΔE, PSNR, SSIM, LPIPS, seam length, chart count
+          retopo-relative and source-relative OKLab Î”E, PSNR, SSIM, LPIPS, seam length, chart count
           and GLB bytes. The central result is a correction. At 10k and 150k the atlas is baked from
-          the retopo's own vertex colours, and the retopo colour transfer (ΔE 0.0140) is larger than
-          the best atlas bake (0.0031). Raw 8-bit vertex colour is 3–6× smaller, but its linear
-          encoding is lossy; 16-bit barycentric vertex colour is the quality ceiling (direct ΔE
+          the retopo's own vertex colours, and the retopo colour transfer (Î”E 0.0140) is larger than
+          the best atlas bake (0.0031). Raw 8-bit vertex colour is 3â€“6Ã— smaller, but its linear
+          encoding is lossy; 16-bit barycentric vertex colour is the quality ceiling (direct Î”E
           0.0091, SSIM 0.9919). With standard WebP + Draco compression the atlas wins bytes again
           (0.64 MB vs 3.0 MB at 150k, SSIM 0.9799), so the atlas is a compression and painting
           choice, not a detail win. Eighteen validated GLBs and the full measurement pipeline are
@@ -4369,8 +4372,8 @@ python D:\repos\Novel\tools\build_site.py</pre>
         </p>
       </div>
       <p style="color:var(--muted);font-size:.86rem;line-height:1.7;margin-top:14px">
-        <strong style="color:var(--text)">Keywords:</strong> UV unwrapping · texture atlases ·
-        vertex colour · perceptual metrics · glTF · compression · Gaussian splatting
+        <strong style="color:var(--text)">Keywords:</strong> UV unwrapping Â· texture atlases Â·
+        vertex colour Â· perceptual metrics Â· glTF Â· compression Â· Gaussian splatting
       </p>
 
       <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">1. Introduction</h3>
@@ -4384,7 +4387,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
         The lab's original bet was that the atlas is the representation: if the colour field is
         low-dimensional, a small atlas should preserve it. That bet produced Isochroma, a
-        colour-curve method that reaches a 512² / 97 KB atlas at ΔE 0.0051 on the 5.75M source.
+        colour-curve method that reaches a 512Â² / 97 KB atlas at Î”E 0.0051 on the 5.75M source.
         The later control experiments changed the conclusion. At the 10k and 150k game budgets the
         atlas is not the asset; it is a re-encoding of colours that already live on the retopo's
         vertices. The interesting question is therefore not "which unwrap wins" but "which
@@ -4394,8 +4397,8 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">2. Contributions</h3>
       <ol style="color:var(--muted);line-height:1.8;font-size:.9rem;max-width:88ch">
         <li><strong style="color:var(--text)">Isochroma.</strong> A colour-aware atlas method that
-          builds charts from iso-colour structure and packs them into a single 512² diffuse map;
-          97 KB at ΔE 0.0051 on the 5.75M source.</li>
+          builds charts from iso-colour structure and packs them into a single 512Â² diffuse map;
+          97 KB at Î”E 0.0051 on the 5.75M source.</li>
         <li><strong style="color:var(--text)">A measured portfolio.</strong> More than twenty
           unwrapping and encoding strategies on two assets at 10k and 150k, including xatlas,
           hybrid + MaxRects, paintball, layered depth panoramas, conformal, Reeb and named
@@ -4410,7 +4413,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
           codec sweeps (4K/2K/1K/512, PNG/JPEG/WebP, Draco) that identify the packed atlas point:
           0.64 MB at 150k, 0.10 MB at 10k, 0.59 MB for the cabinet.</li>
         <li><strong style="color:var(--text)">Negative and ablation results.</strong> Chart fusion,
-          seam tax, Reeb backfill, and a decimator ablation that improves ΔE but worsens
+          seam tax, Reeb backfill, and a decimator ablation that improves Î”E but worsens
           SSIM/LPIPS.</li>
         <li><strong style="color:var(--text)">Reproducibility.</strong> Eighteen validated GLBs,
           a machine-readable manifest, a CLI and web chooser, validation reports, and tagged
@@ -4426,7 +4429,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
         bake a single diffuse atlas. (5) Encode the result as a GLB and measure it.
       </p>
       <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
-        Colour error is reported as mean OKLab ΔE, with a 95th percentile; image quality is
+        Colour error is reported as mean OKLab Î”E, with a 95th percentile; image quality is
         reported as PSNR, SSIM and LPIPS against the source render; structure is reported as chart
         count, seam length as a fraction of total edge length, and UV overlap. Bytes are split into
         texture, UV, index, position and colour. The source-relative decomposition samples the exact
@@ -4436,14 +4439,14 @@ python D:\repos\Novel\tools\build_site.py</pre>
 
       <h3 style="margin:34px 0 8px;font-size:1.35rem;font-weight:500">4. Results</h3>
       <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
-        xatlas produces the lowest atlas ΔE on both assets, but at a structural cost: 2,382 charts
+        xatlas produces the lowest atlas Î”E on both assets, but at a structural cost: 2,382 charts
         and 10.3% seam on the hippogriff, 1,986 charts on the cabinet. Hybrid + MaxRects is the
         balanced organic atlas; paintball is the cabinet production choice; LDP is the six-chart
         structural alternative; conformal is the cleanest; Reeb is the most readable.
       </p>
       <div class="table-scroll" style="margin-top:14px">
       <table class="data baseline-table wide">
-        <tr><th>method</th><th>asset</th><th>ΔE</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
+        <tr><th>method</th><th>asset</th><th>Î”E</th><th>PSNR</th><th>charts</th><th>seam</th><th>size</th></tr>
         <tr><td>xatlas</td><td>hippo 150k</td><td class="num ok">0.00307</td><td class="num ok">48.38</td><td class="num">2,382</td><td class="num">10.30%</td><td class="num">8.6 MB</td></tr>
         <tr><td>hybrid + MaxRects</td><td>hippo 150k</td><td class="num">0.00963</td><td class="num">35.71</td><td class="num">334</td><td class="num">5.24%</td><td class="num">8.7 MB</td></tr>
         <tr><td>JPEG90</td><td>hippo 150k</td><td class="num">0.01202</td><td class="num">35.66</td><td class="num">334</td><td class="num">5.24%</td><td class="num ok">4.9 MB</td></tr>
@@ -4457,7 +4460,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
 
       <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch;margin-top:20px">
         The vertex and compression controls change the ranking. Raw 8-bit vertex colour is
-        3–6× smaller than the uncompressed atlas, but its direct ΔE is worse because 8-bit
+        3â€“6Ã— smaller than the uncompressed atlas, but its direct Î”E is worse because 8-bit
         <em>linear</em> <span class="mono">COLOR_0</span> loses precision in dark values. 16-bit
         barycentric vertex colour removes both the transfer error and the quantization error and
         becomes the quality ceiling. WebP + Draco restores the atlas on bytes while leaving its
@@ -4465,14 +4468,14 @@ python D:\repos\Novel\tools\build_site.py</pre>
       </p>
       <div class="table-scroll" style="margin-top:14px">
       <table class="data baseline-table wide">
-        <tr><th>representation</th><th>size</th><th>direct ΔE</th><th>PSNR</th><th>SSIM / LPIPS</th></tr>
+        <tr><th>representation</th><th>size</th><th>direct Î”E</th><th>PSNR</th><th>SSIM / LPIPS</th></tr>
         <tr><td>hippo 150k atlas, 4K PNG</td><td class="num">8.71 MB</td><td class="num">0.0194</td><td class="num">33.23</td><td class="num">0.9798 / 0.0151</td></tr>
-        <tr><td>hippo 150k packed, 2K WebP + Draco</td><td class="num ok">0.64 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9799 / 0.0154</td></tr>
+        <tr><td>hippo 150k packed, 2K WebP + Draco</td><td class="num ok">0.64 MB</td><td class="num">â€”</td><td class="num">â€”</td><td class="num">0.9799 / 0.0154</td></tr>
         <tr><td>hippo 150k vertex, 8-bit nearest</td><td class="num">3.00 MB</td><td class="num">0.0328</td><td class="num">36.67</td><td class="num">0.9806 / 0.0135</td></tr>
         <tr><td class="ok">hippo 150k vertex16, barycentric</td><td class="num ok">3.30 MB</td><td class="num ok">0.0091</td><td class="num ok">40.26</td><td class="num ok">0.9919 / 0.0116</td></tr>
-        <tr><td>hippo 10k packed, 1K WebP + Draco</td><td class="num ok">0.10 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9474 / 0.0553</td></tr>
+        <tr><td>hippo 10k packed, 1K WebP + Draco</td><td class="num ok">0.10 MB</td><td class="num">â€”</td><td class="num">â€”</td><td class="num">0.9474 / 0.0553</td></tr>
         <tr><td class="ok">hippo 10k vertex16, barycentric</td><td class="num ok">0.22 MB</td><td class="num ok">0.0261</td><td class="num ok">32.03</td><td class="num ok">0.9539 / 0.0565</td></tr>
-        <tr><td>cabinet 150k packed, 2K WebP + Draco</td><td class="num ok">0.59 MB</td><td class="num">—</td><td class="num">—</td><td class="num">0.9868 / 0.0161</td></tr>
+        <tr><td>cabinet 150k packed, 2K WebP + Draco</td><td class="num ok">0.59 MB</td><td class="num">â€”</td><td class="num">â€”</td><td class="num">0.9868 / 0.0161</td></tr>
       </table>
       </div>
 
@@ -4480,9 +4483,9 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <p style="color:var(--muted);line-height:1.75;font-size:.9rem;max-width:88ch">
         Measuring against the retopo's own vertex colours hides the error that is already in the
         retopo. The exact source-surface measurement separates the chain. Transfer is source
-        surface → retopo vertex colour; bake is retopo → atlas; direct is source → atlas. At 150k
+        surface â†’ retopo vertex colour; bake is retopo â†’ atlas; direct is source â†’ atlas. At 150k
         the transfer alone (0.0140) exceeds the hybrid bake (0.0096); xatlas is almost entirely
-        transfer error. Re-baking the hybrid with barycentric colours improves direct ΔE from
+        transfer error. Re-baking the hybrid with barycentric colours improves direct Î”E from
         0.0226 to 0.0186 and SSIM from 0.9798 to 0.9871, but the bake adds ~0.0096 and cannot reach
         the vertex16 control's 0.0091.
       </p>
@@ -4501,7 +4504,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
         The practical reading is a two-point frontier. If the constraint is bytes, the packed atlas
         wins: 0.64 MB at 150k, 0.10 MB at 10k, 0.59 MB for the cabinet, at SSIM 0.9799 / 0.9474 /
         0.9868. If the constraint is fidelity, the 16-bit barycentric vertex control wins: 0.0091
-        direct ΔE and 0.9919 SSIM at 3.3 MB. The atlas is the right choice when the asset must be
+        direct Î”E and 0.9919 SSIM at 3.3 MB. The atlas is the right choice when the asset must be
         painted, mip-mapped, or imported into a texture-based engine; the vertex control is the
         right choice for unlit or vertex-colour pipelines. The uncompressed atlas is not a byte
         win at these budgets.
@@ -4524,8 +4527,8 @@ python D:\repos\Novel\tools\build_site.py</pre>
         not a source of detail. On vertex-coloured assets the retopo transfer sets the colour floor;
         the bake adds a second loss; 8-bit linear vertex colour adds a third. Fixing the transfer
         and the encoding makes the vertex representation the fidelity ceiling, while standard
-        texture and mesh compression makes the atlas the byte winner. The measured frontier —
-        packed atlas at 0.64 MB, vertex16 at 3.3 MB — is more useful than a single “best” method,
+        texture and mesh compression makes the atlas the byte winner. The measured frontier â€”
+        packed atlas at 0.64 MB, vertex16 at 3.3 MB â€” is more useful than a single â€œbestâ€ method,
         and it is the result this lab publishes.
       </p>
 
@@ -4547,14 +4550,14 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <ol style="color:var(--muted);font-size:.78rem;line-height:1.6;max-width:92ch;padding-left:22px">
         <li>Khronos Group. <em>glTF 2.0 Specification</em>. 2024. https://www.khronos.org/gltf/</li>
         <li>Young, J. <em>xatlas: Mesh parameterization / UV unwrapping library</em>. https://github.com/jpcy/xatlas</li>
-        <li>Castaño, I. <em>thekla_atlas</em>. https://github.com/Thekla/thekla_atlas</li>
-        <li>Jylänki, J. (2010). <em>A Thousand Ways to Pack the Bin – A Practical Approach to Two-Dimensional Rectangle Bin Packing</em>.</li>
-        <li>Lévy, B., Petitjean, S., Ray, N., &amp; Maillot, J. (2002). Least squares conformal maps for automatic texture atlas generation. <em>ACM TOG</em> 21(3), SIGGRAPH.</li>
+        <li>CastaÃ±o, I. <em>thekla_atlas</em>. https://github.com/Thekla/thekla_atlas</li>
+        <li>JylÃ¤nki, J. (2010). <em>A Thousand Ways to Pack the Bin â€“ A Practical Approach to Two-Dimensional Rectangle Bin Packing</em>.</li>
+        <li>LÃ©vy, B., Petitjean, S., Ray, N., &amp; Maillot, J. (2002). Least squares conformal maps for automatic texture atlas generation. <em>ACM TOG</em> 21(3), SIGGRAPH.</li>
         <li>Sheffer, A., &amp; de Sturler, E. (2001). Parameterization of faceted surfaces for meshing using angle-based flattening. <em>Engineering with Computers</em> 17.</li>
-        <li>Sheffer, A., Lévy, B., Mogilnitsky, M., &amp; Bogomyakov, A. (2005). ABF++: fast and robust angle based flattening. <em>ACM TOG</em> 24(2).</li>
+        <li>Sheffer, A., LÃ©vy, B., Mogilnitsky, M., &amp; Bogomyakov, A. (2005). ABF++: fast and robust angle based flattening. <em>ACM TOG</em> 24(2).</li>
         <li>Liu, L., Zhang, L., Xu, Y., Gotsman, C., &amp; Gortler, S. J. (2008). A local/global approach to mesh parameterization. <em>SGP</em>.</li>
-        <li>Zhou, K., Sýkora, D., &amp; Kavan, L. (2004). Iso-charts: stretch-driven mesh parameterization using spectral analysis. <em>SGP</em>.</li>
-        <li>Sheffer, A., &amp; Hart, J. C. (2002). Seamster: inconspicuous low-distortion texture seam layout. <em>IEEE Visualization</em>, 291–298.</li>
+        <li>Zhou, K., SÃ½kora, D., &amp; Kavan, L. (2004). Iso-charts: stretch-driven mesh parameterization using spectral analysis. <em>SGP</em>.</li>
+        <li>Sheffer, A., &amp; Hart, J. C. (2002). Seamster: inconspicuous low-distortion texture seam layout. <em>IEEE Visualization</em>, 291â€“298.</li>
         <li>Li, M., Kaufman, D. M., Kim, V. G., Solomon, J., &amp; Sheffer, A. (2018). OptCuts: joint optimization of surface cuts and parameterization. <em>ACM TOG</em> 37(6), SIGGRAPH Asia.</li>
         <li>Poranne, R., Tarini, M., Huber, S., Panozzo, D., &amp; Sorkine-Hornung, O. (2017). Autocuts: simultaneous distortion and cut optimization for UV mapping. <em>ACM TOG</em> 36(6), SIGGRAPH Asia.</li>
         <li>Microsoft. <em>UVAtlas: Chart-based UV Atlas Generation Library</em>. https://github.com/microsoft/UVAtlas</li>
@@ -4567,8 +4570,8 @@ python D:\repos\Novel\tools\build_site.py</pre>
         <li>Blender Foundation. <em>Blender 5.1</em>. https://www.blender.org</li>
         <li>Google. <em>Draco: 3D Graphics Compression</em>. https://github.com/google/draco</li>
         <li>Google. <em>WebP</em>. https://developers.google.com/speed/webp</li>
-        <li>Kerbl, B., Kopanas, G., Leimkühler, T., &amp; Drettakis, G. (2023). 3D Gaussian splatting for real-time radiance field rendering. <em>ACM TOG</em> 42(4).</li>
-        <li>Guédon, A., &amp; Lepetit, V. (2024). SuGaR: surface-aligned Gaussian splatting for efficient 3D mesh reconstruction and high-quality mesh rendering. <em>CVPR</em>.</li>
+        <li>Kerbl, B., Kopanas, G., LeimkÃ¼hler, T., &amp; Drettakis, G. (2023). 3D Gaussian splatting for real-time radiance field rendering. <em>ACM TOG</em> 42(4).</li>
+        <li>GuÃ©don, A., &amp; Lepetit, V. (2024). SuGaR: surface-aligned Gaussian splatting for efficient 3D mesh reconstruction and high-quality mesh rendering. <em>CVPR</em>.</li>
         <li>Huang, B., Yu, Z., Chen, A., Geiger, A., &amp; Gao, S. (2024). 2D Gaussian splatting for geometrically accurate radiance fields. <em>SIGGRAPH</em>.</li>
         <li>Cignoni, P., Callieri, M., Corsini, M., Dellepiane, M., Ganovelli, F., &amp; Ranzuglia, G. (2008). MeshLab: an open-source mesh processing tool. <em>Eurographics Italian Chapter</em>.</li>
         <li>Khronos Group. <em>glTF Validator</em>. https://github.com/KhronosGroup/glTF-Validator</li>
@@ -4593,7 +4596,7 @@ python D:\repos\Novel\tools\build_site.py</pre>
       <div style="max-width:88ch;background:var(--panel);border-left:3px solid var(--gold);
         border-radius:0 14px 14px 0;padding:20px 24px;margin:10px 0 40px">
         <div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
-          text-transform:uppercase;color:var(--gold);margin-bottom:8px">ELI5 · the whole lab in one paragraph</div>
+          text-transform:uppercase;color:var(--gold);margin-bottom:8px">ELI5 Â· the whole lab in one paragraph</div>
         <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin:0">
           Picture a huge 3D model whose colour is stored as millions of tiny coloured dots on its
           corners, with no picture wrapped around it. We tried to turn those dots into one normal
@@ -4611,16 +4614,16 @@ python D:\repos\Novel\tools\build_site.py</pre>
 
 <footer>
   <div class="wrap">
-    <div>SPLAT UNWRAP · MEESAJARJAR · 2026</div>
+    <div>SPLAT UNWRAP Â· MEESAJARJAR Â· 2026</div>
     <div><a href="https://github.com/MeesaJarJar/SplatUnwrap" target="_blank" rel="noopener">github.com/MeesaJarJar/SplatUnwrap</a>
-      · Method 01 shipped · Method 02 designed · 18 assets</div>
+      Â· Method 01 shipped Â· Method 02 designed Â· 18 assets</div>
     <div><a href="https://meesajarjar.github.io/SplatUnwrap/" target="_blank" rel="noopener">Live site</a>
-      · <a href="#paper">Paper</a> · <a href="#top">Back to top ↑</a></div>
+      Â· <a href="#paper">Paper</a> Â· <a href="#top">Back to top â†‘</a></div>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-close" aria-label="Close">Ã—</button>
   <div>
     <img id="lb-img" alt="">
     <div class="cap" id="lb-cap"></div>
@@ -4829,7 +4832,7 @@ img.onload = function(){
   original = actx.getImageData(0,0,S,S);
   if(mesh) buildMask();
   initGL();
-  setStatus("ready · 512 × 512");
+  setStatus("ready Â· 512 Ã— 512");
 };
 img.onerror = function(){ setStatus("atlas failed to load"); };
 img.src = ATLAS_PNG;
@@ -4975,7 +4978,7 @@ function resetAdjustSliders(){
   setAdjustButtons(false);
 }
 function updateAdjLabels(){
-  document.getElementById("adjHueV").textContent = document.getElementById("adjHue").value+"°";
+  document.getElementById("adjHueV").textContent = document.getElementById("adjHue").value+"Â°";
   document.getElementById("adjSatV").textContent = document.getElementById("adjSat").value;
   document.getElementById("adjLightV").textContent = document.getElementById("adjLight").value;
   document.getElementById("adjConV").textContent = document.getElementById("adjCon").value;
@@ -5286,7 +5289,7 @@ document.querySelectorAll(".tool").forEach(function(b){
         sizeLabel.textContent = "TOL";
         sizeInput.min = 1; sizeInput.max = 80; sizeInput.value = wandTol;
         sizeVal.textContent = wandTol;
-        setStatus("wand · tolerance " + wandTol);
+        setStatus("wand Â· tolerance " + wandTol);
       } else {
         sizeLabel.textContent = "SIZE";
         sizeInput.min = 1; sizeInput.max = 40; sizeInput.value = brushSize;
@@ -5297,7 +5300,7 @@ document.querySelectorAll(".tool").forEach(function(b){
       sizeLabel.textContent = "SIZE";
       sizeInput.min = 1; sizeInput.max = 40; sizeInput.value = brushSize;
       sizeVal.textContent = brushSize;
-      setStatus(tool + (tool === "pencil" ? " · 1 px" : " · "+brushSize+" px"));
+      setStatus(tool + (tool === "pencil" ? " Â· 1 px" : " Â· "+brushSize+" px"));
     }
   });
 });
@@ -5315,8 +5318,8 @@ colorInput.addEventListener("input", function(e){ setColor(e.target.value); });
 sizeInput.addEventListener("input", function(){
   var v = +sizeInput.value;
   sizeVal.textContent = v;
-  if(tool === "wand"){ wandTol = v; setStatus("wand · tolerance "+v); }
-  else { brushSize = v; setStatus(tool + " · " + v + " px"); }
+  if(tool === "wand"){ wandTol = v; setStatus("wand Â· tolerance "+v); }
+  else { brushSize = v; setStatus(tool + " Â· " + v + " px"); }
 });
 coverage.addEventListener("change", function(){ mask.classList.toggle("on", coverage.checked); });
 
@@ -5649,3 +5652,4 @@ html = (TEMPLATE
 
 OUT.write_text(html, encoding="utf-8")
 print(f"\nwrote {OUT} ({OUT.stat().st_size/1024/1024:.2f} MB)")
+
