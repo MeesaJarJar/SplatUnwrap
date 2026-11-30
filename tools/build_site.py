@@ -189,6 +189,10 @@ IMG_COV_CUT = data_uri(C10 / "coverage_cutaway.png", 86)
 IMG_COV_OVER = data_uri(C10 / "coverage_overlay.png", 86)
 IMG_SMART_RENDERS = data_uri(ROOT / "out/splat/smart_vs_greedy.png", 88)
 IMG_SMART_GROUPS = data_uri(ROOT / "out/splat/smart_groups.png", 92)
+IMG_REGION_BEFORE = data_uri(ROOT / "out/splat/splat_region_before.png", 90)
+IMG_REGION_AFTER = data_uri(ROOT / "out/splat/splat_region_after.png", 90)
+IMG_REGION_PART = data_uri(ROOT / "out/splat/splat_region_part.png", 88)
+IMG_REGION_35 = data_uri(ROOT / "out/splat/splat_region_35.png", 90)
 
 MESH_B64 = base64.b64encode((ROOT / "out/site/preview_mesh.bin").read_bytes()).decode("ascii")
 ATLAS_PNG = "data:image/png;base64," + base64.b64encode(
@@ -3680,6 +3684,104 @@ splats  →  MILo / Gaussian Wrapping / MeshSplatting
         More views at a larger distance is the way to get both.
       </div>
 
+      <h3 style="margin:34px 0 10px;font-size:1.05rem;letter-spacing:.01em;color:var(--text)">
+        Beyond coverage: cut, backfill, replace</h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:0 0 16px">
+        Coverage answers “what was never seen.” The harder question is what to do
+        about a <em>bad</em> part. The gaussian editor treats a splat as primitive
+        surgery, not a mesh: paint the part, lift the mask into 3D, cut it with a
+        collar, rebuild the hole with a gaussian skin graft, and attach a generated
+        replacement.
+      </p>
+
+      <table style="width:100%;border-collapse:collapse;margin:0 0 8px">
+        <tr>
+          <td style="width:50%;padding:0 6px 0 0;vertical-align:top">
+            <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+              border-radius:14px;overflow:hidden">
+              <img class="zoom" src="__IMG_REGION_BEFORE__" alt="Chest front bail handle before replacement"
+                   style="display:block;width:100%">
+              <figcaption style="padding:10px 14px;font-size:.78rem;color:var(--muted)">
+                Before: the original bail handle and its plate.
+              </figcaption>
+            </figure>
+          </td>
+          <td style="width:50%;padding:0 0 0 6px;vertical-align:top">
+            <figure style="margin:0;background:var(--panel);border:1px solid var(--line);
+              border-radius:14px;overflow:hidden">
+              <img class="zoom" src="__IMG_REGION_AFTER__" alt="Chest front with the generated replacement handle"
+                   style="display:block;width:100%">
+              <figcaption style="padding:10px 14px;font-size:.78rem;color:var(--muted)">
+                After: a Flux 2 handle, TripoSplat geometry, fitted into the cut.
+              </figcaption>
+            </figure>
+          </td>
+        </tr>
+      </table>
+
+      <figure style="margin:18px 0 0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden">
+        <table style="width:100%;border-collapse:collapse">
+          <tr>
+            <td style="width:46%;vertical-align:middle;padding:18px">
+              <img class="zoom" src="__IMG_REGION_PART__" alt="Generated isolated brass bail handle on white"
+                   style="display:block;width:100%">
+              <div style="font-size:.76rem;color:var(--muted);margin-top:8px;text-align:center">
+                Prompt → part image, 1024², 4 steps.
+              </div>
+            </td>
+            <td style="vertical-align:middle;padding:0 18px 18px 0">
+              <img class="zoom" src="__IMG_REGION_35__" alt="Fitted replacement handle at 35 degrees"
+                   style="display:block;width:100%;border-radius:10px">
+              <div style="font-size:.76rem;color:var(--muted);margin-top:8px">
+                35° view after fit: horizontal, seated on the panel, old loop gone.
+              </div>
+            </td>
+          </tr>
+        </table>
+        <figcaption style="padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;
+          color:var(--muted);line-height:1.6">
+          <strong style="color:var(--text);font-weight:500">One graph, no manual part handling.</strong>
+          Flux 2 Klein 4B → BiRefNet → TripoSplat (64,800 gaussians) → silhouette fit →
+          save. The backplate in the prompt is what covers the plate-shaped hole.
+          End-to-end: <span class="mono">77.3 s</span> cold, <span class="mono">326,061</span>
+          final gaussians, fit in <span class="mono">0.4 s</span>.
+        </figcaption>
+      </figure>
+
+      <div class="callout" style="margin-top:18px">
+        <strong>What is gaussian-native here.</strong> Selection is depth-tested front
+        splats plus anisotropic 3D growth with colour affinity. The cut keeps a frozen
+        collar. Backfill is a feathered graft of collar-shaped gaussians on a fitted
+        plane, coloured from an inpainted plate. Attachment maps the TripoSplat frame
+        (<span class="mono">+x</span> front, <span class="mono">+y</span> up,
+        <span class="mono">+z</span> width) onto the hole normal, anchors scale on the
+        hole extents, and searches silhouette IoU. None of it needs a UV atlas or a mesh.
+      </div>
+
+      <div class="table-scroll" style="margin-top:16px">
+        <table class="data baseline-table wide">
+          <tr><th>operation</th><th>measurement</th><th>result</th></tr>
+          <tr><td>region select</td><td>262k splats, 768²</td><td class="num ok">0.4–0.5 s</td></tr>
+          <tr><td>hole backfill</td><td>graft alpha coverage</td><td class="num ok">1.000</td></tr>
+          <tr><td>region retexture</td><td>PSNR vs channel-rolled targets</td><td class="num ok">23.08 dB</td></tr>
+          <tr><td>texel split</td><td>4,050 → 29,908 children</td><td class="num ok">7.38× density</td></tr>
+          <tr><td>arbitrary-view bake</td><td>262k × 8 views, PSNR</td><td class="num ok">0.55 s · 26.09 dB</td></tr>
+          <tr><td>prompt replacement</td><td>Flux 2 + TripoSplat + fit</td><td class="num ok">77.3 s</td></tr>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-top:16px">
+        <strong>Failures worth keeping.</strong> A prompt for “ornate brass handle”
+        alone produced a wall plate; “isolated, front view, wider than tall” fixed it.
+        A bare handle leaves the plate-shaped hole visible — ask for a backplate.
+        SD1.5 asked to remove a handle invents a new hasp instead of bare wood, so the
+        backfill plate should come from an image-edit model or a clean clone. Local
+        differentiable fitting reaches <span class="mono">46.5 dB</span> on the fit
+        view but only <span class="mono">35.8 dB</span> held out: it repairs the image,
+        not the per-splat parameters.
+      </div>
+
       <p class="grave-note">Code: <span class="mono">novel/splat_render.py</span> (ID-buffer point
         rasterizer), <span class="mono">novel/splat_coverage.py</span> (audit + greedy planner),
         <span class="mono">novel/splat_coverage_figures.py</span>,
@@ -5537,6 +5639,10 @@ html = (TEMPLATE
         .replace("__IMG_COV_OVER__", IMG_COV_OVER)
         .replace("__IMG_SMART_RENDERS__", IMG_SMART_RENDERS)
         .replace("__IMG_SMART_GROUPS__", IMG_SMART_GROUPS)
+        .replace("__IMG_REGION_BEFORE__", IMG_REGION_BEFORE)
+        .replace("__IMG_REGION_AFTER__", IMG_REGION_AFTER)
+        .replace("__IMG_REGION_PART__", IMG_REGION_PART)
+        .replace("__IMG_REGION_35__", IMG_REGION_35)
         .replace("__MANIFEST_JSON__", MANIFEST_JSON)
         .replace("__MESH_B64__", MESH_B64)
         .replace("__ATLAS_PNG__", ATLAS_PNG))
